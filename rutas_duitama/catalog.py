@@ -4,13 +4,9 @@ import json
 import math
 from pathlib import Path
 from .domain import CatalogSnapshot, Pattern, Point
+from .geometry import distance_m
 
 CATALOG_SHA256 = '25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68'
-
-def _distance(a: Point, b: Point) -> float:
-    lat1, lat2 = math.radians(a.lat), math.radians(b.lat)
-    h = math.sin((lat2-lat1)/2)**2 + math.cos(lat1)*math.cos(lat2)*math.sin(math.radians(b.lon-a.lon)/2)**2
-    return 2 * 6371008.8 * math.asin(math.sqrt(min(1, max(0, h))))
 
 def load_catalog(directory: Path) -> CatalogSnapshot:
     try:
@@ -60,7 +56,7 @@ def _load(directory: Path) -> CatalogSnapshot:
             raise ValueError('line needs two points')
         cumulative = [0.0]
         for a, b in zip(points, points[1:]):
-            cumulative.append(cumulative[-1] + _distance(a, b))
+            cumulative.append(cumulative[-1] + distance_m(a, b))
         if cumulative[-1] <= 0:
             raise ValueError('zero-length pattern')
         patterns.append(Pattern(*identity, record['operator'], tuple(points), tuple(cumulative), record['source']['sha256'], record['geometry']['sha256']))
