@@ -1,6 +1,7 @@
 """Explicit, bounded urllib retrieval; offline audit never calls this module."""
 from datetime import datetime, timezone
 import hashlib
+import http.client
 import json
 from pathlib import Path
 import re
@@ -52,7 +53,7 @@ def fetch(url, requests):
                 raise CollectionError("response_invalid", "response exceeds 10 MiB")
             record["sha256"] = hashlib.sha256(raw).hexdigest()
             return raw
-        except (urllib.error.URLError, OSError, TimeoutError) as error:
+        except (urllib.error.URLError, OSError, TimeoutError, http.client.HTTPException) as error:
             record["error"] = str(error)
     raise CollectionError("retrieval_failed", record["error"])
 

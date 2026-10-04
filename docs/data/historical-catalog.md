@@ -22,6 +22,10 @@ Los destinos se validan antes de escribir: no pueden solaparse con el directorio
 
 ## Evidencia explícita de red
 
+La fecha y licencia ausentes quedan `null`, incluso en candidatos respaldados por evidencia. Una fecha declarada debe ser ISO UTC `YYYY-MM-DDTHH:mm:ss[.sss]Z` con día válido; una licencia declarada debe contener texto. Cadenas inválidas o vacías se exportan como `null` y ese sentido queda pendiente con `source_timestamp_invalid` o `source_license_invalid`, sin geometría. El informe detallado conserva los valores originales y el SHA256 de sus bytes. Declaraciones de otro tipo siguen siendo `source_invalid` por sentido mediante el lector original.
+
+Una respuesta HTTP truncada o malformada durante la lectura se reintenta hasta tres veces y luego se registra como `retrieval_failed` para ese sentido. Los demás sentidos continúan y conservan la evidencia recuperada.
+
 Cuando haya acceso autorizado a la API de OpenStreetMap:
 
 ```powershell

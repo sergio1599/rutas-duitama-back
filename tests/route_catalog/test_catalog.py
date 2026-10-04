@@ -30,6 +30,53 @@ def write_evidence(path, source, occurrences=None):
     return path
 
 
+@pytest.mark.parametrize("field,value,reason", [
+    ("timestamp", "", "source_timestamp_invalid"),
+    ("timestamp", "2016-02-30T00:00:00Z", "source_timestamp_invalid"),
+    ("timestamp", "yesterday", "source_timestamp_invalid"),
+    ("copyright", "  ", "source_license_invalid"),
+])
+def test_invalid_source_declarations_are_safe_and_isolated(tmp_path, field, value, reason):
+    from tools.route_catalog.catalog import audit
+    good = write_source(tmp_path / "source")
+    bad = write_source(good.parent, "A1-2")
+    document = json.loads(bad.read_bytes())
+    document[field] = value
+    bad.write_text(json.dumps(document), encoding="utf-8")
+    evidence = write_evidence(tmp_path / "order.json", good)
+    order = json.loads(evidence.read_bytes())
+    order["routes"][bad.stem] = {**order["routes"][good.stem], "source_sha256": hashlib.sha256(bad.read_bytes()).hexdigest()}
+    evidence.write_text(json.dumps(order), encoding="utf-8")
+    out = tmp_path / "out"
+    entries = audit(good.parent, out, evidence)["routes"]
+    assert entries[0]["status"] == "candidate"
+    assert entries[1]["status"] == "needs_review"
+    assert entries[1]["reasons"] == [reason]
+    assert entries[1]["source"]["timestamp" if field == "timestamp" else "license"] is None
+    assert entries[1]["source"]["sha256"] == hashlib.sha256(bad.read_bytes()).hexdigest()
+    assert entries[1]["geometry"] is None
+    assert not (out / "A1-2-candidate.geojson").exists()
+    report = json.loads((out / "report.json").read_bytes())["routes"][bad.stem]
+    assert report["source"]["timestamp" if field == "timestamp" else "license"] == value
+
+
+def test_unknown_source_declarations_allow_evidenced_candidates(tmp_path):
+    from tools.route_catalog.catalog import audit
+    source = write_source(tmp_path / "source")
+    document = json.loads(source.read_bytes())
+    for field in ("timestamp", "copyright"):
+        document.pop(field)
+    source.write_text(json.dumps(document), encoding="utf-8")
+    evidence = write_evidence(tmp_path / "order.json", source)
+    out = tmp_path / "out"
+    entry = audit(source.parent, out, evidence)["routes"][0]
+    assert entry["status"] == "candidate"
+    assert entry["source"]["timestamp"] is None and entry["source"]["license"] is None
+    geometry = json.loads((out / entry["geometry"]["file"]).read_bytes())
+    for metadata in (geometry["provenance"], geometry["features"][0]["properties"]):
+        assert metadata["source_timestamp"] is None and metadata["license"] is None
+
+
 def test_pinned_inventory_contains_all_52_naturally_sorted_directions(tmp_path):
     from tools.route_catalog.catalog import audit
     source = Path(__file__).resolve().parents[3] / "referencia-duitamap/data"

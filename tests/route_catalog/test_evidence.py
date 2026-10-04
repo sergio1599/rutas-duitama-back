@@ -1,5 +1,6 @@
 """OSM transport alone is replaced; relation selection and normalization run."""
 import hashlib
+import http.client
 import io
 import json
 from urllib.error import URLError
@@ -7,6 +8,40 @@ from urllib.error import URLError
 import pytest
 
 from test_catalog import write_source
+
+
+def test_truncated_chunked_response_retries_and_preserves_other_direction(tmp_path, monkeypatch):
+    from tools.route_catalog.collector import collect
+    bad = write_source(tmp_path / "source")
+    good = write_source(bad.parent, "A1-2")
+    document = json.loads(bad.read_bytes())
+    document["features"][0]["properties"]["@relations"][0]["rel"] = "124"
+    bad.write_text(json.dumps(document), encoding="utf-8")
+    attempts = []
+
+    class Socket:
+        def makefile(self, mode):
+            return io.BytesIO(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n8\r\nabc")
+
+    def open_url(request, timeout):
+        attempts.append(request.full_url)
+        if "/124/" in request.full_url:
+            response = http.client.HTTPResponse(Socket())
+            response.begin()
+            return response
+        assert "/123/" in request.full_url
+        return io.BytesIO(json.dumps({"elements": [relation()]}).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", open_url)
+    out = tmp_path / "out"
+    result = collect(good.parent, out)
+    assert list(result["routes"]) == ["A1-2"]
+    assert sum("/124/" in url for url in attempts) == 3
+    report = json.loads((out / "collect-report.json").read_bytes())
+    assert report["routes"]["A1-1"]["reason"] == "retrieval_failed"
+    assert report["routes"]["A1-1"]["requests"][0]["attempts"] == 3
+    assert report["routes"]["A1-2"]["status"] == "collected"
+    assert (out / "A1-2-relation-123-history.json").exists()
 
 
 def relation(version=2, timestamp="2016-09-01T00:00:00Z", members=None, **extra):

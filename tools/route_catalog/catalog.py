@@ -1,5 +1,6 @@
 """Inventory all valid direction filenames and publish an offline catalog."""
 import hashlib
+from datetime import datetime
 import os
 from pathlib import Path
 import re
@@ -51,6 +52,24 @@ def metadata(dataset, route_code):
     if reasons:
         return {field: None for field in fields}, ["metadata_ambiguous"]
     return fields, []
+
+
+def source_declarations(dataset):
+    """Keep unknown declarations null and quarantine invalid declared strings."""
+    timestamp, license = dataset.timestamp, dataset.license
+    reasons = []
+    if timestamp is not None:
+        try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z", timestamp):
+                raise ValueError("expected UTC ISO timestamp")
+            datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        except ValueError:
+            timestamp = None
+            reasons.append("source_timestamp_invalid")
+    if license is not None and not license.strip():
+        license = None
+        reasons.append("source_license_invalid")
+    return {"timestamp": timestamp, "license": license}, reasons
 
 
 def check_output(source, output, inputs, names):
@@ -139,8 +158,10 @@ def audit(source, output, evidence=None, source_commit=None):
                 entry["source"]["sha256"] = None
             reports[path.stem] = {"error": str(error), "source": entry["source"], "status": "needs_review"}
         else:
-            entry["source"].update(sha256=dataset.sha256, timestamp=dataset.timestamp, license=dataset.license)
+            declarations, declaration_reasons = source_declarations(dataset)
+            entry["source"].update(sha256=dataset.sha256, **declarations)
             fields, reasons = metadata(dataset, name)
+            reasons = declaration_reasons + reasons
             entry.update(fields)
             normalized = normalize(dataset, evidence_map.get(path.stem))
             if path.stem in errors or "document" in errors:
