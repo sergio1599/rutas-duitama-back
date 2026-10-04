@@ -13,38 +13,25 @@
         "relation_id": 6537708,
         "relation_version": 13,
         "relation_timestamp": "2016-09-20T15:04:23Z",
-        "retrieved_on": "2026-10-03",
         "history_url": "https://api.openstreetmap.org/api/0.6/relation/6537708/history.json",
-        "member_order": "Exact way member sequence from the historical relation version",
-        "orientation": "Unique continuous solution by exact oriented source endpoints; rechecked by normalize()",
+        "retrieved_at": "2026-10-04T19:58:01Z",
         "orientation_solutions": 1,
-        "source_oneway_conflicts": 0,
-        "operational_validity": "unverified",
-        "canonical_source_rebinding": {
-          "source_commit": "3c09710127d387425898de578a0a91134b2f221e",
-          "legacy_source_sha256": "682224785c8e89c419a29c4dcc47b4e39fd1aece1c324e8c098c09134f605250",
-          "canonical_source_sha256": "d8af869060391ce4c224e479ca5af2b5d4f61e2d8d45db7ca6a157f56f9cf5c8",
-          "method": "Exact Git archive blobs; only CRLF-to-LF byte differences verified against legacy source",
-          "json_structural_equality_verified": true,
-          "crlf_to_lf_byte_equality_verified": true,
-          "occurrences_unchanged": true,
-          "legacy_evidence_sha256": "ba4a58a8dc04deced315b45cb68797c066096742d8739af77611ff53739103dc"
-        }
+        "member_order": "Exact historical relation way member sequence",
+        "orientation": "Unique continuous solution respecting roles and source oneway",
+        "history_snapshot": {
+          "file": "A3-2-relation-6537708-history.json",
+          "sha256": "83335d08d0ce5d768d1200b45493b6d0ff10e3322ce3f417bed909c9aeb91a60"
+        },
+        "relation_snapshot": {
+          "file": "A3-2-relation-6537708-v13.json",
+          "sha256": "2e2919424bf19ba1d431c412ea1c74ef52b7e22e95d2d8b94b58e26853c534fe"
+        },
+        "operational_validity": "unverified"
       },
       "metadata": {
-        "retrieved_on": "2026-10-03",
-        "recorded_at": "2026-10-04T01:12:06Z",
+        "recorded_at": "2026-10-04T19:58:01Z",
         "operational_validity": "unverified",
-        "license": "OpenStreetMap contributors, ODbL 1.0",
-        "attribution_url": "https://www.openstreetmap.org/copyright",
-        "scope": "Historical relation order applied only to exact 2016 source hashes",
-        "canonical_source": {
-          "repository": "https://github.com/jhergon/jhergon.github.io",
-          "commit": "3c09710127d387425898de578a0a91134b2f221e",
-          "extraction": "git -c core.autocrlf=false archive --format=zip; verified exact Git blob bytes",
-          "legacy_evidence": "data/evidence/a3-order.json",
-          "scope": "Reuse historical member order only after exact CRLF-to-LF and JSON structural equality proofs; no new OSM retrieval"
-        }
+        "method": "Explicit historical OSM API relation/history retrieval; seven absent-ref cases reviewed offline by exact relation ID, source ref, name and endpoints/operator"
       }
     },
     "operational_validity": "unverified",
@@ -70,38 +57,25 @@
             "relation_id": 6537708,
             "relation_version": 13,
             "relation_timestamp": "2016-09-20T15:04:23Z",
-            "retrieved_on": "2026-10-03",
             "history_url": "https://api.openstreetmap.org/api/0.6/relation/6537708/history.json",
-            "member_order": "Exact way member sequence from the historical relation version",
-            "orientation": "Unique continuous solution by exact oriented source endpoints; rechecked by normalize()",
+            "retrieved_at": "2026-10-04T19:58:01Z",
             "orientation_solutions": 1,
-            "source_oneway_conflicts": 0,
-            "operational_validity": "unverified",
-            "canonical_source_rebinding": {
-              "source_commit": "3c09710127d387425898de578a0a91134b2f221e",
-              "legacy_source_sha256": "682224785c8e89c419a29c4dcc47b4e39fd1aece1c324e8c098c09134f605250",
-              "canonical_source_sha256": "d8af869060391ce4c224e479ca5af2b5d4f61e2d8d45db7ca6a157f56f9cf5c8",
-              "method": "Exact Git archive blobs; only CRLF-to-LF byte differences verified against legacy source",
-              "json_structural_equality_verified": true,
-              "crlf_to_lf_byte_equality_verified": true,
-              "occurrences_unchanged": true,
-              "legacy_evidence_sha256": "ba4a58a8dc04deced315b45cb68797c066096742d8739af77611ff53739103dc"
-            }
+            "member_order": "Exact historical relation way member sequence",
+            "orientation": "Unique continuous solution respecting roles and source oneway",
+            "history_snapshot": {
+              "file": "A3-2-relation-6537708-history.json",
+              "sha256": "83335d08d0ce5d768d1200b45493b6d0ff10e3322ce3f417bed909c9aeb91a60"
+            },
+            "relation_snapshot": {
+              "file": "A3-2-relation-6537708-v13.json",
+              "sha256": "2e2919424bf19ba1d431c412ea1c74ef52b7e22e95d2d8b94b58e26853c534fe"
+            },
+            "operational_validity": "unverified"
           },
           "metadata": {
-            "retrieved_on": "2026-10-03",
-            "recorded_at": "2026-10-04T01:12:06Z",
+            "recorded_at": "2026-10-04T19:58:01Z",
             "operational_validity": "unverified",
-            "license": "OpenStreetMap contributors, ODbL 1.0",
-            "attribution_url": "https://www.openstreetmap.org/copyright",
-            "scope": "Historical relation order applied only to exact 2016 source hashes",
-            "canonical_source": {
-              "repository": "https://github.com/jhergon/jhergon.github.io",
-              "commit": "3c09710127d387425898de578a0a91134b2f221e",
-              "extraction": "git -c core.autocrlf=false archive --format=zip; verified exact Git blob bytes",
-              "legacy_evidence": "data/evidence/a3-order.json",
-              "scope": "Reuse historical member order only after exact CRLF-to-LF and JSON structural equality proofs; no new OSM retrieval"
-            }
+            "method": "Explicit historical OSM API relation/history retrieval; seven absent-ref cases reviewed offline by exact relation ID, source ref, name and endpoints/operator"
           }
         },
         "operational_validity": "unverified",

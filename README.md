@@ -2,7 +2,7 @@
 
 Herramienta local para auditar los datos históricos de rutas en Duitama, Boyacá. Lee GeoJSON, informa conectividad y anomalías y reconstruye geometría únicamente con evidencia explícita de orden ligada a los bytes del origen.
 
-El catálogo completo incluye 26 rutas y 52 sentidos: dos candidatos geométricos A3 de 2016 y 50 pendientes sin evidencia de orden. Su operación actual sigue sin verificar. La API, base de datos y planificador se implementarán después. No hay despliegue activo.
+El catálogo completo incluye 26 rutas y 52 sentidos geométricos históricos de 2016, respaldados por snapshots de OpenStreetMap y auditoría offline. Se recuperaron 45 automáticamente y siete mediante revisión documentada de identidad por etiquetas `ref` ausentes. Su operación actual sigue sin verificar. Ver [informe de recuperación](docs/data/historical-recovery-2026-10-04.md). La API, base de datos y planificador se implementarán después. No hay despliegue activo.
 
 Requiere Python 3.10 o posterior; la ejecución usa solamente la biblioteca estándar. Desde este repositorio, en PowerShell:
 

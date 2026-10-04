@@ -1,0 +1,279 @@
+{
+  "type": "FeatureCollection",
+  "provenance": {
+    "source_name": "B4-1.geojson",
+    "source_sha256": "5d10f6e584c6dd0f357a6c457023bb0242dd75090a13d2b8e9d4a383b829f057",
+    "source_timestamp": "2016-10-02T02:17:03Z",
+    "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+    "evidence": {
+      "source_ref": "https://api.openstreetmap.org/api/0.6/relation/6577937/7.json",
+      "source_sha256": "5d10f6e584c6dd0f357a6c457023bb0242dd75090a13d2b8e9d4a383b829f057",
+      "order_sha256": "b40af7e87989be9ee05235739ce79b112cb1d3b1095a0b64ffb05366ef2540a4",
+      "provenance": {
+        "relation_id": 6577937,
+        "relation_version": 7,
+        "relation_timestamp": "2016-09-17T21:11:52Z",
+        "history_url": "https://api.openstreetmap.org/api/0.6/relation/6577937/history.json",
+        "retrieved_at": "2026-10-04T19:58:01Z",
+        "orientation_solutions": 1,
+        "member_order": "Exact historical relation way member sequence",
+        "orientation": "Unique continuous solution respecting roles and source oneway",
+        "history_snapshot": {
+          "file": "B4-1-relation-6577937-history.json",
+          "sha256": "c9f26b5b1837b1adfc5951ce6ce960c4bd564ac59cc09d19e8dfeb664ce539db"
+        },
+        "relation_snapshot": {
+          "file": "B4-1-relation-6577937-v7.json",
+          "sha256": "d35abe161593dec637affb411185d6b6195fbc92e6f5dc4c430b75c810ab26fc"
+        },
+        "operational_validity": "unverified"
+      },
+      "metadata": {
+        "recorded_at": "2026-10-04T19:58:01Z",
+        "operational_validity": "unverified",
+        "method": "Explicit historical OSM API relation/history retrieval; seven absent-ref cases reviewed offline by exact relation ID, source ref, name and endpoints/operator"
+      }
+    },
+    "operational_validity": "unverified",
+    "status": "candidate",
+    "historical_candidate": true,
+    "route_id": "B4-1",
+    "route_code": "B4",
+    "direction": 1
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source_name": "B4-1.geojson",
+        "source_sha256": "5d10f6e584c6dd0f357a6c457023bb0242dd75090a13d2b8e9d4a383b829f057",
+        "source_timestamp": "2016-10-02T02:17:03Z",
+        "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+        "evidence": {
+          "source_ref": "https://api.openstreetmap.org/api/0.6/relation/6577937/7.json",
+          "source_sha256": "5d10f6e584c6dd0f357a6c457023bb0242dd75090a13d2b8e9d4a383b829f057",
+          "order_sha256": "b40af7e87989be9ee05235739ce79b112cb1d3b1095a0b64ffb05366ef2540a4",
+          "provenance": {
+            "relation_id": 6577937,
+            "relation_version": 7,
+            "relation_timestamp": "2016-09-17T21:11:52Z",
+            "history_url": "https://api.openstreetmap.org/api/0.6/relation/6577937/history.json",
+            "retrieved_at": "2026-10-04T19:58:01Z",
+            "orientation_solutions": 1,
+            "member_order": "Exact historical relation way member sequence",
+            "orientation": "Unique continuous solution respecting roles and source oneway",
+            "history_snapshot": {
+              "file": "B4-1-relation-6577937-history.json",
+              "sha256": "c9f26b5b1837b1adfc5951ce6ce960c4bd564ac59cc09d19e8dfeb664ce539db"
+            },
+            "relation_snapshot": {
+              "file": "B4-1-relation-6577937-v7.json",
+              "sha256": "d35abe161593dec637affb411185d6b6195fbc92e6f5dc4c430b75c810ab26fc"
+            },
+            "operational_validity": "unverified"
+          },
+          "metadata": {
+            "recorded_at": "2026-10-04T19:58:01Z",
+            "operational_validity": "unverified",
+            "method": "Explicit historical OSM API relation/history retrieval; seven absent-ref cases reviewed offline by exact relation ID, source ref, name and endpoints/operator"
+          }
+        },
+        "operational_validity": "unverified",
+        "status": "candidate",
+        "historical_candidate": true,
+        "route_id": "B4-1",
+        "route_code": "B4",
+        "direction": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.0376961,
+            5.8319511
+          ],
+          [
+            -73.037639,
+            5.8318722
+          ],
+          [
+            -73.0374556,
+            5.831891
+          ],
+          [
+            -73.0371511,
+            5.8319669
+          ],
+          [
+            -73.0368768,
+            5.8320249
+          ],
+          [
+            -73.0368623,
+            5.8320014
+          ],
+          [
+            -73.0366117,
+            5.8315788
+          ],
+          [
+            -73.0362179,
+            5.8309276
+          ],
+          [
+            -73.0359471,
+            5.8305019
+          ],
+          [
+            -73.0358927,
+            5.8304081
+          ],
+          [
+            -73.0357056,
+            5.8301207
+          ],
+          [
+            -73.0354989,
+            5.8297713
+          ],
+          [
+            -73.0353156,
+            5.8294314
+          ],
+          [
+            -73.0348752,
+            5.8285585
+          ],
+          [
+            -73.0356085,
+            5.8281405
+          ],
+          [
+            -73.0351897,
+            5.8274425
+          ],
+          [
+            -73.0347745,
+            5.8266983
+          ],
+          [
+            -73.0343482,
+            5.8259894
+          ],
+          [
+            -73.033992,
+            5.825301
+          ],
+          [
+            -73.0346558,
+            5.8249411
+          ],
+          [
+            -73.0350207,
+            5.8247736
+          ],
+          [
+            -73.0353453,
+            5.8246061
+          ],
+          [
+            -73.0360182,
+            5.8242724
+          ],
+          [
+            -73.0370641,
+            5.8236655
+          ],
+          [
+            -73.0378486,
+            5.8232295
+          ],
+          [
+            -73.0379064,
+            5.8231883
+          ],
+          [
+            -73.0379481,
+            5.8231597
+          ],
+          [
+            -73.0372747,
+            5.8221404
+          ],
+          [
+            -73.0367676,
+            5.821353
+          ],
+          [
+            -73.036676,
+            5.8212142
+          ],
+          [
+            -73.0363654,
+            5.820734
+          ],
+          [
+            -73.0359002,
+            5.8199997
+          ],
+          [
+            -73.0358386,
+            5.8199032
+          ],
+          [
+            -73.0355505,
+            5.8194678
+          ],
+          [
+            -73.0353783,
+            5.8192145
+          ],
+          [
+            -73.0350689,
+            5.8187395
+          ],
+          [
+            -73.0344604,
+            5.8178199
+          ],
+          [
+            -73.0348205,
+            5.8175466
+          ],
+          [
+            -73.0349739,
+            5.8173912
+          ],
+          [
+            -73.0349926,
+            5.8173728
+          ],
+          [
+            -73.0359359,
+            5.8166282
+          ],
+          [
+            -73.0359636,
+            5.8166473
+          ],
+          [
+            -73.0359936,
+            5.8166678
+          ],
+          [
+            -73.0359632,
+            5.8161539
+          ],
+          [
+            -73.0359563,
+            5.815972
+          ],
+          [
+            -73.0359369,
+            5.8154573
+          ]
+        ]
+      }
+    }
+  ]
+}
