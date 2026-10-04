@@ -159,4 +159,4 @@ Conservar originales, publicar versiones validadas y poder volver a la versión 
 
 El [plan del piloto A3](../plans/2026-10-03-piloto-a3.md) está completado. La auditoría produjo candidatos históricos de ambos sentidos; su operación actual permanece sin verificar. Consultar los [resultados y límites](../data/a3-audit.md).
 
-Los repositorios privados están preparados y el frontend sigue acordado con React + Vite. El siguiente incremento debe definir la primera interfaz sobre estos datos; todavía no hay una aplicación, API ni planificador implementados.
+Los repositorios privados están preparados y el frontend React + Vite ya integra un explorador A3. El siguiente incremento amplía la interfaz al [catálogo histórico completo](2026-10-04-catalogo-historico-design.md), conservando los sentidos pendientes y la operación sin verificar. La API y el planificador siguen pendientes.

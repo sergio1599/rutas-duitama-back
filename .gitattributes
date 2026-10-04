@@ -1,0 +1,5 @@
+# Catalog hashes bind exact bytes across Windows and Unix checkouts.
+data/derived/catalog/** -text
+# Future explicit collector snapshots must preserve their original bytes.
+data/evidence/catalog/** -text
+data/evidence/catalog-order.json -text
