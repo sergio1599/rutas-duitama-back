@@ -29,6 +29,8 @@ Catálogo orden natural; nombres sin fuente inequívoca quedan null y UI usa 'Si
 Frontend `public/data/catalog/manifest.json`: {schema_version:1, backend:{repository,commit}, catalog_sha256:string}; catálogo copiado byte por byte del backend y SHA verificado por script. Archivo elegido valida identidad/procedencia/geometry hash contra catálogo. `HistoricalRoute` conserva from/to/operator legibles y fuente. `RouteId` dinámico validado por catálogo, no union A3 fija.
 
 ## Task 1: backend catálogo y evidencia
+
+Estado: implementado y aprobado en revisión por tarea (`b0f54f0`). Verificación local: 33 pruebas nuevas pasan; auditoría de 52 fuentes, 2 candidatas y 50 pendientes. Consulta real a OSM y 7 pruebas CLI existentes siguen bloqueadas por el entorno.
 **Files:** Crear tools/route_catalog/{__init__,__main__,catalog,evidence}.py (separar responsabilidades si tamaño lo requiere), tests/route_catalog/, docs/data/historical-catalog.md, data/derived/catalog/. Modificar solo helpers A3 cuando necesario preservando CLI/regresiones.
 **Interfaces:** `python -m tools.route_catalog audit --source DIR --output DIR --evidence FILE` (evidencia opcional); `python -m tools.route_catalog collect-evidence --source DIR --output DIR`. Evidence schema1/routes mapa IDs mismo contrato occurrences/provenance A3, subset permitido. Mantener A3 original íntegro.
 - [ ] RED pruebas metadatos consistentes/ambiguos,52inventario, fallos por sentido, missing/hashwrong evidence, repetidos/oneway/huecos, aislamiento destinos y antiguos resultados.
