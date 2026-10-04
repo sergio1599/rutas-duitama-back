@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "source_commit": "3c09710127d387425898de578a0a91134b2f221e",
+  "catalog_sha256": "25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68",
+  "summary": {
+    "directions": 52,
+    "candidate": 52,
+    "needs_review": 0,
+    "automatic_collection": 45,
+    "documented_identity_review": 7
+  },
+  "source_bytes_unchanged": true,
+  "snapshot_hashes_verified": true,
+  "latest_version_before_extraction": true,
+  "exact_coverage_unique_orientation_verified": true,
+  "operational_validity": "unverified",
+  "routes": {
+    "A1-1": {
+      "relation_id": 6525438,
+      "relation_version": 21,
+      "occurrences": 54,
+      "positions": 131,
+      "identity_method": "explicit_ref"
+    },
+    "A1-2": {
+      "relation_id": 6525439,
+      "relation_version": 21,
+      "occurrences": 49,
+      "positions": 131,
+      "identity_method": "explicit_ref"
+    },
+    "A2-1": {
+      "relation_id": 6537339,
+      "relation_version": 12,
+      "occurrences": 46,
+      "positions": 132,
+      "identity_method": "explicit_ref"
+    },
+    "A2-2": {
+      "relation_id": 6536901,
+      "relation_version": 16,
+      "occurrences": 48,
+      "positions": 132,
+      "identity_method": "explicit_ref"
+    },
+    "A3-1": {
+      "relation_id": 6537685,
+      "relation_version": 19,
+      "occurrences": 36,
+      "positions": 108,
+      "identity_method": "explicit_ref"
+    },
+    "A3-2": {
+      "relation_id": 6537708,
+      "relation_version": 13,
+      "occurrences": 33,
+      "positions": 102,
+      "identity_method": "explicit_ref"
+    },
+    "A4-1": {
+      "relation_id": 6580948,
+      "relation_version": 7,
+      "occurrences": 41,
+      "positions": 153,
+      "identity_method": "explicit_ref"
+    },
+    "A4-2": {
+      "relation_id": 6580945,
+      "relation_version": 7,
+      "occurrences": 42,
+      "positions": 140,
+      "identity_method": "explicit_ref"
+    },
+    "A5-1": {
+      "relation_id": 6577929,
+      "relation_version": 10,
+      "occurrences": 55,
+      "positions": 138,
+      "identity_method": "explicit_ref"
+    },
+    "A5-2": {
+      "relation_id": 6577928,
+      "relation_version": 8,
+      "occurrences": 58,
+      "positions": 139,
+      "identity_method": "explicit_ref"
+    },
+    "A6-1": {
+      "relation_id": 6577923,
+      "relation_version": 12,
+      "occurrences": 48,
+      "positions": 201,
+      "identity_method": "explicit_ref"
+    },
+    "A6-2": {
+      "relation_id": 6577924,
+      "relation_version": 11,
+      "occurrences": 52,
+      "positions": 225,
+      "identity_method": "explicit_ref"
+    },
+    "A7-1": {
+      "relation_id": 6577794,
+      "relation_version": 6,
+      "occurrences": 37,
+      "positions": 100,
+      "identity_method": "explicit_ref"
+    },
+    "A7-2": {
+      "relation_id": 6577793,
+      "relation_version": 11,
+      "occurrences": 44,
+      "positions": 113,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "A8-1": {
+      "relation_id": 6581619,
+      "relation_version": 5,
+      "occurrences": 43,
+      "positions": 111,
+      "identity_method": "explicit_ref"
+    },
+    "A8-2": {
+      "relation_id": 6581632,
+      "relation_version": 4,
+      "occurrences": 32,
+      "positions": 87,
+      "identity_method": "explicit_ref"
+    },
+    "A9-1": {
+      "relation_id": 6583179,
+      "relation_version": 5,
+      "occurrences": 25,
+      "positions": 84,
+      "identity_method": "explicit_ref"
+    },
+    "A9-2": {
+      "relation_id": 6583165,
+      "relation_version": 5,
+      "occurrences": 46,
+      "positions": 119,
+      "identity_method": "explicit_ref"
+    },
+    "A10-1": {
+      "relation_id": 6553806,
+      "relation_version": 17,
+      "occurrences": 51,
+      "positions": 173,
+      "identity_method": "explicit_ref"
+    },
+    "A10-2": {
+      "relation_id": 6553807,
+      "relation_version": 14,
+      "occurrences": 46,
+      "positions": 170,
+      "identity_method": "explicit_ref"
+    },
+    "A11-1": {
+      "relation_id": 6583715,
+      "relation_version": 5,
+      "occurrences": 31,
+      "positions": 177,
+      "identity_method": "explicit_ref"
+    },
+    "A11-2": {
+      "relation_id": 6583741,
+      "relation_version": 5,
+      "occurrences": 36,
+      "positions": 157,
+      "identity_method": "explicit_ref"
+    },
+    "A12-1": {
+      "relation_id": 6585999,
+      "relation_version": 3,
+      "occurrences": 47,
+      "positions": 167,
+      "identity_method": "explicit_ref"
+    },
+    "A12-2": {
+      "relation_id": 6586139,
+      "relation_version": 3,
+      "occurrences": 58,
+      "positions": 204,
+      "identity_method": "explicit_ref"
+    },
+    "A13-1": {
+      "relation_id": 6553862,
+      "relation_version": 17,
+      "occurrences": 50,
+      "positions": 136,
+      "identity_method": "explicit_ref"
+    },
+    "A13-2": {
+      "relation_id": 6553863,
+      "relation_version": 17,
+      "occurrences": 47,
+      "positions": 136,
+      "identity_method": "explicit_ref"
+    },
+    "B1-1": {
+      "relation_id": 6577983,
+      "relation_version": 6,
+      "occurrences": 49,
+      "positions": 90,
+      "identity_method": "explicit_ref"
+    },
+    "B1-2": {
+      "relation_id": 6578132,
+      "relation_version": 2,
+      "occurrences": 58,
+      "positions": 139,
+      "identity_method": "explicit_ref"
+    },
+    "B2-1": {
+      "relation_id": 6578116,
+      "relation_version": 5,
+      "occurrences": 62,
+      "positions": 157,
+      "identity_method": "explicit_ref"
+    },
+    "B2-2": {
+      "relation_id": 6578069,
+      "relation_version": 6,
+      "occurrences": 69,
+      "positions": 190,
+      "identity_method": "explicit_ref"
+    },
+    "B3-1": {
+      "relation_id": 6593895,
+      "relation_version": 3,
+      "occurrences": 35,
+      "positions": 84,
+      "identity_method": "explicit_ref"
+    },
+    "B3-2": {
+      "relation_id": 6593890,
+      "relation_version": 3,
+      "occurrences": 17,
+      "positions": 41,
+      "identity_method": "explicit_ref"
+    },
+    "B4-1": {
+      "relation_id": 6577937,
+      "relation_version": 7,
+      "occurrences": 21,
+      "positions": 46,
+      "identity_method": "explicit_ref"
+    },
+    "B4-2": {
+      "relation_id": 6577953,
+      "relation_version": 5,
+      "occurrences": 33,
+      "positions": 65,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "B5-1": {
+      "relation_id": 6594040,
+      "relation_version": 3,
+      "occurrences": 51,
+      "positions": 134,
+      "identity_method": "explicit_ref"
+    },
+    "B5-2": {
+      "relation_id": 6594023,
+      "relation_version": 2,
+      "occurrences": 47,
+      "positions": 122,
+      "identity_method": "explicit_ref"
+    },
+    "B6-1": {
+      "relation_id": 6593970,
+      "relation_version": 2,
+      "occurrences": 55,
+      "positions": 143,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "B6-2": {
+      "relation_id": 6593910,
+      "relation_version": 1,
+      "occurrences": 49,
+      "positions": 108,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "B7-1": {
+      "relation_id": 6594044,
+      "relation_version": 2,
+      "occurrences": 40,
+      "positions": 159,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "B7-2": {
+      "relation_id": 6594055,
+      "relation_version": 2,
+      "occurrences": 53,
+      "positions": 174,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "C1-1": {
+      "relation_id": 6578111,
+      "relation_version": 8,
+      "occurrences": 56,
+      "positions": 192,
+      "identity_method": "explicit_ref"
+    },
+    "C1-2": {
+      "relation_id": 6578112,
+      "relation_version": 9,
+      "occurrences": 65,
+      "positions": 193,
+      "identity_method": "explicit_ref"
+    },
+    "C2-1": {
+      "relation_id": 6594043,
+      "relation_version": 5,
+      "occurrences": 79,
+      "positions": 206,
+      "identity_method": "explicit_ref"
+    },
+    "C2-2": {
+      "relation_id": 6578061,
+      "relation_version": 11,
+      "occurrences": 80,
+      "positions": 218,
+      "identity_method": "explicit_ref"
+    },
+    "C3-1": {
+      "relation_id": 6594071,
+      "relation_version": 6,
+      "occurrences": 74,
+      "positions": 204,
+      "identity_method": "explicit_ref"
+    },
+    "C3-2": {
+      "relation_id": 6594078,
+      "relation_version": 6,
+      "occurrences": 64,
+      "positions": 193,
+      "identity_method": "documented_absent_ref_review"
+    },
+    "C5-1": {
+      "relation_id": 6578133,
+      "relation_version": 10,
+      "occurrences": 62,
+      "positions": 169,
+      "identity_method": "explicit_ref"
+    },
+    "C5-2": {
+      "relation_id": 6578057,
+      "relation_version": 8,
+      "occurrences": 66,
+      "positions": 183,
+      "identity_method": "explicit_ref"
+    },
+    "C7-1": {
+      "relation_id": 6594080,
+      "relation_version": 4,
+      "occurrences": 67,
+      "positions": 202,
+      "identity_method": "explicit_ref"
+    },
+    "C7-2": {
+      "relation_id": 6594070,
+      "relation_version": 2,
+      "occurrences": 82,
+      "positions": 298,
+      "identity_method": "explicit_ref"
+    },
+    "C8-1": {
+      "relation_id": 6577914,
+      "relation_version": 9,
+      "occurrences": 57,
+      "positions": 168,
+      "identity_method": "explicit_ref"
+    },
+    "C8-2": {
+      "relation_id": 6577915,
+      "relation_version": 9,
+      "occurrences": 55,
+      "positions": 157,
+      "identity_method": "explicit_ref"
+    }
+  }
+}

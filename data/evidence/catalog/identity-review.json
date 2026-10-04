@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-04T19:58:01Z",
+  "method": "Offline absent-ref identity corroboration; strict collector result retained",
+  "operational_validity": "unverified",
+  "routes": {
+    "A7-2": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6577793,
+      "route_code": "A7",
+      "source_name": "A7-2.geojson",
+      "source_sha256": "5aaf42f22812b016a6dfb3e6b1509c8ed36116a4d03512c68b28b61e25802e1d",
+      "source_ref_present": "A7",
+      "historical_ref": null,
+      "historical_name": "A7 - Cerro pino - San antonio norte",
+      "corroboration": {
+        "from": "Cerro pino",
+        "to": "San antonio norte",
+        "operator": "Tundama"
+      },
+      "relation_version": 11,
+      "relation_timestamp": "2016-09-24T20:33:35Z",
+      "extraction_timestamp": "2016-10-02T02:12:02Z",
+      "occurrences": 44,
+      "operational_validity": "unverified"
+    },
+    "B4-2": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6577953,
+      "route_code": "B4",
+      "source_name": "B4-2.geojson",
+      "source_sha256": "80cf6f45a744d595f795bdad20b020cee05601060e5885c67f478fa3bad1ce56",
+      "source_ref_present": "B4",
+      "historical_ref": null,
+      "historical_name": "B4 - Villas del mundial - Colegio Seminario",
+      "corroboration": {
+        "from": "Villas del mundial",
+        "to": "Colegio Seminario",
+        "operator": "Cootraheroes"
+      },
+      "relation_version": 5,
+      "relation_timestamp": "2016-09-17T20:23:31Z",
+      "extraction_timestamp": "2016-10-02T02:17:03Z",
+      "occurrences": 33,
+      "operational_validity": "unverified"
+    },
+    "B6-1": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6593970,
+      "route_code": "B6",
+      "source_name": "B6-1.geojson",
+      "source_sha256": "4385466120d82ebd071df09465d667f48bb52a96f5cb394eeb1736416eea343f",
+      "source_ref_present": "B6",
+      "historical_ref": null,
+      "historical_name": "B6 - Barrio La Gruta - Simon Bolivar",
+      "corroboration": {
+        "from": "Barrio La Gruta",
+        "to": "Simon Bolivar",
+        "operator": "Cootraheroes"
+      },
+      "relation_version": 2,
+      "relation_timestamp": "2016-09-20T14:08:53Z",
+      "extraction_timestamp": "2016-10-02T02:17:03Z",
+      "occurrences": 55,
+      "operational_validity": "unverified"
+    },
+    "B6-2": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6593910,
+      "route_code": "B6",
+      "source_name": "B6-2.geojson",
+      "source_sha256": "ed83c32517a273a4fcb7452fddaeaffabc886615a6d15881e46e23b4a8809d3c",
+      "source_ref_present": "B6",
+      "historical_ref": null,
+      "historical_name": "B6 - Simon Bolivar - Barrio La Gruta",
+      "corroboration": {
+        "from": "Simon Bolivar",
+        "to": "Barrio La Gruta",
+        "operator": "Cootraheroes"
+      },
+      "relation_version": 1,
+      "relation_timestamp": "2016-09-17T20:22:57Z",
+      "extraction_timestamp": "2016-10-02T02:18:03Z",
+      "occurrences": 49,
+      "operational_validity": "unverified"
+    },
+    "B7-1": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6594044,
+      "route_code": "B7",
+      "source_name": "B7-1.geojson",
+      "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+      "source_ref_present": "B7",
+      "historical_ref": null,
+      "historical_name": "B7 - Colegio Seminario - Urb Paraiso",
+      "corroboration": {
+        "from": "Colegio Seminario",
+        "to": "Urb Paraiso",
+        "operator": "Cootraheroes"
+      },
+      "relation_version": 2,
+      "relation_timestamp": "2016-09-17T22:09:57Z",
+      "extraction_timestamp": "2016-10-02T02:18:03Z",
+      "occurrences": 40,
+      "operational_validity": "unverified"
+    },
+    "B7-2": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6594055,
+      "route_code": "B7",
+      "source_name": "B7-2.geojson",
+      "source_sha256": "9e1c108dd1bce6e452c8e7c160ee2d22ecd6097025a078a1be2a2ebe90af9163",
+      "source_ref_present": "B7",
+      "historical_ref": null,
+      "historical_name": "B7 - Urb Paraiso - Colegio Seminario",
+      "corroboration": {
+        "from": "Urb Paraiso",
+        "to": "Colegio Seminario",
+        "operator": "Cootraheroes"
+      },
+      "relation_version": 2,
+      "relation_timestamp": "2016-09-20T14:05:12Z",
+      "extraction_timestamp": "2016-10-02T02:18:03Z",
+      "occurrences": 53,
+      "operational_validity": "unverified"
+    },
+    "C3-2": {
+      "decision": "confirmed_absent_ref_only",
+      "relation_id": 6594078,
+      "route_code": "C3",
+      "source_name": "C3-2.geojson",
+      "source_sha256": "57af9ec56cee4a916b76e0fc708a950bc409ca5be9c595f1e093b46008e478ca",
+      "source_ref_present": "C3",
+      "historical_ref": null,
+      "historical_name": "C3 - Barrio Primero de Mayo - Ciudadela Industrial",
+      "corroboration": {
+        "from": "Barrio Primero de Mayo",
+        "to": "Ciudadela Industrial",
+        "operator": "Tures"
+      },
+      "relation_version": 6,
+      "relation_timestamp": "2016-09-26T22:52:58Z",
+      "extraction_timestamp": "2016-10-02T02:20:03Z",
+      "occurrences": 64,
+      "operational_validity": "unverified"
+    }
+  }
+}

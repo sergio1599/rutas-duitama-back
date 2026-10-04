@@ -12,10 +12,8 @@
       "from": "Juan Grande",
       "to": "11 de Mayo",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A1-1.geojson",
         "sha256": "8eb025ba37009b40e07621345cbf6724440e43d5d84c0c8a7f6b8e3a795b1755",
@@ -23,7 +21,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A1-1-candidate.geojson",
+        "sha256": "e4f8e84e746475ee340597184cf9614428a796d66f13351e5e3e358081a908f1"
+      }
     },
     {
       "id": "A1-2",
@@ -32,10 +33,8 @@
       "from": "11 de Mayo",
       "to": "Juan Grande",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A1-2.geojson",
         "sha256": "4a2b7e3a20e2462f62b530c4db45c3e056ec9ecfe4fe870126856d67f04f753d",
@@ -43,7 +42,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A1-2-candidate.geojson",
+        "sha256": "158d47b1e265e6e226e50e9c04dbadbe3b8f6cb1298d7d1d5069f2fce14d003d"
+      }
     },
     {
       "id": "A2-1",
@@ -52,10 +54,8 @@
       "from": "Juan Grande",
       "to": "11 de Mayo",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A2-1.geojson",
         "sha256": "98f725f5997ca3ef65b6f817ba71177165500f956f3a150b26a8f278c200f59f",
@@ -63,7 +63,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A2-1-candidate.geojson",
+        "sha256": "033b8a29b3b904412a7bbcc0880361a3c42e7a1db0748ad5cc941f4bc3363ac8"
+      }
     },
     {
       "id": "A2-2",
@@ -72,10 +75,8 @@
       "from": "11 de Mayo",
       "to": "Juan Grande",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A2-2.geojson",
         "sha256": "1038967f9d3f9600bbf1f924e5ce0a65a450d399eb5e8fe237c4a0ae6c4b1e38",
@@ -83,7 +84,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A2-2-candidate.geojson",
+        "sha256": "9c7941f642bbcee4f317d1bbae9a6a4b8d8dbf882010cda381c1e5143ac3fdc0"
+      }
     },
     {
       "id": "A3-1",
@@ -103,7 +107,7 @@
       "operational_validity": "unverified",
       "geometry": {
         "file": "A3-1-candidate.geojson",
-        "sha256": "924a17667e601c3204faaa9881396db3cc5aa218d8a189835714859926ace740"
+        "sha256": "03fd1a06b6512db7364f0cc08806417bb13ce9f76432e14b021b5c2c80928f2f"
       }
     },
     {
@@ -124,7 +128,7 @@
       "operational_validity": "unverified",
       "geometry": {
         "file": "A3-2-candidate.geojson",
-        "sha256": "7b58a56f65655e93f5ac260b9280cb4656e091237852450b825d9eb6ca327631"
+        "sha256": "f2385871d9d7bc41d0f880a1bc268007d6c2dcff043b14078ffbe81249a72f8e"
       }
     },
     {
@@ -134,10 +138,8 @@
       "from": "Cerro Pino",
       "to": "Tocogua",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A4-1.geojson",
         "sha256": "76e0840fd8218ffae22825d7dbf0c081eb9313a9a7f7599db1e73b55d4ff2b6f",
@@ -145,7 +147,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A4-1-candidate.geojson",
+        "sha256": "97011496fb97d37ba6ecf8290cf514067ae4893374ebcff26aa056e615d0193a"
+      }
     },
     {
       "id": "A4-2",
@@ -154,10 +159,8 @@
       "from": "Tocogua",
       "to": "Cerro Pino",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A4-2.geojson",
         "sha256": "8a309cf7d057316e7c0004f467579aea625b9f37608acfe7bed1d0fc42390f24",
@@ -165,7 +168,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A4-2-candidate.geojson",
+        "sha256": "c3b54c46c67e1f4a36c3697c0af75aa0c7c0d86464f233656dd80eb3d389f7fd"
+      }
     },
     {
       "id": "A5-1",
@@ -174,10 +180,8 @@
       "from": "Barrio El Progreso",
       "to": "Higueras",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A5-1.geojson",
         "sha256": "4d1014aa951538db674fa9c3c70b1abea8847d8f4c478d353769589216d8e143",
@@ -185,7 +189,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A5-1-candidate.geojson",
+        "sha256": "cab858dc02e710792fdbd1d8fb8895ce3023aa8b740eebb82bf04572ec1a1a49"
+      }
     },
     {
       "id": "A5-2",
@@ -194,10 +201,8 @@
       "from": "Villa del Prado",
       "to": "Barrio El Progreso",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A5-2.geojson",
         "sha256": "7def93f4621891e052e36e9430367e37d2ca4c997e1df5f39ee78872126eaafa",
@@ -205,7 +210,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A5-2-candidate.geojson",
+        "sha256": "122a3175ab1137915934f73185aca220100436724fb83e03f05700819db50627"
+      }
     },
     {
       "id": "A6-1",
@@ -214,10 +222,8 @@
       "from": "La Trinidad",
       "to": "Santa Lucia",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A6-1.geojson",
         "sha256": "5aab3ee788b9152af7ec4e998ea744dad827aa5437590adc553af44b6f4e341b",
@@ -225,7 +231,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A6-1-candidate.geojson",
+        "sha256": "1e92ab0185ca84e3b9ed53067cb5187a1dcd070f9c4988e2a6a7fe62224bc844"
+      }
     },
     {
       "id": "A6-2",
@@ -234,10 +243,8 @@
       "from": "Santa Lucia",
       "to": "La trinidad",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A6-2.geojson",
         "sha256": "a364adc8e554de3128598c252c81f380a7c4dcadf5da815bbf014938e60d9ffa",
@@ -245,7 +252,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A6-2-candidate.geojson",
+        "sha256": "097067e598e2aeb8b346047049d5ad7c978a005b841bfd4aeacf412190aff98b"
+      }
     },
     {
       "id": "A7-1",
@@ -254,10 +264,8 @@
       "from": "San antonio norte",
       "to": "Cerro pino",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A7-1.geojson",
         "sha256": "5757526975b349fe0db7bbbf5fb71aad072fb090020643b291d0b9f76d9f3d51",
@@ -265,7 +273,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A7-1-candidate.geojson",
+        "sha256": "21ee06e22a26b23fabb8f013e9560c1136f981e74abddc319e8875b35125489e"
+      }
     },
     {
       "id": "A7-2",
@@ -274,10 +285,8 @@
       "from": "Cerro pino",
       "to": "San antonio norte",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A7-2.geojson",
         "sha256": "5aaf42f22812b016a6dfb3e6b1509c8ed36116a4d03512c68b28b61e25802e1d",
@@ -285,7 +294,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A7-2-candidate.geojson",
+        "sha256": "706b034817745488f095ddd0f2dddbaaa77af94b5cd731dccfd782f631b3657f"
+      }
     },
     {
       "id": "A8-1",
@@ -294,10 +306,8 @@
       "from": "Cerro Pino",
       "to": "Postobon",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A8-1.geojson",
         "sha256": "cd68fd42d852fffe63c5577da01479b191ea9f29be1f5fdd4fea95bca9cb9a02",
@@ -305,7 +315,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A8-1-candidate.geojson",
+        "sha256": "1e73e1798acf20b84528befab3b60eb229a178a951fdec7d0d324253b056e4e6"
+      }
     },
     {
       "id": "A8-2",
@@ -314,10 +327,8 @@
       "from": "Postobon",
       "to": "Cerro Pino",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A8-2.geojson",
         "sha256": "6643a40064c89c35527003954c0200ee442ca52ec4cfdc75d5a17ad854529014",
@@ -325,7 +336,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A8-2-candidate.geojson",
+        "sha256": "f405c1b85cfcb4b09df7dfa5c057b4376fa6fd2f17b0a1944ac9d7af788ea4ca"
+      }
     },
     {
       "id": "A9-1",
@@ -334,10 +348,8 @@
       "from": "Cerro Pino",
       "to": "Terminal de Transportes Nuevo",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A9-1.geojson",
         "sha256": "4ed7f666707826eaaef926ccea8b98daa24a247e606dba0f7e3f90cad3a31707",
@@ -345,7 +357,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A9-1-candidate.geojson",
+        "sha256": "3a6054793705220bf79c742f187d2446195b4e910ba22eea24143324dd4872b8"
+      }
     },
     {
       "id": "A9-2",
@@ -354,10 +369,8 @@
       "from": "Terminal de Transportes Nuevo",
       "to": "Cerro Pino",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A9-2.geojson",
         "sha256": "93b2c647913573fcf7853033ffc7cb7221705f698ca968030b73d4f6e2f23e67",
@@ -365,7 +378,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A9-2-candidate.geojson",
+        "sha256": "1718628b84b51deda643b4dd4e02f6a518df5de5230d4719f946d89eef59415b"
+      }
     },
     {
       "id": "A10-1",
@@ -374,10 +390,8 @@
       "from": "Barrio Colombia",
       "to": "Ciudadela Industrial",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A10-1.geojson",
         "sha256": "3ba8adb9539cef8705b899eb96f2c9b7e93beda55b53e9ef496ac6dffaebdeea",
@@ -385,7 +399,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A10-1-candidate.geojson",
+        "sha256": "1d2cfe2cc7765d56c43f66b86b1c14e58ef54e5f5ef8d8497e58c2b04fe85b5e"
+      }
     },
     {
       "id": "A10-2",
@@ -394,10 +411,8 @@
       "from": "Ciudadela Industrial",
       "to": "Barrio Colombia",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A10-2.geojson",
         "sha256": "4f4a11efc796250ff71185ca72a158c5da522763322165dd9f4983170eaf3f75",
@@ -405,7 +420,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A10-2-candidate.geojson",
+        "sha256": "08f40666e8b14dc0914a18dbe9244f12b92e9c6c5570bc2e57f69be45d0f3b92"
+      }
     },
     {
       "id": "A11-1",
@@ -414,10 +432,8 @@
       "from": "Terminal Antiguo",
       "to": "Vereda La Trinidad",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A11-1.geojson",
         "sha256": "e631bc5495090c61e28d5112188b83373bd107a50ede79e88de82ba2b43872f3",
@@ -425,7 +441,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A11-1-candidate.geojson",
+        "sha256": "7fc3b89e31989f4b4b0298d300f63d7433e0d9054b10715873ad24ecff010121"
+      }
     },
     {
       "id": "A11-2",
@@ -434,10 +453,8 @@
       "from": "Vereda La Trinidad",
       "to": "Terminal Antiguo",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A11-2.geojson",
         "sha256": "f8d826642bb7ec86b5f9c505dc5e1c3fac251a4ce8af1fb6e4866241778a721d",
@@ -445,7 +462,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A11-2-candidate.geojson",
+        "sha256": "1e3569b9ebdb536c744a52af95fcdfbdaeb721e6f40dd1060b94c663b499306f"
+      }
     },
     {
       "id": "A12-1",
@@ -454,10 +474,8 @@
       "from": "Higueras",
       "to": "San Pedro",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A12-1.geojson",
         "sha256": "64bf5f21d0f56bbaecb274d80876745aadaab37ac7aadba16f37b7abd2ec3cb8",
@@ -465,7 +483,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A12-1-candidate.geojson",
+        "sha256": "56eae3bb2aa75bc89390db22397c095bafa62c92828f05f22e894420c5cc9fe3"
+      }
     },
     {
       "id": "A12-2",
@@ -474,10 +495,8 @@
       "from": "San Pedro",
       "to": "Higueras",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A12-2.geojson",
         "sha256": "860b3f1edd18c920752488d979f65e61f2b67c5dbc09f3bd75626ea457f7d923",
@@ -485,7 +504,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A12-2-candidate.geojson",
+        "sha256": "3b002b9e42d120cde7b1080a86081242865ddf113aa02eb286cf341082c34919"
+      }
     },
     {
       "id": "A13-1",
@@ -494,10 +516,8 @@
       "from": "Cerro Pino",
       "to": "La Frontera San Luis",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A13-1.geojson",
         "sha256": "203b1891681871705ef6eb22bd1091449eadc0f887cc1aba1c6632a32d7e3863",
@@ -505,7 +525,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A13-1-candidate.geojson",
+        "sha256": "5be90468a3b1e4d35e724b98fa7625e887b13cb89cabf146b4a5018848bf9b15"
+      }
     },
     {
       "id": "A13-2",
@@ -514,10 +537,8 @@
       "from": "La Frontera San Luis",
       "to": "Cerro Pino",
       "operator": "Tundama",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "A13-2.geojson",
         "sha256": "f19a144e4fd55a72582f66accb34feab5704169e6676d08f309f431e6e33893b",
@@ -525,7 +546,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "A13-2-candidate.geojson",
+        "sha256": "47ceab6a0e4bb01006c39c7c7b250583f7e27e05e51199744badeef166eb1352"
+      }
     },
     {
       "id": "B1-1",
@@ -534,10 +558,8 @@
       "from": "Barrio La Esperanza",
       "to": "Colegio San Diego",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B1-1.geojson",
         "sha256": "355312938b59183a89c05909ab375012e80a7802c01cd4cd87220f2c259ef535",
@@ -545,7 +567,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B1-1-candidate.geojson",
+        "sha256": "e3db367ce0826e10c828233460fda76687625dd8bf6ecc10b40275037e8eb6aa"
+      }
     },
     {
       "id": "B1-2",
@@ -554,10 +579,8 @@
       "from": "Colegio San Diego",
       "to": "Barrio La Esperanza",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B1-2.geojson",
         "sha256": "c5f6c2d839df244600cad13edabfd451e4f3a0c9f28b6409df9bb78bdbc5a2b4",
@@ -565,7 +588,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B1-2-candidate.geojson",
+        "sha256": "c9ab99cb5a58bb00a31cadf4c85a65351f49f4c3026b4cea2554b0c5b074cb5f"
+      }
     },
     {
       "id": "B2-1",
@@ -574,10 +600,8 @@
       "from": "Parroquia San Cayetano",
       "to": "Pueblito Boyacense",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B2-1.geojson",
         "sha256": "4869d4ccc1c0a10a341fb1d452ff25ae56b64174630780b12db82238c5bfbad1",
@@ -585,7 +609,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B2-1-candidate.geojson",
+        "sha256": "ef25ab001a298d64a07de7dede6f7f15ce9e4c6e2754d441e05cd6b2a7e01725"
+      }
     },
     {
       "id": "B2-2",
@@ -594,10 +621,8 @@
       "from": "Pueblito Boyacense",
       "to": "Parroquia San Cayetano",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B2-2.geojson",
         "sha256": "7f98909f7859cf5ac3589816a5242b8892a2981ed97d16b4a3345efdcc9ae589",
@@ -605,7 +630,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B2-2-candidate.geojson",
+        "sha256": "fa7be8f298cff5a56c7de805c721936e5b9600ef78b5c0ddf9e93969a473054c"
+      }
     },
     {
       "id": "B3-1",
@@ -614,10 +642,8 @@
       "from": "Centro",
       "to": "Villa Korina",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B3-1.geojson",
         "sha256": "dcae8999a7d299e6a91d762bc3b2745ebfb75c9f42e44850f309ec052c129c9f",
@@ -625,7 +651,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B3-1-candidate.geojson",
+        "sha256": "9ce7c9347551ad8c617b4f5881740d4e9a2b196f9f0c4d6974507c44c2d3ce66"
+      }
     },
     {
       "id": "B3-2",
@@ -634,10 +663,8 @@
       "from": "Villa Korina",
       "to": "centro",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B3-2.geojson",
         "sha256": "43a2ad44fe3694836cab5524c1c488c4b9879499009e94974ea59f6910947dd9",
@@ -645,7 +672,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B3-2-candidate.geojson",
+        "sha256": "7972a256fe92d025eaacfe62d339ca89e3c7bcbb43698d63237d19673eef35d2"
+      }
     },
     {
       "id": "B4-1",
@@ -654,10 +684,8 @@
       "from": "Colegio Seminario",
       "to": "Villas del mundial",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B4-1.geojson",
         "sha256": "5d10f6e584c6dd0f357a6c457023bb0242dd75090a13d2b8e9d4a383b829f057",
@@ -665,7 +693,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B4-1-candidate.geojson",
+        "sha256": "21fd81155262fcb9eb31f8f83e10bc26717800af5cef5979674faed5ce690c46"
+      }
     },
     {
       "id": "B4-2",
@@ -674,10 +705,8 @@
       "from": "Villas del mundial",
       "to": "Colegio Seminario",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B4-2.geojson",
         "sha256": "80cf6f45a744d595f795bdad20b020cee05601060e5885c67f478fa3bad1ce56",
@@ -685,7 +714,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B4-2-candidate.geojson",
+        "sha256": "58d4b33d254594196d35fb13c9215bab74f8b22c193131ee54c22379243affca"
+      }
     },
     {
       "id": "B5-1",
@@ -694,10 +726,8 @@
       "from": "Barrio El Recreo",
       "to": "Juan Grande",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B5-1.geojson",
         "sha256": "953c4a0237b7dfeff251725e977f749f3ac0ad62df4db6d4928f00c6a9e82383",
@@ -705,7 +735,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B5-1-candidate.geojson",
+        "sha256": "4ba66e901e8894190dcf52e08f4f1bc63961af3e985ef0c409aa8da1b63c4fb7"
+      }
     },
     {
       "id": "B5-2",
@@ -714,10 +747,8 @@
       "from": "Juan Grande",
       "to": "Barrio el Recreo",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B5-2.geojson",
         "sha256": "1f9b206b2746b67a19304b79dac83e47ba08bca40f5c6b4f3d20cb9da616f9ad",
@@ -725,7 +756,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B5-2-candidate.geojson",
+        "sha256": "9dd6896c4b8a8b67d90f74e010115670c6e78d61b73d32e32e3420775be08217"
+      }
     },
     {
       "id": "B6-1",
@@ -734,10 +768,8 @@
       "from": "Barrio La Gruta",
       "to": "Simon Bolivar",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B6-1.geojson",
         "sha256": "4385466120d82ebd071df09465d667f48bb52a96f5cb394eeb1736416eea343f",
@@ -745,7 +777,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B6-1-candidate.geojson",
+        "sha256": "494f57b3f3feec957f0677737aafc2698122589ef15986412e40e81641db092e"
+      }
     },
     {
       "id": "B6-2",
@@ -754,10 +789,8 @@
       "from": "Simon Bolivar",
       "to": "Barrio La Gruta",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B6-2.geojson",
         "sha256": "ed83c32517a273a4fcb7452fddaeaffabc886615a6d15881e46e23b4a8809d3c",
@@ -765,7 +798,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B6-2-candidate.geojson",
+        "sha256": "8ed49015120d650b6fe3e26756568a46265b60f62f723d8bca6a56de0ed31031"
+      }
     },
     {
       "id": "B7-1",
@@ -774,10 +810,8 @@
       "from": "Colegio Seminario",
       "to": "Urb Paraiso",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B7-1.geojson",
         "sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
@@ -785,7 +819,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B7-1-candidate.geojson",
+        "sha256": "11b2ca551bf67928774fd7a587ce6806ffaaf2cbad22a2e86eb4bce040de4cf1"
+      }
     },
     {
       "id": "B7-2",
@@ -794,10 +831,8 @@
       "from": "Urb Paraiso",
       "to": "Colegio Seminario",
       "operator": "Cootraheroes",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "B7-2.geojson",
         "sha256": "9e1c108dd1bce6e452c8e7c160ee2d22ecd6097025a078a1be2a2ebe90af9163",
@@ -805,7 +840,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "B7-2-candidate.geojson",
+        "sha256": "e160c56ec4950ef5420f0a5573159d5f513b1095feb8356aa091070b811721aa"
+      }
     },
     {
       "id": "C1-1",
@@ -814,10 +852,8 @@
       "from": "Barrio el Cargua.",
       "to": "Ciudadela Industrial.",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C1-1.geojson",
         "sha256": "a4664dfece41b42dd4e773eee8c4166ad1fbbcff0bdffe3ef1af5566f97fba93",
@@ -825,7 +861,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C1-1-candidate.geojson",
+        "sha256": "1a7bf3679918ebfea339c95f8ed403670c49aa41174695b409970e5905bb6a5b"
+      }
     },
     {
       "id": "C1-2",
@@ -834,10 +873,8 @@
       "from": "Ciudadela Industrial",
       "to": "Barrio el Cargua.",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C1-2.geojson",
         "sha256": "cb9217c99c3c767766de68551790773570ba0a3765b2da434c712ba3f38ddf47",
@@ -845,7 +882,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C1-2-candidate.geojson",
+        "sha256": "e4a87eea733de3cf59560724c9bf1209cf82fa470ac723ab6e71bacf52eecb48"
+      }
     },
     {
       "id": "C2-1",
@@ -854,10 +894,8 @@
       "from": "La Esperanza",
       "to": "Vereda Siratá",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C2-1.geojson",
         "sha256": "a1e6914fa4618f292afc7c0d07489f7c3d03bdcb5c76c5ff109acd2dc316b07b",
@@ -865,7 +903,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C2-1-candidate.geojson",
+        "sha256": "ec771b3dd9422cb0f9a9458cd7b95f611178ce886dd622c53759644cbccf1a69"
+      }
     },
     {
       "id": "C2-2",
@@ -874,10 +915,8 @@
       "from": "Vereda Siratá",
       "to": "La Esperanza",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C2-2.geojson",
         "sha256": "bf4e992b755600a35471e3ddeb72c441d8cb47c8829798e96b44960818de4da4",
@@ -885,7 +924,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C2-2-candidate.geojson",
+        "sha256": "ba5e104c2d6f4ab07e90301b498dc300da518dd0f8b0e2618d8d57b1a745600a"
+      }
     },
     {
       "id": "C3-1",
@@ -894,10 +936,8 @@
       "from": "Ciudadela Industrial",
       "to": "Barrio Primero de Mayo",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C3-1.geojson",
         "sha256": "9c63ec40080976d1567fd6565eecdb667249e38ec98d14ef6665f870232f7f7a",
@@ -905,7 +945,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C3-1-candidate.geojson",
+        "sha256": "b42201ab2070e5c1629931bdeb074160225ecbb5971053ff8177836483e46c72"
+      }
     },
     {
       "id": "C3-2",
@@ -914,10 +957,8 @@
       "from": "Barrio Primero de Mayo",
       "to": "Ciudadela Industrial",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C3-2.geojson",
         "sha256": "57af9ec56cee4a916b76e0fc708a950bc409ca5be9c595f1e093b46008e478ca",
@@ -925,7 +966,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C3-2-candidate.geojson",
+        "sha256": "61ed880040bc052cd292f8b0b375cfec0e60f6d367f2bb3cdad4ab08253a5ad5"
+      }
     },
     {
       "id": "C5-1",
@@ -934,10 +978,8 @@
       "from": "Juan Grande",
       "to": "Ruta Mundial",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C5-1.geojson",
         "sha256": "4ccc7b6d18d20273d9f0428ff461431983de524341f8344eb18f07db02e675f1",
@@ -945,7 +987,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C5-1-candidate.geojson",
+        "sha256": "64d8e19751866bdedabc7dd1f8bae80300b83249e2629ca251f27bc1db062a0c"
+      }
     },
     {
       "id": "C5-2",
@@ -954,10 +999,8 @@
       "from": "Ruta Mundial",
       "to": "Juan Grande",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C5-2.geojson",
         "sha256": "1392b43465b12e93d1a0aa8a7b65583fd2a5e899d3a13b73dad1468a32f3a28a",
@@ -965,7 +1008,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C5-2-candidate.geojson",
+        "sha256": "2033f4970284e3b813dc1a058ba087a52a7d4d22be2adf39ae14378ca2bdf389"
+      }
     },
     {
       "id": "C7-1",
@@ -974,10 +1020,8 @@
       "from": "Juan Grande",
       "to": "San Luis",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C7-1.geojson",
         "sha256": "d7b95ee3b1ec581d64da2cc6610295557089e3435cd3b400b61c2882f0a586d4",
@@ -985,7 +1029,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C7-1-candidate.geojson",
+        "sha256": "d83da2044dba03c90c4b7a6f0e2636e6dc93327d4aada86c8ddfc3c6f732a263"
+      }
     },
     {
       "id": "C7-2",
@@ -994,10 +1041,8 @@
       "from": "San Luis",
       "to": "Juan Grande",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C7-2.geojson",
         "sha256": "beed8fd5ad1adfaa9fa26b8b6aeecb291d5c9b7cc4c6d8828bea714c6b51b4d3",
@@ -1005,7 +1050,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C7-2-candidate.geojson",
+        "sha256": "0a545dd8ade251ed4af29ecea41ec88610a4bbc61cf6b419b0fcb0e14e7f137b"
+      }
     },
     {
       "id": "C8-1",
@@ -1014,10 +1062,8 @@
       "from": "San Antonio Norte",
       "to": "Urbanizacion Guadalupe",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C8-1.geojson",
         "sha256": "ed4e5fea7b91dbeacc597af028f2c07a86caa8f5db1f2af4e685bca10ee2a972",
@@ -1025,7 +1071,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C8-1-candidate.geojson",
+        "sha256": "5fabd9f76332850925cb37c04e3fbabadef31c68834bf17e515443c3faee1957"
+      }
     },
     {
       "id": "C8-2",
@@ -1034,10 +1083,8 @@
       "from": "Urbanizacion Guadalupe",
       "to": "San Antonio Norte",
       "operator": "Tures",
-      "status": "needs_review",
-      "reasons": [
-        "missing_order_evidence"
-      ],
+      "status": "candidate",
+      "reasons": [],
       "source": {
         "name": "C8-2.geojson",
         "sha256": "0d8971fdc601936b2a504ba268d5ef5fa12b09d5ab4b5dd15fad1fb983c828b6",
@@ -1045,7 +1092,10 @@
         "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
       },
       "operational_validity": "unverified",
-      "geometry": null
+      "geometry": {
+        "file": "C8-2-candidate.geojson",
+        "sha256": "51a716e6e0dc2366c9cfd25fbecfd96e26ca77312b93e71e3a92151ce5c14cec"
+      }
     }
   ]
 }

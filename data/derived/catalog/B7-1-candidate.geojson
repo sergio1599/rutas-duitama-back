@@ -1,0 +1,771 @@
+{
+  "type": "FeatureCollection",
+  "provenance": {
+    "source_name": "B7-1.geojson",
+    "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+    "source_timestamp": "2016-10-02T02:18:03Z",
+    "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+    "evidence": {
+      "source_ref": "https://api.openstreetmap.org/api/0.6/relation/6594044/2.json",
+      "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+      "order_sha256": "928e610eda568cf4eb82fd29a04e5f5405d5cd8813f19660cae62de2bc257382",
+      "provenance": {
+        "relation_id": 6594044,
+        "relation_version": 2,
+        "relation_timestamp": "2016-09-17T22:09:57Z",
+        "history_url": "https://api.openstreetmap.org/api/0.6/relation/6594044/history.json",
+        "retrieved_at": "2026-10-04T19:58:01Z",
+        "orientation_solutions": 1,
+        "member_order": "Exact historical relation way member sequence",
+        "orientation": "Unique continuous solution respecting roles and source oneway",
+        "history_snapshot": {
+          "file": "B7-1-relation-6594044-history.json",
+          "sha256": "4a414d2e164596310fdcac52f7022acb2e54f7ff20baddc6db2b4df13a168138"
+        },
+        "relation_snapshot": {
+          "file": "B7-1-relation-6594044-v2.json",
+          "sha256": "b53d24da572c90a29c19ab35319acdace057111eb86e0858aa2edbf279f24300"
+        },
+        "identity_review": {
+          "decision": "confirmed_absent_ref_only",
+          "relation_id": 6594044,
+          "route_code": "B7",
+          "source_name": "B7-1.geojson",
+          "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+          "source_ref_present": "B7",
+          "historical_ref": null,
+          "historical_name": "B7 - Colegio Seminario - Urb Paraiso",
+          "corroboration": {
+            "from": "Colegio Seminario",
+            "to": "Urb Paraiso",
+            "operator": "Cootraheroes"
+          },
+          "relation_version": 2,
+          "relation_timestamp": "2016-09-17T22:09:57Z",
+          "extraction_timestamp": "2016-10-02T02:18:03Z",
+          "occurrences": 40,
+          "operational_validity": "unverified"
+        },
+        "operational_validity": "unverified"
+      },
+      "metadata": {
+        "recorded_at": "2026-10-04T19:58:01Z",
+        "operational_validity": "unverified",
+        "method": "Explicit historical OSM API relation/history retrieval; seven absent-ref cases reviewed offline by exact relation ID, source ref, name and endpoints/operator"
+      }
+    },
+    "operational_validity": "unverified",
+    "status": "candidate",
+    "historical_candidate": true,
+    "route_id": "B7-1",
+    "route_code": "B7",
+    "direction": 1
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source_name": "B7-1.geojson",
+        "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+        "source_timestamp": "2016-10-02T02:18:03Z",
+        "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+        "evidence": {
+          "source_ref": "https://api.openstreetmap.org/api/0.6/relation/6594044/2.json",
+          "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+          "order_sha256": "928e610eda568cf4eb82fd29a04e5f5405d5cd8813f19660cae62de2bc257382",
+          "provenance": {
+            "relation_id": 6594044,
+            "relation_version": 2,
+            "relation_timestamp": "2016-09-17T22:09:57Z",
+            "history_url": "https://api.openstreetmap.org/api/0.6/relation/6594044/history.json",
+            "retrieved_at": "2026-10-04T19:58:01Z",
+            "orientation_solutions": 1,
+            "member_order": "Exact historical relation way member sequence",
+            "orientation": "Unique continuous solution respecting roles and source oneway",
+            "history_snapshot": {
+              "file": "B7-1-relation-6594044-history.json",
+              "sha256": "4a414d2e164596310fdcac52f7022acb2e54f7ff20baddc6db2b4df13a168138"
+            },
+            "relation_snapshot": {
+              "file": "B7-1-relation-6594044-v2.json",
+              "sha256": "b53d24da572c90a29c19ab35319acdace057111eb86e0858aa2edbf279f24300"
+            },
+            "identity_review": {
+              "decision": "confirmed_absent_ref_only",
+              "relation_id": 6594044,
+              "route_code": "B7",
+              "source_name": "B7-1.geojson",
+              "source_sha256": "a6042fe0fb0088ff61a2d038edcdd72d6d9d5bea909878e03cb5ab54cfb49e67",
+              "source_ref_present": "B7",
+              "historical_ref": null,
+              "historical_name": "B7 - Colegio Seminario - Urb Paraiso",
+              "corroboration": {
+                "from": "Colegio Seminario",
+                "to": "Urb Paraiso",
+                "operator": "Cootraheroes"
+              },
+              "relation_version": 2,
+              "relation_timestamp": "2016-09-17T22:09:57Z",
+              "extraction_timestamp": "2016-10-02T02:18:03Z",
+              "occurrences": 40,
+              "operational_validity": "unverified"
+            },
+            "operational_validity": "unverified"
+          },
+          "metadata": {
+            "recorded_at": "2026-10-04T19:58:01Z",
+            "operational_validity": "unverified",
+            "method": "Explicit historical OSM API relation/history retrieval; seven absent-ref cases reviewed offline by exact relation ID, source ref, name and endpoints/operator"
+          }
+        },
+        "operational_validity": "unverified",
+        "status": "candidate",
+        "historical_candidate": true,
+        "route_id": "B7-1",
+        "route_code": "B7",
+        "direction": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.0372298,
+            5.8326187
+          ],
+          [
+            -73.0370502,
+            5.8323054
+          ],
+          [
+            -73.0368768,
+            5.8320249
+          ],
+          [
+            -73.0368623,
+            5.8320014
+          ],
+          [
+            -73.0366117,
+            5.8315788
+          ],
+          [
+            -73.0362179,
+            5.8309276
+          ],
+          [
+            -73.0359471,
+            5.8305019
+          ],
+          [
+            -73.0358927,
+            5.8304081
+          ],
+          [
+            -73.0357056,
+            5.8301207
+          ],
+          [
+            -73.0354989,
+            5.8297713
+          ],
+          [
+            -73.0353156,
+            5.8294314
+          ],
+          [
+            -73.0346368,
+            5.8298497
+          ],
+          [
+            -73.0339381,
+            5.8302632
+          ],
+          [
+            -73.0335645,
+            5.8305076
+          ],
+          [
+            -73.0332078,
+            5.830743
+          ],
+          [
+            -73.0327415,
+            5.8298176
+          ],
+          [
+            -73.0323021,
+            5.8290278
+          ],
+          [
+            -73.0318487,
+            5.8283539
+          ],
+          [
+            -73.0314459,
+            5.8276383
+          ],
+          [
+            -73.0309814,
+            5.8269106
+          ],
+          [
+            -73.0318139,
+            5.8264591
+          ],
+          [
+            -73.0324609,
+            5.8261035
+          ],
+          [
+            -73.0332008,
+            5.8257057
+          ],
+          [
+            -73.033588,
+            5.8255109
+          ],
+          [
+            -73.033992,
+            5.825301
+          ],
+          [
+            -73.0346558,
+            5.8249411
+          ],
+          [
+            -73.0350207,
+            5.8247736
+          ],
+          [
+            -73.0353453,
+            5.8246061
+          ],
+          [
+            -73.0360182,
+            5.8242724
+          ],
+          [
+            -73.0370641,
+            5.8236655
+          ],
+          [
+            -73.0378486,
+            5.8232295
+          ],
+          [
+            -73.0379064,
+            5.8231883
+          ],
+          [
+            -73.0379481,
+            5.8231597
+          ],
+          [
+            -73.0372747,
+            5.8221404
+          ],
+          [
+            -73.0367676,
+            5.821353
+          ],
+          [
+            -73.036676,
+            5.8212142
+          ],
+          [
+            -73.0363654,
+            5.820734
+          ],
+          [
+            -73.0359002,
+            5.8199997
+          ],
+          [
+            -73.0358386,
+            5.8199032
+          ],
+          [
+            -73.0355505,
+            5.8194678
+          ],
+          [
+            -73.0353783,
+            5.8192145
+          ],
+          [
+            -73.0350689,
+            5.8187395
+          ],
+          [
+            -73.0344604,
+            5.8178199
+          ],
+          [
+            -73.0339692,
+            5.8170756
+          ],
+          [
+            -73.0336067,
+            5.8165224
+          ],
+          [
+            -73.0335959,
+            5.8165051
+          ],
+          [
+            -73.0335852,
+            5.81649
+          ],
+          [
+            -73.0335435,
+            5.8164304
+          ],
+          [
+            -73.0335053,
+            5.8163709
+          ],
+          [
+            -73.0328647,
+            5.8153925
+          ],
+          [
+            -73.0327926,
+            5.8152846
+          ],
+          [
+            -73.0324343,
+            5.8147365
+          ],
+          [
+            -73.0324182,
+            5.8147077
+          ],
+          [
+            -73.0323846,
+            5.8146601
+          ],
+          [
+            -73.0317962,
+            5.8137387
+          ],
+          [
+            -73.0316653,
+            5.8135148
+          ],
+          [
+            -73.0315651,
+            5.8133401
+          ],
+          [
+            -73.0314637,
+            5.8131532
+          ],
+          [
+            -73.0314695,
+            5.8131136
+          ],
+          [
+            -73.0314634,
+            5.813074
+          ],
+          [
+            -73.0314459,
+            5.813038
+          ],
+          [
+            -73.0314176,
+            5.8130077
+          ],
+          [
+            -73.0313813,
+            5.8129873
+          ],
+          [
+            -73.0313406,
+            5.8129776
+          ],
+          [
+            -73.0312826,
+            5.8128898
+          ],
+          [
+            -73.03105,
+            5.8125946
+          ],
+          [
+            -73.0309439,
+            5.8124353
+          ],
+          [
+            -73.0308633,
+            5.8123044
+          ],
+          [
+            -73.0301141,
+            5.8111116
+          ],
+          [
+            -73.0302353,
+            5.8110772
+          ],
+          [
+            -73.0306776,
+            5.8109266
+          ],
+          [
+            -73.0317761,
+            5.8105723
+          ],
+          [
+            -73.0319889,
+            5.8105051
+          ],
+          [
+            -73.0320736,
+            5.8104763
+          ],
+          [
+            -73.0321548,
+            5.8104088
+          ],
+          [
+            -73.0322313,
+            5.8103348
+          ],
+          [
+            -73.0318675,
+            5.8096204
+          ],
+          [
+            -73.0317033,
+            5.809298
+          ],
+          [
+            -73.0314451,
+            5.8087909
+          ],
+          [
+            -73.0312778,
+            5.8084624
+          ],
+          [
+            -73.0310916,
+            5.8080968
+          ],
+          [
+            -73.0309319,
+            5.8077969
+          ],
+          [
+            -73.0308753,
+            5.80749
+          ],
+          [
+            -73.0307242,
+            5.8064564
+          ],
+          [
+            -73.0310922,
+            5.8063698
+          ],
+          [
+            -73.0313064,
+            5.8064258
+          ],
+          [
+            -73.0317332,
+            5.8063812
+          ],
+          [
+            -73.0320935,
+            5.8062807
+          ],
+          [
+            -73.0321755,
+            5.8062434
+          ],
+          [
+            -73.0322787,
+            5.8062084
+          ],
+          [
+            -73.0324817,
+            5.8060441
+          ],
+          [
+            -73.0353876,
+            5.8053926
+          ],
+          [
+            -73.0364323,
+            5.8051573
+          ],
+          [
+            -73.0375442,
+            5.8049188
+          ],
+          [
+            -73.0375824,
+            5.8049106
+          ],
+          [
+            -73.0377519,
+            5.8048714
+          ],
+          [
+            -73.0389079,
+            5.8046224
+          ],
+          [
+            -73.0393693,
+            5.8044954
+          ],
+          [
+            -73.0395231,
+            5.8044475
+          ],
+          [
+            -73.0396542,
+            5.8044161
+          ],
+          [
+            -73.039996,
+            5.8042409
+          ],
+          [
+            -73.0402865,
+            5.8040601
+          ],
+          [
+            -73.0404334,
+            5.8039584
+          ],
+          [
+            -73.0406704,
+            5.8037586
+          ],
+          [
+            -73.0409544,
+            5.8034879
+          ],
+          [
+            -73.0411915,
+            5.8032304
+          ],
+          [
+            -73.0413636,
+            5.8029682
+          ],
+          [
+            -73.0415802,
+            5.8026023
+          ],
+          [
+            -73.0417556,
+            5.8021732
+          ],
+          [
+            -73.0419767,
+            5.8012752
+          ],
+          [
+            -73.0427925,
+            5.798079
+          ],
+          [
+            -73.0428265,
+            5.7979458
+          ],
+          [
+            -73.0432392,
+            5.7971434
+          ],
+          [
+            -73.0432499,
+            5.7970135
+          ],
+          [
+            -73.0432399,
+            5.7969486
+          ],
+          [
+            -73.0432224,
+            5.796911
+          ],
+          [
+            -73.0431787,
+            5.7968781
+          ],
+          [
+            -73.0431321,
+            5.7968733
+          ],
+          [
+            -73.04307,
+            5.7968926
+          ],
+          [
+            -73.0430214,
+            5.7969351
+          ],
+          [
+            -73.0429816,
+            5.7970105
+          ],
+          [
+            -73.0429438,
+            5.7970944
+          ],
+          [
+            -73.0420954,
+            5.800138
+          ],
+          [
+            -73.0420388,
+            5.8002269
+          ],
+          [
+            -73.0419625,
+            5.800258
+          ],
+          [
+            -73.0418862,
+            5.8002114
+          ],
+          [
+            -73.0418082,
+            5.8000734
+          ],
+          [
+            -73.0418151,
+            5.7996732
+          ],
+          [
+            -73.041785,
+            5.7967641
+          ],
+          [
+            -73.041785,
+            5.7956537
+          ],
+          [
+            -73.0419231,
+            5.7953293
+          ],
+          [
+            -73.0424757,
+            5.7947576
+          ],
+          [
+            -73.0430393,
+            5.7942628
+          ],
+          [
+            -73.043625,
+            5.794021
+          ],
+          [
+            -73.0440339,
+            5.7938395
+          ],
+          [
+            -73.0443323,
+            5.7936142
+          ],
+          [
+            -73.0446427,
+            5.7932782
+          ],
+          [
+            -73.0448351,
+            5.7930699
+          ],
+          [
+            -73.0506648,
+            5.786615
+          ],
+          [
+            -73.0517615,
+            5.784976
+          ],
+          [
+            -73.0518234,
+            5.7846534
+          ],
+          [
+            -73.0519841,
+            5.783877
+          ],
+          [
+            -73.0525992,
+            5.7813273
+          ],
+          [
+            -73.0533042,
+            5.7793704
+          ],
+          [
+            -73.0537373,
+            5.778168
+          ],
+          [
+            -73.0536278,
+            5.7775325
+          ],
+          [
+            -73.0506378,
+            5.7743186
+          ],
+          [
+            -73.050607,
+            5.7742171
+          ],
+          [
+            -73.0506196,
+            5.7740459
+          ],
+          [
+            -73.0506591,
+            5.7740075
+          ],
+          [
+            -73.0507029,
+            5.7739649
+          ],
+          [
+            -73.0510368,
+            5.7736823
+          ],
+          [
+            -73.0513029,
+            5.7734261
+          ],
+          [
+            -73.0529968,
+            5.7718576
+          ],
+          [
+            -73.0540286,
+            5.7685985
+          ],
+          [
+            -73.056249,
+            5.7666718
+          ],
+          [
+            -73.0568763,
+            5.7655122
+          ],
+          [
+            -73.0569214,
+            5.7639184
+          ],
+          [
+            -73.058002,
+            5.7628352
+          ]
+        ]
+      }
+    }
+  ]
+}
