@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "retrieved_on": "2026-10-03",
+    "recorded_at": "2026-10-04T01:12:06Z",
+    "operational_validity": "unverified",
+    "license": "OpenStreetMap contributors, ODbL 1.0",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "scope": "Historical relation order applied only to exact 2016 source hashes"
+  },
+  "routes": {
+    "A3-1": {
+      "source_ref": "https://api.openstreetmap.org/api/0.6/relation/6537685/19.json",
+      "source_sha256": "966c1b5d32a0963cd01659c3d645aa0d24c5286425411985e0af7fd67c38893b",
+      "order_sha256": "9a90297d7e0d1bd761d2a259de74ae8cabd4a4c94f8fdfa9f02b8468da3002a6",
+      "provenance": {
+        "relation_id": 6537685,
+        "relation_version": 19,
+        "relation_timestamp": "2016-09-24T21:48:17Z",
+        "retrieved_on": "2026-10-03",
+        "history_url": "https://api.openstreetmap.org/api/0.6/relation/6537685/history.json",
+        "member_order": "Exact way member sequence from the historical relation version",
+        "orientation": "Unique continuous solution by exact oriented source endpoints; rechecked by normalize()",
+        "orientation_solutions": 1,
+        "source_oneway_conflicts": 0,
+        "operational_validity": "unverified"
+      },
+      "occurrences": [
+        {
+          "source_id": "way/49667519",
+          "reverse": false
+        },
+        {
+          "source_id": "way/49667523",
+          "reverse": true
+        },
+        {
+          "source_id": "way/399516313",
+          "reverse": true
+        },
+        {
+          "source_id": "way/444197611",
+          "reverse": true
+        },
+        {
+          "source_id": "way/444195454",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539956",
+          "reverse": false
+        },
+        {
+          "source_id": "way/442959578",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441839455",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441834811",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441828192",
+          "reverse": false
+        },
+        {
+          "source_id": "way/29674515",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539947",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441839574",
+          "reverse": false
+        },
+        {
+          "source_id": "way/440526941",
+          "reverse": false
+        },
+        {
+          "source_id": "way/341814494",
+          "reverse": false
+        },
+        {
+          "source_id": "way/440526947",
+          "reverse": false
+        },
+        {
+          "source_id": "way/341811735",
+          "reverse": false
+        },
+        {
+          "source_id": "way/371395864",
+          "reverse": false
+        },
+        {
+          "source_id": "way/398590360",
+          "reverse": false
+        },
+        {
+          "source_id": "way/438700906",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539950",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539952",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441834808",
+          "reverse": false
+        },
+        {
+          "source_id": "way/440693927",
+          "reverse": false
+        },
+        {
+          "source_id": "way/442174188",
+          "reverse": false
+        },
+        {
+          "source_id": "way/442460287",
+          "reverse": false
+        },
+        {
+          "source_id": "way/45510120",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439541133",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539948",
+          "reverse": false
+        },
+        {
+          "source_id": "way/254756137",
+          "reverse": false
+        },
+        {
+          "source_id": "way/443390190",
+          "reverse": false
+        },
+        {
+          "source_id": "way/443390189",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539957",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539961",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539959",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439539962",
+          "reverse": false
+        }
+      ]
+    },
+    "A3-2": {
+      "source_ref": "https://api.openstreetmap.org/api/0.6/relation/6537708/13.json",
+      "source_sha256": "682224785c8e89c419a29c4dcc47b4e39fd1aece1c324e8c098c09134f605250",
+      "order_sha256": "2118978d4a4eeb7a6aa1dcd74cf947ac11be5a4c28e4e45751e105aee23507c0",
+      "provenance": {
+        "relation_id": 6537708,
+        "relation_version": 13,
+        "relation_timestamp": "2016-09-20T15:04:23Z",
+        "retrieved_on": "2026-10-03",
+        "history_url": "https://api.openstreetmap.org/api/0.6/relation/6537708/history.json",
+        "member_order": "Exact way member sequence from the historical relation version",
+        "orientation": "Unique continuous solution by exact oriented source endpoints; rechecked by normalize()",
+        "orientation_solutions": 1,
+        "source_oneway_conflicts": 0,
+        "operational_validity": "unverified"
+      },
+      "occurrences": [
+        {
+          "source_id": "way/439539962",
+          "reverse": true
+        },
+        {
+          "source_id": "way/439539959",
+          "reverse": true
+        },
+        {
+          "source_id": "way/439539961",
+          "reverse": true
+        },
+        {
+          "source_id": "way/439539957",
+          "reverse": true
+        },
+        {
+          "source_id": "way/443390189",
+          "reverse": true
+        },
+        {
+          "source_id": "way/443390190",
+          "reverse": true
+        },
+        {
+          "source_id": "way/254756138",
+          "reverse": false
+        },
+        {
+          "source_id": "way/340966046",
+          "reverse": false
+        },
+        {
+          "source_id": "way/340966044",
+          "reverse": false
+        },
+        {
+          "source_id": "way/45510120",
+          "reverse": true
+        },
+        {
+          "source_id": "way/442460287",
+          "reverse": true
+        },
+        {
+          "source_id": "way/442174188",
+          "reverse": true
+        },
+        {
+          "source_id": "way/440693927",
+          "reverse": true
+        },
+        {
+          "source_id": "way/29643136",
+          "reverse": false
+        },
+        {
+          "source_id": "way/442225423",
+          "reverse": false
+        },
+        {
+          "source_id": "way/438700918",
+          "reverse": false
+        },
+        {
+          "source_id": "way/440695716",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441850409",
+          "reverse": false
+        },
+        {
+          "source_id": "way/29650394",
+          "reverse": false
+        },
+        {
+          "source_id": "way/440695717",
+          "reverse": false
+        },
+        {
+          "source_id": "way/442960908",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439534442",
+          "reverse": false
+        },
+        {
+          "source_id": "way/129692184",
+          "reverse": false
+        },
+        {
+          "source_id": "way/438700900",
+          "reverse": false
+        },
+        {
+          "source_id": "way/438700887",
+          "reverse": false
+        },
+        {
+          "source_id": "way/438700889",
+          "reverse": false
+        },
+        {
+          "source_id": "way/438700891",
+          "reverse": false
+        },
+        {
+          "source_id": "way/343534917",
+          "reverse": false
+        },
+        {
+          "source_id": "way/343534916",
+          "reverse": false
+        },
+        {
+          "source_id": "way/441838208",
+          "reverse": false
+        },
+        {
+          "source_id": "way/442968769",
+          "reverse": false
+        },
+        {
+          "source_id": "way/439541135",
+          "reverse": false
+        },
+        {
+          "source_id": "way/201390568",
+          "reverse": false
+        }
+      ]
+    }
+  }
+}

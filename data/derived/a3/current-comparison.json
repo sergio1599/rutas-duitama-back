@@ -1,0 +1,88 @@
+{
+  "recorded_at": "2026-10-04T01:12:06Z",
+  "retrieved_on": "2026-10-03",
+  "operational_validity": "unverified",
+  "scope": "OSM snapshot comparison only; never current passenger guidance",
+  "routes": {
+    "A3-1": {
+      "relation_id": 6537685,
+      "historical_source_ref": "https://api.openstreetmap.org/api/0.6/relation/6537685/19.json",
+      "historical_member_count": 36,
+      "snapshot_member_count": 42,
+      "snapshot_source_ref": "https://api.openstreetmap.org/api/0.6/relation/6537685/32.json",
+      "retrieval_url": "https://api.openstreetmap.org/api/0.6/relation/6537685.json",
+      "source_sha256": "966c1b5d32a0963cd01659c3d645aa0d24c5286425411985e0af7fd67c38893b",
+      "historical_relation_version": 19,
+      "historical_timestamp": "2016-09-24T21:48:17Z",
+      "current_relation_version": 32,
+      "current_timestamp": "2026-05-18T18:21:54Z",
+      "added_way_ids": [
+        834761663,
+        935714451,
+        938788184,
+        938788185,
+        1176370114,
+        1424244269,
+        1424746145
+      ],
+      "removed_way_ids": [
+        439539948
+      ],
+      "current_tags_unverified": {
+        "colour": "#01186d",
+        "fee": "2100",
+        "from": "Cerro Pino",
+        "interval": "15",
+        "name": "TUNDAMA-3- Cerro Pino - San Luis",
+        "network": "Urbano Duitama",
+        "opening_hours": "Mo-Su 05:00-22:00",
+        "operator": "Tundama",
+        "public_transport:version": "2",
+        "ref": "TUNDAMA-3",
+        "route": "bus",
+        "source": "Equipo Colegio Salesiano Duitama",
+        "to": "San Luis",
+        "type": "route"
+      }
+    },
+    "A3-2": {
+      "relation_id": 6537708,
+      "historical_source_ref": "https://api.openstreetmap.org/api/0.6/relation/6537708/13.json",
+      "historical_member_count": 33,
+      "snapshot_member_count": 37,
+      "snapshot_source_ref": "https://api.openstreetmap.org/api/0.6/relation/6537708/24.json",
+      "retrieval_url": "https://api.openstreetmap.org/api/0.6/relation/6537708.json",
+      "source_sha256": "682224785c8e89c419a29c4dcc47b4e39fd1aece1c324e8c098c09134f605250",
+      "historical_relation_version": 13,
+      "historical_timestamp": "2016-09-20T15:04:23Z",
+      "current_relation_version": 24,
+      "current_timestamp": "2023-07-21T17:20:55Z",
+      "added_way_ids": [
+        834722221,
+        834761663,
+        835145789,
+        915246316,
+        935714451
+      ],
+      "removed_way_ids": [
+        438700891
+      ],
+      "current_tags_unverified": {
+        "colour": "#01186d",
+        "fee": "2100",
+        "from": "San Luis",
+        "interval": "15",
+        "name": "TUNDAMA-3- San Luis - Cerro Pino",
+        "network": "Urbano Duitama",
+        "opening_hours": "Mo-Su 05:00-22:00",
+        "operator": "Tundama",
+        "public_transport:version": "2",
+        "ref": "TUNDAMA-3",
+        "route": "bus",
+        "source": "Equipo Colegio Salesiano Duitama",
+        "to": "Cerro Pino",
+        "type": "route"
+      }
+    }
+  }
+}
