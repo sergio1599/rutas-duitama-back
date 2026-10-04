@@ -6,7 +6,7 @@ ordinary JSON data; frozen dataclasses do not promise deep metadata immutability
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 Coordinate = tuple[float, float]
 SourceId = str | int
@@ -40,6 +40,46 @@ class SourceDataset:
     # license is the source's copyright declaration verbatim, not a legal finding.
     # relations retains distinct complete records; feature tags retain membership.
     # Source feature order is not evidence of route traversal order.
+
+
+@dataclass(frozen=True)
+class OrderedOccurrence:
+    """One traversal of a source segment; tuple position is occurrence identity.
+
+    Repeated source IDs in evidence are allowed. ``reverse`` must be an actual
+    bool and reverses the complete original coordinate sequence when true.
+    """
+
+    source_id: SourceId
+    reverse: bool
+
+
+@dataclass(frozen=True)
+class OrderEvidence:
+    """Documented order for the exact source bytes, without operational validity.
+
+    A nonempty source_ref identifies the ordered relation version or documented
+    review. source_sha256 binds it to SourceDataset.sha256. Every source segment
+    must occur at least once; repetitions retain their independent positions.
+    """
+
+    source_ref: str
+    source_sha256: str
+    occurrences: tuple[OrderedOccurrence, ...]
+
+
+@dataclass(frozen=True)
+class NormalizationResult:
+    """A historical geometric candidate, never an operationally validated route.
+
+    Incidents are stable codes documented by normalize(). coordinates is None
+    for needs_review; supplied occurrences remain ordered, including repeats.
+    """
+
+    status: Literal["candidate", "needs_review"]
+    incidents: tuple[str, ...]
+    occurrences: tuple[OrderedOccurrence, ...]
+    coordinates: tuple[Coordinate, ...] | None
 
 
 @dataclass(frozen=True)
