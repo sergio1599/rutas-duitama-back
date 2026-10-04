@@ -24,7 +24,7 @@
 
 ## Contrato compartido
 `catalog.json`: {schema_version:1, source:{repository,commit}, routes:[entry]}.
-entry: {id:string (A1-1 etc), route_code:string (A1 etc), direction:1|2, from:string|null, to:string|null, operator:string|null, status:'candidate'|'needs_review', reasons:string[], source:{name:string,sha256:string,timestamp:string|null,license:string|null}, operational_validity:'unverified', geometry:{file:string,sha256:string}|null}.
+entry: {id:string (A1-1 etc), route_code:string (A1 etc), direction:1|2, from:string|null, to:string|null, operator:string|null, status:'candidate'|'needs_review', reasons:string[], source:{name:string,sha256:string|null,timestamp:string|null,license:string|null}, operational_validity:'unverified', geometry:{file:string,sha256:string}|null}.
 Catálogo orden natural; nombres sin fuente inequívoca quedan null y UI usa 'Sin documentar'. reason codes estables con traducciones UI y fallback legible. Geometry.file es basename seguro `<id>-candidate.geojson`, no rutas/URLs arbitrarias. Derivados conservan formato provenance/properties A3. Fuente original commit es separado del commit de implementación backend.
 Frontend `public/data/catalog/manifest.json`: {schema_version:1, backend:{repository,commit}, catalog_sha256:string}; catálogo copiado byte por byte del backend y SHA verificado por script. Archivo elegido valida identidad/procedencia/geometry hash contra catálogo. `HistoricalRoute` conserva from/to/operator legibles y fuente. `RouteId` dinámico validado por catálogo, no union A3 fija.
 
@@ -48,3 +48,5 @@ Frontend `public/data/catalog/manifest.json`: {schema_version:1, backend:{reposi
 
 ## Entrega
 Revisión integrada ambos rangos; checks finales apropiados una vez. PR dos ramas feat/historical-catalog contra main, requiere fetch/rebase sobre main remoto validado antes publicar; bases locales son commits implementados ya integrados porque red bloqueada. Conservar worktrees/evidencia. No publicar/merge si red bloqueada. Reportar límites exactos y siguiente comando para recuperar evidencias externas, sin hacer pasar todos los pendientes por reconstruidos.
+
+Execution clarification: source.sha256=null is permitted only for unreadable needs_review inputs; candidates require valid SHA256. Audit source_commit is an optional explicit declaration; real export uses canonical Git archive bytes and supplies the pinned commit. Existing A3 evidence is preserved; new catalog-order evidence proves CRLF/LF content equivalence and binds canonical source hashes.
