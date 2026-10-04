@@ -20,6 +20,14 @@
         "orientation_solutions": 1,
         "source_oneway_conflicts": 0,
         "operational_validity": "unverified"
+      },
+      "metadata": {
+        "retrieved_on": "2026-10-03",
+        "recorded_at": "2026-10-04T01:12:06Z",
+        "operational_validity": "unverified",
+        "license": "OpenStreetMap contributors, ODbL 1.0",
+        "attribution_url": "https://www.openstreetmap.org/copyright",
+        "scope": "Historical relation order applied only to exact 2016 source hashes"
       }
     },
     "operational_validity": "unverified",
@@ -49,6 +57,14 @@
             "orientation_solutions": 1,
             "source_oneway_conflicts": 0,
             "operational_validity": "unverified"
+          },
+          "metadata": {
+            "retrieved_on": "2026-10-03",
+            "recorded_at": "2026-10-04T01:12:06Z",
+            "operational_validity": "unverified",
+            "license": "OpenStreetMap contributors, ODbL 1.0",
+            "attribution_url": "https://www.openstreetmap.org/copyright",
+            "scope": "Historical relation order applied only to exact 2016 source hashes"
           }
         },
         "operational_validity": "unverified",

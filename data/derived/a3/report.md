@@ -1,6 +1,6 @@
 # Auditoría histórica A3
 
-Generado: 2026-10-04T01:17:32Z
+Generado: 2026-10-04T01:35:50Z
 
 La operación actual está sin verificar. Un `candidate` es únicamente geometría histórica.
 

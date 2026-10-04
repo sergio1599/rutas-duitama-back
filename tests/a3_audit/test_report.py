@@ -132,6 +132,33 @@ def test_malformed_second_source_preserves_existing_outputs(sources, tmp_path):
     assert list(output.iterdir()) == [output / "report.json"]
 
 
+@pytest.mark.parametrize("metadata", [{}, {
+    "provenance": {"method": "document-wide", "reviewed": False},
+    "notes": ["historical", {"score": 1.25, "unknown": None}],
+}])
+def test_evidence_document_metadata_is_preserved_in_exports(sources, tmp_path, metadata):
+    document = evidence_document(sources)
+    document["metadata"] = metadata
+    for name in ("A3-1", "A3-2"):
+        document["routes"][name]["provenance"] = {"method": "route-specific", "route": name}
+    evidence_path = write_evidence(tmp_path, document)
+    original = evidence_path.read_bytes()
+    output = tmp_path / "output"
+
+    result = cli(sources, output, evidence_path)
+
+    assert result.returncode == 0, result.stderr
+    report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+    for name in ("A3-1", "A3-2"):
+        evidence = report["routes"][name]["evidence"]
+        assert evidence["metadata"] == metadata
+        assert evidence["provenance"] == {"method": "route-specific", "route": name}
+        candidate = json.loads((output / f"{name}-candidate.geojson").read_text(encoding="utf-8"))
+        assert candidate["provenance"]["evidence"]["metadata"] == metadata
+        assert candidate["features"][0]["properties"]["evidence"]["metadata"] == metadata
+    assert evidence_path.read_bytes() == original
+
+
 @pytest.mark.parametrize("suffix", ["", "nested"])
 def test_output_collision_is_rejected(sources, suffix):
     before = {p.name: p.read_bytes() for p in sources.iterdir()}

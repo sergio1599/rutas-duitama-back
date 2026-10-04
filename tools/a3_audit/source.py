@@ -28,6 +28,8 @@ class _InvalidConstant:
 def _reject_constants(value: Any, path: Path, context: str) -> None:
     if isinstance(value, _InvalidConstant):
         raise SourceError(path, context, f"invalid JSON numeric constant: {value.token}")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise SourceError(path, context, "JSON numbers must be finite")
     if isinstance(value, dict):
         if value.get("type") == "Feature":
             tags = value.get("properties")

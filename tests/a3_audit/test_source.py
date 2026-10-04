@@ -212,6 +212,40 @@ def test_preserves_quoted_constant_text_in_metadata(tmp_path):
     assert dataset.segments[0].tags == {"description": ["NaN", "Infinity", "-Infinity"]}
 
 
+@pytest.mark.parametrize("number", ["1e999", "-1e999"])
+@pytest.mark.parametrize("location,context", [
+    ("collection", "collection.metadata.nested[0].speed"),
+    ("properties", "collection.features[0] (bad/42).properties.metadata.nested[0].speed"),
+    ("relation", "collection.features[0] (bad/42).properties.@relations[0].reltags.metadata.nested[0].speed"),
+    ("geometry", "collection.features[0] (bad/42).geometry.metadata.nested[0].speed"),
+])
+def test_rejects_overflowing_numbers_with_nested_metadata_context(tmp_path, number, location, context):
+    from tools.a3_audit.source import SourceError
+
+    item = feature(source_id="bad/42")
+    document = collection([item])
+    metadata = {"nested": [{"speed": "OVERFLOW"}]}
+    if location == "collection":
+        document["metadata"] = metadata
+    elif location == "properties":
+        item["properties"]["metadata"] = metadata
+    elif location == "relation":
+        item["properties"]["@relations"] = [{
+            "rel": "1", "role": "", "reltags": {"metadata": metadata},
+        }]
+    else:
+        item["geometry"]["metadata"] = metadata
+    path = tmp_path / "overflow.geojson"
+    path.write_text(json.dumps(document).replace('"OVERFLOW"', number), encoding="utf-8")
+
+    with pytest.raises(SourceError) as error:
+        read(path)
+    assert error.value.path == path
+    assert error.value.context == context
+    assert str(path) in str(error.value)
+    assert "finite" in str(error.value)
+
+
 @pytest.mark.parametrize("filename, segments, points, relation_id", [
     ("A3-1.geojson", 36, 10, "6537685"),
     ("A3-2.geojson", 33, 8, "6537708"),

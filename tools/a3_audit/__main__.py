@@ -141,6 +141,8 @@ def main(argv=None) -> int:
                     "order_sha256": order_sha256(original["occurrences"]),
                     "provenance": original.get("provenance", {}),
                 }
+                if "metadata" in raw_evidence:
+                    routes[name]["evidence"]["metadata"] = raw_evidence["metadata"]
         report = {
             "schema_version": 1,
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
