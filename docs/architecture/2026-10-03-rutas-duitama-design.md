@@ -157,4 +157,6 @@ Conservar originales, publicar versiones validadas y poder volver a la versión 
 
 ## Próximo paso
 
-Continuar con el plan del piloto A3 en `../plans/2026-10-03-piloto-a3.md`. Los repositorios se preparan primero; después se ejecutan las tareas del piloto mediante agentes con revisión. La aplicación todavía no está implementada.
+El [plan del piloto A3](../plans/2026-10-03-piloto-a3.md) está completado. La auditoría produjo candidatos históricos de ambos sentidos; su operación actual permanece sin verificar. Consultar los [resultados y límites](../data/a3-audit.md).
+
+Los repositorios privados están preparados y el frontend sigue acordado con React + Vite. El siguiente incremento debe definir la primera interfaz sobre estos datos; todavía no hay una aplicación, API ni planificador implementados.

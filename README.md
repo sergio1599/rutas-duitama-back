@@ -18,7 +18,7 @@ En Linux/macOS, sustituir `.\.venv\Scripts\python.exe` por `.venv/bin/python`. C
 
 La fuente se conserva en `../referencia-duitamap`, desde [jhergon/jhergon.github.io](https://github.com/jhergon/jhergon.github.io), commit `3c09710127d387425898de578a0a91134b2f221e`. No se incluye aquí ni se modifica. Los GeoJSON declaran datos OpenStreetMap bajo ODbL. El [manifiesto](data/manifests/a3.json) conserva commit, hashes y atribución; esa declaración no determina la licencia del código.
 
-Consultar [uso, resultados y límites](docs/data/a3-audit.md), [arquitectura](docs/superpowers/specs/2026-10-03-rutas-duitama-design.md) y [plan del piloto](docs/superpowers/plans/2026-10-03-piloto-a3.md). El [frontend previsto](https://github.com/sergio1599/rutas-duitama-front) usa React + Vite.
+Consultar [uso, resultados y límites](docs/data/a3-audit.md), [arquitectura](docs/architecture/2026-10-03-rutas-duitama-design.md) y [plan del piloto](docs/plans/2026-10-03-piloto-a3.md). El [frontend previsto](https://github.com/sergio1599/rutas-duitama-front) usa React + Vite.
 
 El abordaje y descenso serán flexibles a lo largo del recorrido; los puntos sugeridos no serán paradas oficiales ni garantizarán detención exacta. Los puntos históricos, incluidos semáforos, conservan sus etiquetas y no se importan automáticamente como paraderos. No se afirman vigencia, tarifas, horarios ni tiempo total sin evidencia actual.
 
