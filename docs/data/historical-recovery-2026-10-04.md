@@ -10,6 +10,8 @@ Se consultó la API oficial de OpenStreetMap para las 52 fuentes del commit `3c0
 - `identity-review.json`: revisión explícita de los siete casos con `ref` ausente.
 - `audited-evidence.json`: unión de los 45 resultados automáticos y siete revisados; entrada de la auditoría final.
 - `verification.json`: resultado de replay offline sobre los 52 sentidos, hashes, cobertura, orientación e identidad de los derivados.
+- `source-hashes.json`: hashes de las 52 fuentes canónicas antes de la recuperación.
+- `review_identity.py` y `verify_recovery.py`: comprobaciones offline ejecutables conservadas junto a la evidencia.
 
 ## Siete etiquetas ausentes, no códigos contradictorios
 
@@ -25,10 +27,12 @@ No se cambió ni relajó el colector o normalizador. Esta revisión queda docume
 
 ## Reproducir la auditoría sin red
 
-Exportar los bytes canónicos del commit como se explica en [historical-catalog.md](historical-catalog.md), y ejecutar:
+Exportar los bytes canónicos del commit como se explica en [historical-catalog.md](historical-catalog.md). Con el proyecto instalado según el README, ejecutar desde la raíz del backend, sustituyendo `CANONICAL_DIR` por el directorio de los GeoJSON exportados. Usar Python sin `-O`, ya que los scripts verifican mediante assertions:
 
 ```powershell
-python -m tools.route_catalog audit --source .superpowers/evidence-2026-10-04/canonical-source/data --output data/derived/catalog --evidence data/evidence/catalog/audited-evidence.json --source-commit 3c09710127d387425898de578a0a91134b2f221e
+python data/evidence/catalog/review_identity.py --source CANONICAL_DIR
+python -m tools.route_catalog audit --source CANONICAL_DIR --output data/derived/catalog --evidence data/evidence/catalog/audited-evidence.json --source-commit 3c09710127d387425898de578a0a91134b2f221e
+python data/evidence/catalog/verify_recovery.py --source CANONICAL_DIR
 ```
 
 Los snapshots guardados permiten repetir la comprobación sin nuevas consultas. Todos los candidatos mantienen `operational_validity: unverified`; no confirman paraderos, horarios, tarifas, servicio vigente o seguridad de ascenso y descenso.
