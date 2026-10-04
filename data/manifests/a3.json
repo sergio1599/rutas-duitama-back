@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-04T01:12:06Z",
+  "repository": "https://github.com/jhergon/jhergon.github.io",
+  "source_commit": "3c09710127d387425898de578a0a91134b2f221e",
+  "operational_validity": "unverified",
+  "license_scope": "Source declarations apply to OSM-derived data; no code license inferred",
+  "routes": {
+    "A3-1": {
+      "source_name": "A3-1.geojson",
+      "sha256": "966c1b5d32a0963cd01659c3d645aa0d24c5286425411985e0af7fd67c38893b",
+      "timestamp": "2016-10-01T18:56:02Z",
+      "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+      "source_url": "https://github.com/jhergon/jhergon.github.io/blob/3c09710127d387425898de578a0a91134b2f221e/data/A3-1.geojson",
+      "relation_id": 6537685,
+      "historical_relation_version": 19,
+      "historical_relation_url": "https://api.openstreetmap.org/api/0.6/relation/6537685/19.json"
+    },
+    "A3-2": {
+      "source_name": "A3-2.geojson",
+      "sha256": "682224785c8e89c419a29c4dcc47b4e39fd1aece1c324e8c098c09134f605250",
+      "timestamp": "2016-10-01T18:56:02Z",
+      "license": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+      "source_url": "https://github.com/jhergon/jhergon.github.io/blob/3c09710127d387425898de578a0a91134b2f221e/data/A3-2.geojson",
+      "relation_id": 6537708,
+      "historical_relation_version": 13,
+      "historical_relation_url": "https://api.openstreetmap.org/api/0.6/relation/6537708/13.json"
+    }
+  }
+}
