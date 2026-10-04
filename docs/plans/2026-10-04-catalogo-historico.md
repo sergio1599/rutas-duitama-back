@@ -30,7 +30,7 @@ Frontend `public/data/catalog/manifest.json`: {schema_version:1, backend:{reposi
 
 ## Task 1: backend catálogo y evidencia
 
-Estado: implementado y aprobado en revisión por tarea (`b0f54f0`). Verificación local: 33 pruebas nuevas pasan; auditoría de 52 fuentes, 2 candidatas y 50 pendientes. Consulta real a OSM y 7 pruebas CLI existentes siguen bloqueadas por el entorno.
+Estado: implementado y aprobado en revisión por tarea y revisión final (`8d70082`). Verificación local final: 39 pruebas del catálogo pasan; auditoría de 52 fuentes, 2 candidatas y 50 pendientes. Consulta real a OSM y 7 pruebas CLI existentes siguen bloqueadas por el entorno.
 **Files:** Crear tools/route_catalog/{__init__,__main__,catalog,evidence}.py (separar responsabilidades si tamaño lo requiere), tests/route_catalog/, docs/data/historical-catalog.md, data/derived/catalog/. Modificar solo helpers A3 cuando necesario preservando CLI/regresiones.
 **Interfaces:** `python -m tools.route_catalog audit --source DIR --output DIR --evidence FILE` (evidencia opcional); `python -m tools.route_catalog collect-evidence --source DIR --output DIR`. Evidence schema1/routes mapa IDs mismo contrato occurrences/provenance A3, subset permitido. Mantener A3 original íntegro.
 - [ ] RED pruebas metadatos consistentes/ambiguos,52inventario, fallos por sentido, missing/hashwrong evidence, repetidos/oneway/huecos, aislamiento destinos y antiguos resultados.
@@ -40,6 +40,8 @@ Estado: implementado y aprobado en revisión por tarea (`b0f54f0`). Verificació
 - [ ] README/docs instrucciones ambos comandos/resultados/limitaciones; commit y revisión task1.
 
 ## Task 2: frontend catálogo integrado
+
+Estado: implementado y aprobado en revisión por tarea y revisión final (`eab4420`). Verificación local final: 117 pruebas pasan; tipos, lint, verificador de datos y build pasan. Playwright descubre 12 escenarios, pero su ejecución y la comprobación visual siguen bloqueadas por el entorno. El frontend referencia el commit funcional del backend `8d70082`.
 **Files:** Modificar src/data/{types,routes,loadRoute}, hooks/useHistoricalRoute, App/components, verify-data script/tests/e2e/README; public/data/catalog/*; crear adaptador catálogo y tests según responsabilidad.
 **Interfaces:** validar/cargar catalog primero; selección conoce entrada; `loadRoute` consume entrada candidate; hook distingue `needs_review` con entrada y reasons de loading/error/ready. Estado ready no puede referir otra selección. Map sigue recibiendo HistoricalRoute|null.
 - [ ] Copiar catálogo/geometry candidates exactos del commit backend task1 aprobado, manifest con commit+catalogsha; prueba coherencia/hash y no dependencia checkout hermano después de copiar.
@@ -49,6 +51,8 @@ Estado: implementado y aprobado en revisión por tarea (`b0f54f0`). Verificació
 - [ ] Tests/types/lint/build/hash/E2E según sandbox, versiónNode24cached sin global install; npm ci offline cache si disponible; no fingir aprobación si EPERM/red bloquea. Docs contratos/source/backendlímites y commit/revisión Task2.
 
 ## Entrega
+
+Implementación local y revisión terminadas. Publicación pendiente: el fetch de ambos repositorios continúa bloqueado por la conexión configurada a `127.0.0.1:9`; no se ha comprobado el main remoto actual ni creado nuevos PR. Se conservan las dos ramas `feat/historical-catalog`, worktrees y borradores de PR para sincronizar y publicar cuando haya conexión.
 Revisión integrada ambos rangos; checks finales apropiados una vez. PR dos ramas feat/historical-catalog contra main, requiere fetch/rebase sobre main remoto validado antes publicar; bases locales son commits implementados ya integrados porque red bloqueada. Conservar worktrees/evidencia. No publicar/merge si red bloqueada. Reportar límites exactos y siguiente comando para recuperar evidencias externas, sin hacer pasar todos los pendientes por reconstruidos.
 
 Execution clarification: source.sha256=null is permitted only for unreadable needs_review inputs; candidates require valid SHA256. Audit source_commit is an optional explicit declaration; real export uses canonical Git archive bytes and supplies the pinned commit. Existing A3 evidence is preserved; new catalog-order evidence proves CRLF/LF content equivalence and binds canonical source hashes.
