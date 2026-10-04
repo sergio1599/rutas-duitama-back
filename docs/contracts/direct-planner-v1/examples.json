@@ -1,0 +1,225 @@
+{
+  "description": "Contract fixtures only; not real journey recommendations. GeoJSON coordinates are [lon,lat].",
+  "health": {
+    "status": "ready",
+    "catalog": {
+      "sha256": "25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68",
+      "source_commit": "3c09710127d387425898de578a0a91134b2f221e"
+    },
+    "providers": {
+      "places": true,
+      "walking": true
+    }
+  },
+  "places_request": {
+    "query": "Parque Duitama"
+  },
+  "places_response": {
+    "schema_version": 1,
+    "places": [
+      {
+        "id": "fixture-place",
+        "label": "Ejemplo de lugar",
+        "point": {
+          "lat": 5.826,
+          "lon": -73.034
+        }
+      }
+    ]
+  },
+  "direct_request": {
+    "origin": {
+      "lat": 5.826,
+      "lon": -73.034
+    },
+    "destination": {
+      "lat": 5.827,
+      "lon": -73.034
+    },
+    "max_walk_m": 500
+  },
+  "direct_responses": [
+    {
+      "schema_version": 1,
+      "catalog": {
+        "sha256": "25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68",
+        "source_commit": "3c09710127d387425898de578a0a91134b2f221e"
+      },
+      "outcome": "ready",
+      "alternatives": [
+        {
+          "id": "A1-1:0:120",
+          "pattern_id": "A1-1",
+          "route_code": "A1",
+          "direction": 1,
+          "operator": "Tundama",
+          "boarding": {
+            "kind": "suggested",
+            "position": {
+              "segment_index": 0,
+              "fraction": 0.0,
+              "distance_m": 0.0,
+              "point": {
+                "lat": 5.826,
+                "lon": -73.034
+              }
+            },
+            "gap_m": 0.0,
+            "walking_endpoint": {
+              "lat": 5.826,
+              "lon": -73.034
+            },
+            "stopping_validity": "unverified",
+            "access_validity": "unverified"
+          },
+          "alighting": {
+            "kind": "suggested",
+            "position": {
+              "segment_index": 0,
+              "fraction": 1.0,
+              "distance_m": 120.0,
+              "point": {
+                "lat": 5.827,
+                "lon": -73.034
+              }
+            },
+            "gap_m": 0.0,
+            "walking_endpoint": {
+              "lat": 5.827,
+              "lon": -73.034
+            },
+            "stopping_validity": "unverified",
+            "access_validity": "unverified"
+          },
+          "legs": [
+            {
+              "kind": "walk",
+              "distance_m": 0.0,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.034,
+                    5.826
+                  ],
+                  [
+                    -73.034,
+                    5.826
+                  ]
+                ]
+              },
+              "provenance": {
+                "provider": "ors"
+              }
+            },
+            {
+              "kind": "bus",
+              "distance_m": 120.0,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.034,
+                    5.826
+                  ],
+                  [
+                    -73.034,
+                    5.827
+                  ]
+                ]
+              },
+              "provenance": {
+                "pattern_id": "A1-1",
+                "source_sha256": "8eb025ba37009b40e07621345cbf6724440e43d5d84c0c8a7f6b8e3a795b1755",
+                "geometry_sha256": "e4f8e84e746475ee340597184cf9614428a796d66f13351e5e3e358081a908f1"
+              }
+            },
+            {
+              "kind": "walk",
+              "distance_m": 0.0,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.034,
+                    5.827
+                  ],
+                  [
+                    -73.034,
+                    5.827
+                  ]
+                ]
+              },
+              "provenance": {
+                "provider": "ors"
+              }
+            }
+          ],
+          "operational_validity": "unverified"
+        }
+      ],
+      "search_limited": false,
+      "provider_incomplete": false,
+      "operational_validity": "unverified"
+    },
+    {
+      "schema_version": 1,
+      "catalog": {
+        "sha256": "25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68",
+        "source_commit": "3c09710127d387425898de578a0a91134b2f221e"
+      },
+      "outcome": "no_direct",
+      "alternatives": [],
+      "search_limited": false,
+      "provider_incomplete": false,
+      "operational_validity": "unverified"
+    },
+    {
+      "schema_version": 1,
+      "catalog": {
+        "sha256": "25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68",
+        "source_commit": "3c09710127d387425898de578a0a91134b2f221e"
+      },
+      "outcome": "outside_coverage",
+      "alternatives": [],
+      "search_limited": false,
+      "provider_incomplete": false,
+      "operational_validity": "unverified"
+    },
+    {
+      "schema_version": 1,
+      "catalog": {
+        "sha256": "25b86d8364f25f4867ba35e9ac917b7150cf23212d546025e9427da8f0729c68",
+        "source_commit": "3c09710127d387425898de578a0a91134b2f221e"
+      },
+      "outcome": "points_too_close",
+      "alternatives": [],
+      "search_limited": false,
+      "provider_incomplete": false,
+      "operational_validity": "unverified"
+    }
+  ],
+  "errors": [
+    {
+      "status": 422,
+      "body": {
+        "code": "invalid_input",
+        "message": "Entrada inválida."
+      }
+    },
+    {
+      "status": 503,
+      "body": {
+        "code": "provider_unavailable",
+        "message": "Proveedor no disponible."
+      }
+    },
+    {
+      "status": 504,
+      "body": {
+        "code": "planning_timeout",
+        "message": "La búsqueda agotó el plazo."
+      }
+    }
+  ]
+}
