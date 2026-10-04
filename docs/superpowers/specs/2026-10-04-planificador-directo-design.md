@@ -1,6 +1,6 @@
 # Buscador origen–destino: viajes directos
 
-Estado: propuesta para revisión escrita del usuario; no autoriza todavía implementación. Fecha: 4 de octubre de 2026.
+Estado: diseño escrito aprobado por el usuario («Listo, vamos con eso»). El plan de implementación se revisa por separado antes de ejecutar. Fecha: 4 de octubre de 2026.
 
 ## Intención y acuerdos
 
@@ -8,7 +8,7 @@ El pasajero quiere saber qué buseta puede acercarlo desde un origen hasta un de
 
 La primera entrega resuelve una sola buseta, con caminata de acceso y salida. Los transbordos vienen después. Los paraderos no obligarán a caminar hasta ellos. No se convierten los puntos de la fuente, incluidos semáforos, en paraderos.
 
-Se propone escribir dirección o lugar y también elegir puntos en el mapa. El último «vale» se interpreta como aceptación de esta combinación recomendada; el usuario puede corregir esta interpretación al revisar el documento.
+Se usará búsqueda explícita de dirección o lugar y selección de puntos en el mapa, combinación incluida en el diseño aprobado.
 
 ## Enfoques considerados
 
