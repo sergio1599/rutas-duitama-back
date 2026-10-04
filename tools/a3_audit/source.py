@@ -18,6 +18,29 @@ class SourceError(ValueError):
         super().__init__(f"{path}: {context}: {message}")
 
 
+class _InvalidConstant:
+    """Retain invalid JSON tokens until their feature context is available."""
+
+    def __init__(self, token: str):
+        self.token = token
+
+
+def _reject_constants(value: Any, path: Path, context: str) -> None:
+    if isinstance(value, _InvalidConstant):
+        raise SourceError(path, context, f"invalid JSON numeric constant: {value.token}")
+    if isinstance(value, dict):
+        if value.get("type") == "Feature":
+            tags = value.get("properties")
+            source_id = value.get("id", tags.get("@id") if isinstance(tags, dict) else None)
+            if isinstance(source_id, (str, int)) and not isinstance(source_id, bool):
+                context += f" ({source_id})"
+        for key, member in value.items():
+            _reject_constants(member, path, f"{context}.{key}")
+    elif isinstance(value, list):
+        for index, member in enumerate(value):
+            _reject_constants(member, path, f"{context}[{index}]")
+
+
 def _source_id(value: Any, path: Path, context: str) -> SourceId:
     if isinstance(value, bool) or not isinstance(value, (str, int)) or value == "":
         raise SourceError(path, context, "source id must be a nonempty string or integer")
@@ -64,10 +87,11 @@ def read_source(path: Path) -> SourceDataset:
     path = Path(path)
     try:
         raw = path.read_bytes()
-        document = json.loads(raw.decode("utf-8-sig"))
+        document = json.loads(raw.decode("utf-8-sig"), parse_constant=_InvalidConstant)
     except (OSError, UnicodeError, ValueError) as error:
         raise SourceError(path, "collection", f"cannot read GeoJSON: {error}") from error
 
+    _reject_constants(document, path, "collection")
     if not isinstance(document, dict) or document.get("type") != "FeatureCollection":
         raise SourceError(path, "collection", "expected a FeatureCollection object")
     features = document.get("features")

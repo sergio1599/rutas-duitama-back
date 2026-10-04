@@ -185,6 +185,33 @@ def test_wraps_io_errors(tmp_path):
     assert_source_error(tmp_path / "missing.geojson", "collection")
 
 
+@pytest.mark.parametrize("constant", ["NaN", "Infinity", "-Infinity"])
+@pytest.mark.parametrize("location", ["properties", "relation", "collection", "geometry"])
+def test_rejects_non_json_constants_in_metadata(tmp_path, constant, location):
+    item = feature(source_id="bad/42")
+    document = collection([item])
+    if location == "properties":
+        item["properties"]["speed"] = ["INVALID_CONSTANT"]
+    elif location == "relation":
+        item["properties"]["@relations"] = [{
+            "rel": "1", "role": "", "reltags": {"speed": "INVALID_CONSTANT"},
+        }]
+    elif location == "collection":
+        document["metadata"] = {"speed": "INVALID_CONSTANT"}
+    else:
+        item["geometry"]["metadata"] = {"speed": "INVALID_CONSTANT"}
+    path = tmp_path / "non-json-constant.geojson"
+    path.write_text(json.dumps(document).replace('"INVALID_CONSTANT"', constant), encoding="utf-8")
+    assert_source_error(path, "collection" if location == "collection" else "bad/42")
+
+
+def test_preserves_quoted_constant_text_in_metadata(tmp_path):
+    dataset = read(write_source(tmp_path, collection([
+        feature(properties={"description": ["NaN", "Infinity", "-Infinity"]}),
+    ])))
+    assert dataset.segments[0].tags == {"description": ["NaN", "Infinity", "-Infinity"]}
+
+
 @pytest.mark.parametrize("filename, segments, points, relation_id", [
     ("A3-1.geojson", 36, 10, "6537685"),
     ("A3-2.geojson", 33, 8, "6537708"),
