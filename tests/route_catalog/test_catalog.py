@@ -149,3 +149,40 @@ def test_destinations_cannot_overlap_inputs(tmp_path, destination):
     with pytest.raises(ValueError, match="output|evidence|source"):
         audit(source.parent, out, evidence)
     assert before == (source.read_bytes(), evidence.read_bytes())
+
+
+def add_unreadable_and_deep_sources(source, monkeypatch):
+    """Fail only file transport for one input; malformed depth is real JSON."""
+    unreadable = write_source(source.parent, "A1-2")
+    deep = source.parent / "A2-1.geojson"
+    raw = b'{"type":"FeatureCollection","nested":' + b'[' * 10000 + b'0' + b']' * 10000 + b',"features":[]}'
+    deep.write_bytes(raw)
+    original = Path.read_bytes
+
+    def read_bytes(path):
+        if path == unreadable:
+            raise PermissionError("fixture source access denied")
+        return original(path)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    return deep, hashlib.sha256(raw).hexdigest()
+
+
+def test_source_read_errors_and_recursive_json_are_isolated_from_valid_candidate(tmp_path, monkeypatch):
+    from tools.route_catalog.catalog import audit
+    source = write_source(tmp_path / "source")
+    evidence = write_evidence(tmp_path / "order.json", source)
+    out = tmp_path / "out"
+    audit(source.parent, out, evidence)
+    candidate_bytes = (out / "A1-1-candidate.geojson").read_bytes()
+    deep, deep_sha = add_unreadable_and_deep_sources(source, monkeypatch)
+    entries = audit(source.parent, out, evidence)["routes"]
+    assert [r["id"] for r in entries] == ["A1-1", "A1-2", "A2-1"]
+    assert entries[0]["status"] == "candidate"
+    assert entries[1]["reasons"] == ["source_unreadable"] and entries[1]["source"]["sha256"] is None
+    assert entries[2]["reasons"] == ["source_invalid"] and entries[2]["source"]["sha256"] == deep_sha
+    assert all(r["geometry"] is None and r["from"] is None for r in entries[1:])
+    assert (out / "A1-1-candidate.geojson").read_bytes() == candidate_bytes
+    report = json.loads((out / "report.json").read_text(encoding="utf-8"))
+    assert "fixture source access denied" in report["routes"]["A1-2"]["error"]
+    assert report["summary"] == {"directions": 3, "candidate": 1, "needs_review": 2}

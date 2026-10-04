@@ -136,3 +136,22 @@ def test_malformed_subset_evidence_does_not_block_other_valid_direction(tmp_path
     entries = audit(source.parent, tmp_path / "out", path)["routes"]
     assert [r["status"] for r in entries] == ["candidate", "needs_review"]
     assert "evidence_invalid" in entries[1]["reasons"]
+
+
+def test_collector_source_read_errors_and_recursive_json_preserve_successful_batch_output(tmp_path, monkeypatch):
+    from test_catalog import add_unreadable_and_deep_sources
+    from tools.route_catalog.collector import collect
+    source = write_source(tmp_path / "source")
+    transport(monkeypatch, [relation()])
+    out = tmp_path / "out"
+    collect(source.parent, out)
+    deep, deep_sha = add_unreadable_and_deep_sources(source, monkeypatch)
+    result = collect(source.parent, out)
+    assert set(result["routes"]) == {"A1-1"}
+    assert result["routes"]["A1-1"]["occurrences"] == [{"source_id": "way/1", "reverse": False}]
+    report = json.loads((out / "collect-report.json").read_text(encoding="utf-8"))
+    assert report["summary"] == {"directions": 3, "collected": 1, "needs_review": 2}
+    assert report["routes"]["A1-2"]["reason"] == "source_unreadable"
+    assert report["routes"]["A2-1"]["reason"] == "source_invalid"
+    assert report["routes"]["A1-2"]["requests"] == report["routes"]["A2-1"]["requests"] == []
+    assert json.loads((out / "evidence.json").read_text())["routes"]["A1-1"]["source_ref"].endswith("/123/2.json")

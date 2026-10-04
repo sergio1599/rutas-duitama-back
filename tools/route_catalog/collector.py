@@ -196,8 +196,9 @@ def collect(source, output):
                                                   "relation_snapshot": {"file": relation_name, "sha256": hashlib.sha256(relation_raw).hexdigest()},
                                                   "operational_validity": "unverified"}}
             report.update(status="collected", relation_id=relation_id, relation_version=version)
-        except SourceError as error:
-            report.update(reason="source_invalid", error=str(error))
+        except (OSError, SourceError, RecursionError) as error:
+            unreadable = isinstance(error, OSError) or isinstance(error.__cause__, OSError)
+            report.update(reason="source_unreadable" if unreadable else "source_invalid", error=str(error))
         except CollectionError as error:
             report.update(reason=error.reason, error=str(error))
     evidence = {"schema_version": 1, "metadata": {"recorded_at": recorded_at,

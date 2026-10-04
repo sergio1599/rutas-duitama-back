@@ -126,16 +126,20 @@ def audit(source, output, evidence=None, source_commit=None):
         name, direction = path.stem.rsplit("-", 1)
         entry = {"id": path.stem, "route_code": name, "direction": int(direction),
                  "from": None, "to": None, "operator": None, "status": "needs_review", "reasons": [],
-                 "source": {"name": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                 "source": {"name": path.name, "sha256": None,
                             "timestamp": None, "license": None},
                  "operational_validity": "unverified", "geometry": None}
         try:
+            entry["source"]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
             dataset = read_source(path)
-        except SourceError as error:
-            entry["reasons"] = ["source_invalid"]
+        except (OSError, SourceError, RecursionError) as error:
+            unreadable = isinstance(error, OSError) or isinstance(error.__cause__, OSError)
+            entry["reasons"] = ["source_unreadable" if unreadable else "source_invalid"]
+            if unreadable:
+                entry["source"]["sha256"] = None
             reports[path.stem] = {"error": str(error), "source": entry["source"], "status": "needs_review"}
         else:
-            entry["source"].update(timestamp=dataset.timestamp, license=dataset.license)
+            entry["source"].update(sha256=dataset.sha256, timestamp=dataset.timestamp, license=dataset.license)
             fields, reasons = metadata(dataset, name)
             entry.update(fields)
             normalized = normalize(dataset, evidence_map.get(path.stem))
