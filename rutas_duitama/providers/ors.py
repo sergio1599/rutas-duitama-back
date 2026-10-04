@@ -27,9 +27,15 @@ _private_httpx_log = _PrivateHttpxLog()
 
 
 def _number(value):
-    if type(value) not in (float, int) or not math.isfinite(value):
+    if type(value) not in (float, int):
         raise ValueError('invalid number')
-    return float(value)
+    try:
+        number = float(value)
+    except OverflowError:
+        raise ValueError('invalid number') from None
+    if not math.isfinite(number):
+        raise ValueError('invalid number')
+    return number
 
 
 def _point(coordinates):

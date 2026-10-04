@@ -192,3 +192,14 @@ def test_route_distance_cannot_be_less_than_geometry_geodesic_bound():
     with pytest.raises(ProviderError, match='invalid_response'):
         walk(lambda _: httpx.Response(200, json=data))
 
+
+@pytest.mark.parametrize('field', ['distance', 'coordinate'])
+def test_oversized_json_integer_is_invalid_response(field):
+    data = fixture('walk.json')
+    if field == 'distance':
+        data['features'][0]['properties']['summary']['distance'] = 10 ** 400
+    else:
+        data['features'][0]['geometry']['coordinates'][0][0] = 10 ** 400
+    with pytest.raises(ProviderError, match='invalid_response'):
+        walk(lambda _: httpx.Response(200, json=data))
+
