@@ -73,8 +73,11 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
     async def lifespan(app):
         app.state.catalog = catalog_loader(settings.catalog_directory)
         # Share one bounded client; no redirects or automatic retries.
-        async with httpx.AsyncClient(transport=httpx.AsyncHTTPTransport(retries=0), follow_redirects=False,
-                                     timeout=8.0, limits=httpx.Limits(max_connections=4,max_keepalive_connections=4)) as transport:
+        limits = httpx.Limits(max_connections=4, max_keepalive_connections=4)
+        async with httpx.AsyncClient(
+            transport=httpx.AsyncHTTPTransport(retries=0, limits=limits),
+            follow_redirects=False, timeout=8.0,
+        ) as transport:
             app.state.walking = walking if walking is not None else (OrsWalkingProvider(transport,settings.ors_api_key) if settings.ors_api_key else None)
             app.state.places = places if places is not None else (OrsPlacesProvider(transport,settings.ors_api_key) if settings.ors_api_key else None)
             loggers, private_filter = _private_logging()

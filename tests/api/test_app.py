@@ -103,3 +103,20 @@ def test_verified_results_survive_partial_failure():
         assert r.status_code == 200
         assert r.json()['alternatives'] and r.json()['provider_incomplete']
 
+
+
+def test_production_transport_pool_has_four_connections(monkeypatch):
+    import httpx
+    import rutas_duitama.api.app as module
+    original = httpx.AsyncHTTPTransport
+    created = []
+    def transport(**kwargs):
+        instance = original(**kwargs)
+        created.append(instance)
+        return instance
+    monkeypatch.setattr(module.httpx,'AsyncHTTPTransport',transport)
+    with client():
+        assert len(created) == 1
+        assert created[0]._pool._max_connections == 4
+        assert created[0]._pool._max_keepalive_connections == 4
+    assert not created[0]._pool.connections
