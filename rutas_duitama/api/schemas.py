@@ -58,6 +58,28 @@ class PlacesResponse(StrictSchema):
     schema_version: Literal[1] = 1
     places: Annotated[list[PlaceSchema], Field(max_length=5)]
 
+class ReverseRequest(StrictSchema):
+    point: PointSchema
+
+class ReverseResponse(StrictSchema):
+    schema_version: Literal[1] = 1
+    label: Annotated[str, Field(min_length=1)] | None
+    approximate: Literal[True] = True
+
+    @field_validator('approximate', mode='before')
+    @classmethod
+    def boolean_literal(cls, value):
+        if type(value) is not bool:
+            raise ValueError('approximate must be a boolean literal')
+        return value
+
+    @field_validator('label')
+    @classmethod
+    def nonblank_label(cls, value):
+        if value is not None and not value.strip():
+            raise ValueError('label must be nonblank')
+        return value
+
 class CatalogSchema(StrictSchema):
     sha256: Hash
     source_commit: Annotated[str, Field(pattern=r'^[0-9a-f]{40}$')]

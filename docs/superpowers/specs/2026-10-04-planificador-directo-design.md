@@ -8,7 +8,7 @@ El pasajero quiere saber qué buseta puede acercarlo desde un origen hasta un de
 
 La primera entrega resuelve una sola buseta, con caminata de acceso y salida. Los transbordos vienen después. Los paraderos no obligarán a caminar hasta ellos. No se convierten los puntos de la fuente, incluidos semáforos, en paraderos.
 
-Se usará búsqueda explícita de dirección o lugar y selección de puntos en el mapa, combinación incluida en el diseño aprobado.
+Se usará sugerencias automáticas de dirección o lugar y selección de puntos en el mapa, combinación incluida en el diseño aprobado.
 
 ## Enfoques considerados
 
@@ -21,8 +21,8 @@ Esta propuesta ajusta la secuencia del diseño inicial: API y planificación dir
 ## Flujo para el pasajero
 
 1. Cambiar entre «Planear viaje» y el explorador existente, conservando una única instancia del mapa.
-2. Elegir origen y destino mediante búsqueda textual explícita (botón Buscar o Enter), clic en el mapa o ubicación actual solicitada voluntariamente. La geolocalización rechazada deja disponibles los otros métodos.
-3. Confirmar el lugar entre los resultados; escribir un nombre no basta para fijar coordenadas. Editar el texto invalida esa selección y los itinerarios anteriores. No habrá autocompletado externo en esta entrega.
+2. Elegir origen y destino mediante sugerencias textuales tras 400 ms, mínimo tres caracteres, máximo cinco resultados, clic en el mapa o ubicación actual solicitada voluntariamente. La geolocalización rechazada deja disponibles los otros métodos.
+3. Confirmar el lugar entre los resultados; escribir un nombre no basta para fijar coordenadas. Editar el texto invalida esa selección y los itinerarios anteriores. Las sugerencias reutilizan `/places/search`; elegir una sugerencia requiere después Confirmar origen/destino.
 4. Pulsar «Buscar viaje», con ambos puntos confirmados. El formulario permite intercambiarlos y elegir caminata máxima por extremo: 300, 500 u 800 metros; valor inicial 500.
 5. Ver hasta tres alternativas con ruta, operador si está documentado, sentido, puntos sugeridos, distancias de caminata y bus y aviso histórico. Elegir una alternativa muestra sus tres tramos y el texto equivalente.
 
@@ -101,3 +101,5 @@ Después: viajes con un transbordo, evaluación de rendimiento y necesidad de Po
 - Límites de openrouteservice (revisar al configurar, no se fijan cuotas comerciales en esta propuesta): https://openrouteservice.org/restrictions/
 - Política de Nominatim público; no admite autocompletado: https://operations.osmfoundation.org/policies/nominatim/
 - Diseño previo del proyecto: ../../architecture/2026-10-03-rutas-duitama-design.md
+
+Actualización UX aprobada 2026-10-05: tarjetas compactas con ruta/operador/sentido y tres distancias, detalles nativos de coordenadas y acceso. Aviso histórico compartido una sola vez. GPS/mapa conservan sus coordenadas; /places/reverse ofrece solo etiqueta aproximada de dirección/calle a no más de 100 m (distancia geométrica independiente). Fallo o ausencia de etiqueta conserva Mi ubicación/Punto seleccionado. Edición, intercambio y desmontaje cancelan respuestas antiguas.

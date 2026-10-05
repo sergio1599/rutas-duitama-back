@@ -11,6 +11,7 @@ from .cache import TTLCache
 
 WALK_URL = 'https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson'
 SEARCH_URL = 'https://api.heigit.org/pelias/v1/search'
+REVERSE_URL = 'https://api.heigit.org/pelias/v1/reverse'
 
 _private_request = ContextVar('ors_private_request', default=False)
 
@@ -121,6 +122,31 @@ class OrsWalkingProvider(_OrsProvider):
 
 
 class OrsPlacesProvider(_OrsProvider):
+    async def reverse(self, point: Point) -> str | None:
+        # Labels describe nearby geometry, never a replacement for the query point.
+        # Do not cache GPS/map points: their labels are ephemeral UI enrichment.
+        data = await self._request('GET', REVERSE_URL, params={
+            'point.lat': point.lat, 'point.lon': point.lon, 'size': 5,
+            'boundary.circle.radius': .1, 'layers': 'address,street'})
+        try:
+            if data['type'] != 'FeatureCollection' or not isinstance(data['features'], list):
+                raise ValueError('invalid reverse collection')
+            candidates = []
+            for feature in data['features']:
+                if feature['geometry']['type'] != 'Point':
+                    raise ValueError('invalid reverse geometry')
+                nearby = _point(feature['geometry']['coordinates'])
+                properties = feature['properties']
+                label = properties['label']
+                if not isinstance(label, str) or not label.strip():
+                    raise ValueError('invalid reverse label')
+                gap = distance_m(point, nearby)
+                if properties['layer'] in ('address', 'street') and gap <= 100:
+                    candidates.append((gap, label.strip()))
+            return min(candidates)[1] if candidates else None
+        except (KeyError, TypeError, ValueError, IndexError):
+            raise ProviderError('invalid_response') from None
+
     async def search(self, query: str, coverage: Coverage) -> tuple[Place, ...]:
         query = query.strip()
         if not 3 <= len(query) <= 120:

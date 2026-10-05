@@ -18,7 +18,7 @@
 - Caminata por extremo 300/500/800 m, inicial 500; seis candidatos por extremo y patrón, doce pares globales, dos por sentido, 24 solicitudes peatonales, concurrencia cuatro, deadline global 30 s.
 - Bus mínimo 25 m; origen/destino a menos de 25 m producen estado explícito; separación peatonal/patrón máxima 15 m, representada como incertidumbre, sin conector transitable inventado.
 - Máximo tres alternativas, una por sentido, orden caminata total/distancia de bus/claves estables; sin decir «más rápida».
-- Consulta textual explícita de 3–120 caracteres, máximo cinco lugares; sin autocompletado externo.
+- Sugerencias textuales de 3–120 caracteres tras 400 ms, máximo cinco lugares, usando search; selección seguida de confirmación explícita.
 - Caché acotada en memoria cinco minutos; claves solo backend. No logs de puntos, direcciones, cuerpos ni URLs con claves.
 - Un mapa persistente; cambios de entradas retiran resultados y cancelan consultas; respuestas tardías no restauran capas.
 - Pruebas y fixtures sin red externa; modo real necesita proveedor configurado y comprobado, sin fallback geométrico ni resultados sintéticos.
@@ -93,9 +93,9 @@ Health: `{status:ready, catalog:{sha256,source_commit}, providers:{places:boolea
 
 **Interfaces:** `OrsWalkingProvider(client: httpx.AsyncClient,key: str|None)` y `OrsPlacesProvider(client,key)` implementan Protocols de Task 1. `TTLCache(max_entries=256,ttl_seconds=300,clock=monotonic)`; keys direccionales, sin redondear posiciones de ocurrencias del bus.
 
-- [ ] Escribir `test_foot_walking_direction_and_headers`, `test_search_submit_not_autocomplete`, `test_inverted_or_far_endpoints_rejected`, `test_nonfinite_distance_rejected`, `test_429_timeout_and_malformed`, `test_no_path_is_not_provider_outage`, `test_cache_expires_and_evicts`, `test_logs_contain_no_coordinates_or_key`. MockTransport, sin llamadas reales. Comprobar ambos extremos contra los puntos solicitados, tolerancia 15 m; ningún tramo con distancia incoherente menor que su cota geodésica salvo tolerancia numérica 1 m.
+- [ ] Escribir `test_foot_walking_direction_and_headers`, `test_search_bounded_results`, `test_inverted_or_far_endpoints_rejected`, `test_nonfinite_distance_rejected`, `test_429_timeout_and_malformed`, `test_no_path_is_not_provider_outage`, `test_cache_expires_and_evicts`, `test_logs_contain_no_coordinates_or_key`. MockTransport, sin llamadas reales. Comprobar ambos extremos contra los puntos solicitados, tolerancia 15 m; ningún tramo con distancia incoherente menor que su cota geodésica salvo tolerancia numérica 1 m.
 - [ ] Ejecutar `python -m pytest tests/planner/test_ors.py tests/planner/test_cache.py -q`, comprobar RED.
-- [ ] Verificar documentación oficial vigente de ORS antes de fijar URLs/parámetros y codes de no_path; usar `/v2/directions/foot-walking/geojson` y geocoding search documentado, nunca autocomplete. Timeouts por solicitud 8 s, cero reintentos automáticos de caminata para mantener presupuesto. Clave en header donde se admite, sin debug HTTP ni URLs secretas en errores. Validar hasta cinco lugares finitos cerca de cobertura. Caché solo éxitos, acotada y direccional; falta de clave retorna unconfigured.
+- [ ] Verificar documentación oficial vigente de ORS antes de fijar URLs/parámetros y codes de no_path; usar `/v2/directions/foot-walking/geojson` y geocoding search documentado, search reutilizado para sugerencias, sin endpoint autocomplete dedicado. Timeouts por solicitud 8 s, cero reintentos automáticos de caminata para mantener presupuesto. Clave en header donde se admite, sin debug HTTP ni URLs secretas en errores. Validar hasta cinco lugares finitos cerca de cobertura. Caché solo éxitos, acotada y direccional; falta de clave retorna unconfigured.
 - [ ] Ejecutar tests con 429, JSON inválido, extremos invertidos y caché concurrente; asegurar que error no queda cacheado ni crea una línea recta.
 - [ ] Commit `feat: add places and walking providers`; revisión independiente.
 
@@ -115,7 +115,7 @@ Health: `{status:ready, catalog:{sha256,source_commit}, providers:{places:boolea
 
 **Files:** crear `src/planner/{types,client,state,usePlanner}.ts`, `src/planner/{PlaceInput,JourneyForm,JourneyResults}.tsx`, `src/planner/Planner.module.css`, tests colocados junto a cada unidad; modificar `src/App.tsx`, `.env.example`; copiar spec, plan, OpenAPI y ejemplos exactos a `docs/` frontend.
 
-**Interfaces:** `searchPlaces(query:string,signal:AbortSignal):Promise<PlacesResult>`; `planDirect(query:DirectQuery,signal:AbortSignal):Promise<PlanResult>`; `usePlanner()` expone estado, elegir/editar origen o destino, buscar lugar explícitamente, intercambiar, cambiar límite, buscar viaje y seleccionar alternativa. `PlannerState` es union idle/loading/error/ready y mantiene identidades de solicitudes; puntos elegidos separados del texto.
+**Interfaces:** `searchPlaces(query:string,signal:AbortSignal):Promise<PlacesResult>`; `planDirect(query:DirectQuery,signal:AbortSignal):Promise<PlanResult>`; `usePlanner()` expone estado, elegir/editar origen o destino, obtener sugerencias y confirmar lugar, intercambiar, cambiar límite, buscar viaje y seleccionar alternativa. `PlannerState` es union idle/loading/error/ready y mantiene identidades de solicitudes; puntos elegidos separados del texto.
 
 - [ ] Escribir `client.test.ts` para contrato válido, [lon,lat] invertido, distancia/flag no finito, hash distinto del catálogo local y error sanitizado. Escribir `state.test.ts` y `usePlanner.test.tsx` para editar invalida, intercambio retira resultados, A→B→A y cancelación de texto/viaje. Fixtures vienen de contrato backend; no mock del hook en integración.
 - [ ] Ejecutar Vitest focalizado, comprobar RED. Copiar contrato antes de implementar parser para evitar acordar dos formas distintas.
@@ -151,3 +151,5 @@ Health: `{status:ready, catalog:{sha256,source_commit}, providers:{places:boolea
 Cobertura: interfaz/selección (6–7), catálogo/procedencia (1), dirección/ocurrencias (2–3), caminatas/lugares (4), API/privacidad (5), cuotas/errores (3–5), compatibilidad y proveedor real (8). Los cinco riesgos de Review Focus tienen tests nombrados. Valores exactos se mantienen en Global Constraints. No implementación ni alta de dependencias durante preparación de este documento.
 
 El método de agentes está preservado de la conversación. Una vez el usuario revise este plan, iniciar `subagent-driven-development`; el contrato precede a trabajos paralelos y cada tarea tiene revisión independiente. No volver a pedir autorización para pasos rutinarios ya incluidos.
+
+Actualización UX aprobada 2026-10-05: tarjetas compactas con ruta/operador/sentido y tres distancias, detalles nativos de coordenadas y acceso. Aviso histórico compartido una sola vez. GPS/mapa conservan sus coordenadas; /places/reverse ofrece solo etiqueta aproximada de dirección/calle a no más de 100 m (distancia geométrica independiente). Fallo o ausencia de etiqueta conserva Mi ubicación/Punto seleccionado. Edición, intercambio y desmontaje cancelan respuestas antiguas.

@@ -20,6 +20,9 @@ class Walking:
 
 
 class Places:
+    async def reverse(self, point):
+        return 'Calle pública de ejemplo'
+
     async def search(self, query, coverage):
         endpoint = 'origin' if query == 'Origen público' else 'destination'
         return (Place(endpoint, query, Point(**fixture['query'][endpoint])),)

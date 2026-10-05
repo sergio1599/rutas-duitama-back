@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 from rutas_duitama.api.app import create_app
-from rutas_duitama.api.schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, PlacesRequest, PlacesResponse
+from rutas_duitama.api.schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
 from rutas_duitama.catalog import load_catalog
 from rutas_duitama.domain import Point, Position, Walk
 from rutas_duitama.geometry import candidate_positions, clip_pattern, distance_m
@@ -29,6 +29,8 @@ def test_shared_examples_roundtrip_through_strict_backend_and_openapi():
              (PlacesResponse, EXAMPLES['places_response']), (DirectRequest, EXAMPLES['direct_request'])]
     pairs += [(DirectResponse, response) for response in EXAMPLES['direct_responses']]
     pairs += [(ErrorResponse, error['body']) for error in EXAMPLES['errors']]
+    pairs += [(ReverseRequest, EXAMPLES['reverse_request'])]
+    pairs += [(ReverseResponse, body) for body in EXAMPLES['reverse_responses']]
     for schema, body in pairs:
         assert schema.model_validate(body).model_dump() == body
     saved = json.loads((CONTRACT / 'openapi.json').read_text())

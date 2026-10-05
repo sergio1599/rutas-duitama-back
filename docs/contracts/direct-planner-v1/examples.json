@@ -221,5 +221,23 @@
         "message": "La búsqueda agotó el plazo."
       }
     }
+  ],
+  "reverse_request": {
+    "point": {
+      "lat": 5.82,
+      "lon": -73.03
+    }
+  },
+  "reverse_responses": [
+    {
+      "schema_version": 1,
+      "label": "Calle ejemplo",
+      "approximate": true
+    },
+    {
+      "schema_version": 1,
+      "label": null,
+      "approximate": true
+    }
   ]
 }

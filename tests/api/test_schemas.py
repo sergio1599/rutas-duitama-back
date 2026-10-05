@@ -2,7 +2,12 @@ import json
 from pathlib import Path
 import pytest
 from pydantic import ValidationError
-from rutas_duitama.api.schemas import DirectRequest, DirectResponse, PointSchema
+from rutas_duitama.api.schemas import DirectRequest, DirectResponse, PointSchema, ReverseResponse
+
+@pytest.mark.parametrize('value', [1, 1.0, 'true', False])
+def test_reverse_approximation_is_a_strict_boolean(value):
+    with pytest.raises(ValidationError):
+        ReverseResponse(label='Calle ejemplo', approximate=value)
 
 @pytest.mark.parametrize('value', [float('nan'), float('inf'), -float('inf'), '5', True])
 def test_schema_rejects_nan_infinity_and_extra_fields(value):

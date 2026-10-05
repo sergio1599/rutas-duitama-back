@@ -17,7 +17,7 @@ from rutas_duitama.planner import DirectPlanner
 from rutas_duitama.providers.base import ProviderError
 from rutas_duitama.providers.ors import OrsPlacesProvider, OrsWalkingProvider
 from rutas_duitama.settings import Settings
-from .schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, PlacesRequest, PlacesResponse
+from .schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +123,17 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
         try:
             result = await asyncio.wait_for(app.state.places.search(body.query,app.state.catalog.coverage),timeout=30)
             return PlacesResponse(places=[asdict(place) for place in result])
+        except Exception as error:
+            return _provider_error(error)
+
+    @app.post('/api/v1/places/reverse',response_model=ReverseResponse,responses=errors)
+    async def reverse(body: ReverseRequest):
+        provider = app.state.places
+        if provider is None or not callable(getattr(provider, 'reverse', None)):
+            return _error('provider_unavailable')
+        try:
+            label = await asyncio.wait_for(provider.reverse(Point(**body.point.model_dump())), timeout=30)
+            return ReverseResponse(label=label)
         except Exception as error:
             return _provider_error(error)
 

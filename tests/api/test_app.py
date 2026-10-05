@@ -37,6 +37,20 @@ def test_health_without_key():
         assert c.post(PREFIX+'/journeys/direct',json=QUERY).status_code == 503
         assert c.post(PREFIX+'/places/search',json={'query':'Duitama'}).status_code == 503
 
+def test_reverse_label_is_additive_and_search_only_injection_still_works():
+    class Reversible(Places):
+        async def reverse(self, point):
+            assert point == Point(0, .002)
+            return 'Calle ejemplo'
+    with client(places=Reversible()) as c:
+        response = c.post(PREFIX+'/places/reverse', json={'point':{'lat':0.,'lon':.002}})
+        assert response.status_code == 200
+        assert response.json() == {'schema_version':1,'label':'Calle ejemplo','approximate':True}
+        assert c.post(PREFIX+'/places/reverse',json={'point':{'lat':True,'lon':0.}}).status_code == 422
+    with client(places=Places()) as c:
+        assert c.post(PREFIX+'/places/search',json={'query':'Duitama'}).status_code == 200
+        assert c.post(PREFIX+'/places/reverse',json={'point':{'lat':0.,'lon':.002}}).status_code == 503
+
 def test_direct_response_three_legs_and_provenance():
     with client(walking=Walking(),places=Places()) as c:
         response = c.post(PREFIX+'/journeys/direct',json=QUERY)
