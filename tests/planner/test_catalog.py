@@ -21,8 +21,16 @@ def test_all_52_hashes_and_identities():
 
 def test_corrupt_candidate_prevents_startup(tmp_path):
     (tmp_path / 'catalog.json').write_bytes((DIRECTORY / 'catalog.json').read_bytes())
-    (tmp_path / 'A1-1-candidate.geojson').write_text('{}')
-    with pytest.raises(ValueError):
+    records = json.loads((DIRECTORY / 'catalog.json').read_bytes())['routes']
+    for record in records:
+        name = record['geometry']['file']
+        (tmp_path / name).write_bytes((DIRECTORY / name).read_bytes())
+    assert len(load_catalog(tmp_path).patterns) == 52
+    changed = tmp_path / records[0]['geometry']['file']
+    original = changed.read_bytes()
+    changed.write_bytes(original + b' \n')
+    assert json.loads(changed.read_bytes()) == json.loads(original)
+    with pytest.raises(ValueError, match='geometry hash mismatch'):
         load_catalog(tmp_path)
 
 def test_incomplete_or_modified_catalog_rejected(tmp_path):

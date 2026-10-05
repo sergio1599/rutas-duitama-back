@@ -79,6 +79,24 @@ def test_partial_provider_failure():
         plan(DirectPlanner(catalog(), FakeWalking(outage)))
 
 
+def test_invalid_provider_response_without_alternatives_is_unavailable():
+    async def invalid(start, end):
+        raise ProviderError('invalid_response')
+    with pytest.raises(ProviderError, match='unavailable'):
+        plan(DirectPlanner(catalog(), FakeWalking(invalid)))
+
+
+def test_invalid_provider_response_preserves_valid_partial_alternative():
+    async def partial(start, end):
+        if start.lat == .0001 or end.lat == .0001:
+            raise ProviderError('invalid_response')
+        return Walk((start, end), distance_m(start, end), 'fake')
+    result = plan(DirectPlanner(catalog(pattern('a'), pattern('b', .0001)), FakeWalking(partial)))
+    assert result.outcome == 'ready'
+    assert result.provider_incomplete
+    assert [alternative.pattern_id for alternative in result.alternatives] == ['a']
+
+
 def test_deadline_returns_verified_results_or_timeout():
     async def stuck(start,end):
         await asyncio.Event().wait()
