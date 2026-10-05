@@ -203,3 +203,41 @@ def test_oversized_json_integer_is_invalid_response(field):
     with pytest.raises(ProviderError, match='invalid_response'):
         walk(lambda _: httpx.Response(200, json=data))
 
+
+def singleton_walk(data, end=A):
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda _: httpx.Response(200, content=json.dumps(data)))) as client:
+            return await OrsWalkingProvider(client, KEY).walk(A, end)
+    return asyncio.run(run())
+
+
+def test_coincident_zero_distance_singleton_preserves_provider_point():
+    result = singleton_walk(fixture('singleton.json'))
+    snapped = Point(A.lat, A.lon + .0000015)
+    assert snapped != A
+    assert result.points == (snapped, snapped)
+    assert result.distance_m == 0
+    assert result.provider == 'openrouteservice'
+
+
+@pytest.mark.parametrize('end', [B, Point(A.lat + .000001, A.lon)])
+def test_singleton_rejects_distinct_requested_endpoints(end):
+    with pytest.raises(ProviderError, match='invalid_response'):
+        singleton_walk(fixture('singleton.json'), end)
+
+
+@pytest.mark.parametrize('distance', [1, .000001, -1, float('nan'), float('inf'), '0', None, True, 10 ** 400])
+def test_singleton_rejects_nonzero_or_invalid_distance(distance):
+    data = fixture('singleton.json')
+    data['features'][0]['properties']['summary']['distance'] = distance
+    with pytest.raises(ProviderError, match='invalid_response'):
+        singleton_walk(data)
+
+
+@pytest.mark.parametrize('coordinates', [[-73.03, 5.821], [-73.03, 91], [None, 5.82], [float('nan'), 5.82], [-73.03, '5.82'], [True, 5.82], [-73.03], [-73.03, 5.82, 0], [10 ** 400, 5.82]])
+def test_singleton_rejects_far_or_malformed_provider_point(coordinates):
+    data = fixture('singleton.json')
+    data['features'][0]['geometry']['coordinates'] = [coordinates]
+    with pytest.raises(ProviderError, match='invalid_response'):
+        singleton_walk(data)
+

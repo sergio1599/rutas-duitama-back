@@ -98,6 +98,10 @@ class OrsWalkingProvider(_OrsProvider):
                     raise ValueError('invalid route geometry')
                 points = tuple(_point(p) for p in feature['geometry']['coordinates'])
                 metres = _number(feature['properties']['summary']['distance'])
+                # ORS can report a singleton for a genuinely zero-length walk.
+                # Preserve its snapped point; never synthesize a connector.
+                if len(points) == 1 and start == end and metres == 0:
+                    points = (points[0], points[0])
                 if len(points) < 2 or metres < 0:
                     raise ValueError('invalid route')
                 start_gap, end_gap = distance_m(start, points[0]), distance_m(end, points[-1])
