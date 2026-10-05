@@ -105,13 +105,15 @@ class OrsWalkingProvider(_OrsProvider):
                 if len(points) < 2 or metres < 0:
                     raise ValueError('invalid route')
                 start_gap, end_gap = distance_m(start, points[0]), distance_m(end, points[-1])
-                if start_gap > 15 or end_gap > 15:
-                    raise ValueError('route endpoint mismatch')
                 if distance_m(start, points[-1]) + distance_m(end, points[0]) + 1e-6 < start_gap + end_gap:
                     raise ValueError('reversed route')
                 geometry_bound = sum(distance_m(a, b) for a, b in zip(points, points[1:]))
                 if metres + 1 < distance_m(start, end) or metres + 1 < geometry_bound:
                     raise ValueError('invalid route distance')
+                # A valid route snapped too far away cannot connect these
+                # points. Reject it without treating it as a provider outage.
+                if start_gap > 15 or end_gap > 15:
+                    raise ProviderError('no_path')
                 return Walk(points, metres, 'openrouteservice')
             except (KeyError, TypeError, ValueError, IndexError):
                 raise ProviderError('invalid_response') from None

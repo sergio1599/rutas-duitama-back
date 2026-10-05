@@ -1,4 +1,5 @@
 import json
+import httpx
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
@@ -6,6 +7,7 @@ from rutas_duitama.api.app import create_app
 from rutas_duitama.domain import CatalogSnapshot, Pattern, Point, Walk, Place
 from rutas_duitama.geometry import distance_m
 from rutas_duitama.providers.base import ProviderError
+from rutas_duitama.providers.ors import OrsWalkingProvider
 from rutas_duitama.settings import Settings
 
 PREFIX = '/api/v1'
@@ -102,6 +104,37 @@ def test_verified_results_survive_partial_failure():
         r = c.post(PREFIX+'/journeys/direct',json=QUERY)
         assert r.status_code == 200
         assert r.json()['alternatives'] and r.json()['provider_incomplete']
+
+
+@pytest.mark.parametrize('mode,outcome,status', [('all_gap', 'no_direct', 200), ('partial_gap', 'ready', 200), ('technical', None, 503)])
+def test_real_walking_adapter_endpoint_gaps_are_not_provider_outage(mode, outcome, status):
+    from dataclasses import replace
+    def two_patterns(path):
+        cat = snapshot(path)
+        other = replace(cat.patterns[0], id='other', points=(Point(.0001,0),Point(.0001,.01)))
+        return replace(cat, patterns=(cat.patterns[0],other))
+    def handler(request):
+        if mode == 'technical':
+            return httpx.Response(503)
+        coords = json.loads(request.content)['coordinates']
+        gap = mode == 'all_gap' or any(p[1] == .0001 for p in coords)
+        if gap:
+            coords = [[p[0] + .0002, p[1]] for p in coords]
+        metres = distance_m(Point(coords[0][1], coords[0][0]), Point(coords[-1][1], coords[-1][0])) + 50
+        return httpx.Response(200, json={'type':'FeatureCollection','features':[{'type':'Feature','geometry':{'type':'LineString','coordinates':coords},'properties':{'summary':{'distance':metres}}}]})
+    import asyncio
+    upstream = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    try:
+        with TestClient(create_app(Settings(), catalog_loader=two_patterns, walking=OrsWalkingProvider(upstream, 'test-key'))) as c:
+            response = c.post(PREFIX+'/journeys/direct', json=QUERY)
+            assert response.status_code == status
+            if outcome:
+                result = response.json()
+                assert result['outcome'] == outcome
+                assert result['provider_incomplete'] is False
+                assert bool(result['alternatives']) == (outcome == 'ready')
+    finally:
+        asyncio.run(upstream.aclose())
 
 
 

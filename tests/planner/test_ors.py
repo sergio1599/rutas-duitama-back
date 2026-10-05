@@ -68,6 +68,61 @@ def test_inverted_or_far_endpoints_rejected(coordinates):
         walk(lambda _: httpx.Response(200, json=data))
 
 
+@pytest.mark.parametrize('endpoint', [0, 1])
+@pytest.mark.parametrize('gap_m,kind', [(14.999, None), (15.001, 'no_path')])
+def test_well_formed_endpoint_gap_is_unusable_not_outage(endpoint, gap_m, kind):
+    import math
+    data = fixture('walk.json')
+    data['features'][0]['geometry']['coordinates'][endpoint][1] += math.degrees(gap_m / 6371008.8)
+    data['features'][0]['properties']['summary']['distance'] = 150
+    if kind:
+        with pytest.raises(ProviderError, match=kind):
+            walk(lambda _: httpx.Response(200, json=data))
+    else:
+        result = walk(lambda _: httpx.Response(200, json=data))
+        assert len(result.points) == 2
+
+
+@pytest.mark.parametrize('distance', [-1, 50, float('nan')])
+def test_far_endpoint_does_not_hide_invalid_distance(distance):
+    data = fixture('walk.json')
+    data['features'][0]['geometry']['coordinates'][0][1] -= .001
+    data['features'][0]['properties']['summary']['distance'] = distance
+    with pytest.raises(ProviderError, match='invalid_response'):
+        walk(lambda _: httpx.Response(200, content=json.dumps(data)))
+
+
+def test_far_reversed_geometry_remains_invalid_response():
+    data = fixture('walk.json')
+    data['features'][0]['geometry']['coordinates'] = [[B.lon, B.lat + .001], [A.lon, A.lat - .001]]
+    data['features'][0]['properties']['summary']['distance'] = 500
+    with pytest.raises(ProviderError, match='invalid_response'):
+        walk(lambda _: httpx.Response(200, json=data))
+
+
+@pytest.mark.parametrize('endpoint', [0, 1])
+def test_exact_fifteen_metre_gap_is_accepted(endpoint):
+    import math
+    async def run():
+        start, end = Point(0, 0), Point(.001, 0)
+        coords = [[0, 0], [0, .001]]
+        coords[endpoint][0] = math.degrees(15 / 6371008.8)
+        data = fixture('walk.json')
+        data['features'][0]['geometry']['coordinates'] = coords
+        data['features'][0]['properties']['summary']['distance'] = 150
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda _: httpx.Response(200, json=data))) as client:
+            result = await OrsWalkingProvider(client, KEY).walk(start, end)
+            assert result.points[endpoint].lon == coords[endpoint][0]
+    asyncio.run(run())
+
+
+def test_far_endpoint_does_not_hide_malformed_geometry():
+    data = fixture('walk.json')
+    data['features'][0]['geometry']['coordinates'] = [[A.lon, A.lat - .001], [None, B.lat]]
+    with pytest.raises(ProviderError, match='invalid_response'):
+        walk(lambda _: httpx.Response(200, json=data))
+
+
 @pytest.mark.parametrize('distance', [float('inf'), float('nan'), -1, 50, True, '112'])
 def test_nonfinite_distance_rejected(distance):
     data = fixture('walk.json')
@@ -234,8 +289,15 @@ def test_singleton_rejects_nonzero_or_invalid_distance(distance):
         singleton_walk(data)
 
 
-@pytest.mark.parametrize('coordinates', [[-73.03, 5.821], [-73.03, 91], [None, 5.82], [float('nan'), 5.82], [-73.03, '5.82'], [True, 5.82], [-73.03], [-73.03, 5.82, 0], [10 ** 400, 5.82]])
-def test_singleton_rejects_far_or_malformed_provider_point(coordinates):
+def test_singleton_far_provider_point_is_no_path():
+    data = fixture('singleton.json')
+    data['features'][0]['geometry']['coordinates'] = [[-73.03, 5.821]]
+    with pytest.raises(ProviderError, match='no_path'):
+        singleton_walk(data)
+
+
+@pytest.mark.parametrize('coordinates', [[-73.03, 91], [None, 5.82], [float('nan'), 5.82], [-73.03, '5.82'], [True, 5.82], [-73.03], [-73.03, 5.82, 0], [10 ** 400, 5.82]])
+def test_singleton_rejects_malformed_provider_point(coordinates):
     data = fixture('singleton.json')
     data['features'][0]['geometry']['coordinates'] = [coordinates]
     with pytest.raises(ProviderError, match='invalid_response'):
