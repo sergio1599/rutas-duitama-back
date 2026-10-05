@@ -52,7 +52,7 @@ def _position(pattern: Pattern, index: int, fraction: float) -> Position:
 
 
 def candidate_positions(pattern: Pattern, point: Point, radius_m: int) -> CandidatePositions:
-    """Nearest local-plane projection per segment, ranked by geodesic walking bound.
+    """Vertices and nearest segment projections ranked by geodesic walking bound.
 
     Shared endpoints use the outgoing segment (last vertex uses the incoming
     one). Distinct vertex occurrences, including zero-length segments, survive.
@@ -62,6 +62,12 @@ def candidate_positions(pattern: Pattern, point: Point, radius_m: int) -> Candid
     if type(radius_m) is not int or radius_m < 0:
         raise ValueError('invalid radius')
     candidates = {}
+    for vertex_index, vertex in enumerate(pattern.points):
+        index = min(vertex_index, len(pattern.points)-2)
+        fraction = 1.0 if vertex_index == len(pattern.points)-1 else 0.0
+        gap = distance_m(point, vertex)
+        if gap <= radius_m + _METRE_TOLERANCE:
+            candidates[(index, fraction)] = (gap, _position(pattern, index, fraction))
     for i, (a, b) in enumerate(zip(pattern.points, pattern.points[1:])):
         # Equirectangular plane centred on this segment's midpoint.
         centre_lat, centre_lon = (a.lat+b.lat)/2, (a.lon+b.lon)/2

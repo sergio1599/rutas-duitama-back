@@ -29,6 +29,34 @@ def test_same_coordinate_distinct_occurrences():
     assert result.positions[1].distance_m > result.positions[0].distance_m
 
 
+def test_corner_vertex_survives_interior_segment_projections():
+    points = (Point(0, 0), Point(0, .004), Point(.004, .004))
+    p = Pattern('corner', 'corner', 1, None, points,
+                (0, distance_m(points[0], points[1]),
+                 distance_m(points[0], points[1]) + distance_m(points[1], points[2])), 's', 'g')
+    result = candidate_positions(p, Point(.001, .003), 500)
+    corner = next(x for x in result.positions if x.point == points[1])
+    assert (corner.segment_index, corner.fraction) == (1, 0)
+    assert distance_m(Point(.001, .003), corner.point) == pytest.approx(157.3, abs=.1)
+    assert not result.limited
+
+
+def test_vertices_and_projections_share_ranking_and_cap():
+    p = pattern((0, 0), (0, .001), (0, .002), (0, .003), (0, .004), (0, .005))
+    result = candidate_positions(p, Point(.001, .0025), 500)
+    assert result.limited  # six vertices plus an interior projection
+    assert len(result.positions) == 6
+    assert result.positions[0].fraction == pytest.approx(.5)
+    assert len({(x.segment_index, x.fraction) for x in result.positions}) == 6
+
+
+def test_shared_endpoint_and_final_vertex_are_deduplicated():
+    p = pattern((0, 0), (0, .001), (0, .002))
+    result = candidate_positions(p, Point(0, .001), 500)
+    assert [(x.segment_index, x.fraction) for x in result.positions] == [(1, 0), (0, 0), (1, 1)]
+    assert not result.limited
+
+
 def test_clip_interpolates_both_ends():
     p = pattern((0, 0), (0, .01), (0, .02), (0, .03))
     assert clip_pattern(p, position(p, 0, .25), position(p, 2, .75)) == (Point(0, .0025), p.points[1], p.points[2], Point(0, .0275))

@@ -36,6 +36,22 @@ def test_boarding_precedes_alighting():
     assert plan(DirectPlanner(catalog(), FakeWalking()), query(Point(0,.008), Point(0,.002))).outcome == 'no_direct'
 
 
+def test_vertex_only_walk_can_board_corner_for_short_direct_bus():
+    origin, corner, destination = Point(.001, .003), Point(0, .004), Point(.0005, .004)
+    p = pattern(points=(Point(0, 0), corner, Point(.004, .004)))
+    async def vertex_only(start, end):
+        if (start, end) not in ((origin, corner), (destination, destination)):
+            raise ProviderError('no_path')
+        return Walk((start, end), distance_m(start, end), 'fake')
+    result = plan(DirectPlanner(catalog(p), FakeWalking(vertex_only)), query(origin, destination))
+    assert result.outcome == 'ready'
+    alternative = result.alternatives[0]
+    assert alternative.boarding.point == corner
+    assert alternative.alighting.point == destination
+    assert alternative.walk_in.distance_m == pytest.approx(157.3, abs=.1)
+    assert alternative.bus_distance_m == pytest.approx(55.6, abs=.1)
+
+
 def test_flexible_point_not_distant_stop():
     a = plan(DirectPlanner(catalog(), FakeWalking())).alternatives[0]
     assert a.boarding.point.lon == pytest.approx(.002)
@@ -103,7 +119,7 @@ def test_deadline_returns_verified_results_or_timeout():
     provider = FakeWalking(stuck)
     with pytest.raises(ProviderError, match='timeout'):
         plan(DirectPlanner(catalog(), provider, deadline_s=.01))
-    assert provider.cancelled == 2 and provider.active == 0
+    assert provider.cancelled == 4 and provider.active == 0
     ticks = [0.]
     async def expires(start,end):
         ticks[0] = 31.
@@ -177,9 +193,10 @@ def test_malformed_walk_distance_is_technical_failure(bad):
 
 def test_bus_shorter_than_25_never_calls_provider():
     provider = FakeWalking()
-    # Query is separated by >25m, while projected bus endpoints differ by 11m.
+    # Query is separated by >25m, while the entire pattern is only 11m.
     q = query(Point(.001,.002),Point(-.001,.0021))
-    assert plan(DirectPlanner(catalog(),provider), q).outcome == 'no_direct'
+    short = pattern(points=(Point(0, .002), Point(0, .0021)))
+    assert plan(DirectPlanner(catalog(short),provider), q).outcome == 'no_direct'
     assert not provider.calls
 
 
@@ -245,4 +262,4 @@ def test_deadline_preserves_completed_pair_and_cancels_remaining():
     result = plan(DirectPlanner(catalog(pattern('a'),pattern('b',.0001)),provider,deadline_s=.02))
     assert result.outcome == 'ready' and result.search_limited
     assert [a.pattern_id for a in result.alternatives] == ['a']
-    assert provider.active == 0 and provider.cancelled == 2
+    assert provider.active == 0 and provider.cancelled == 4
