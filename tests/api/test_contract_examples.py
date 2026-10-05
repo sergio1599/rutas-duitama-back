@@ -1,5 +1,6 @@
 """Shared wire fixtures, audited bus clips, and real API serialization offline."""
 import json
+import http.client
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
@@ -14,6 +15,13 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / 'docs/contracts/direct-planner-v1'
 EXAMPLES = json.loads((CONTRACT / 'examples.json').read_text())
 HISTORY = json.loads((CONTRACT / 'historical-examples.json').read_text())
+
+
+@pytest.mark.parametrize('status_phrase', ['Unprocessable Entity', 'Unprocessable Content'])
+def test_openapi_contract_is_independent_of_python_422_phrase(monkeypatch, status_phrase):
+    monkeypatch.setitem(http.client.responses, 422, status_phrase)
+    saved = json.loads((CONTRACT / 'openapi.json').read_text())
+    assert create_app(Settings()).openapi() == saved
 
 
 def test_shared_examples_roundtrip_through_strict_backend_and_openapi():

@@ -110,6 +110,8 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
         return {'sha256':snapshot.catalog_sha256,'source_commit':snapshot.source_commit}
 
     errors = {status:{'model':ErrorResponse} for status in (422,503,504)}
+    # Keep the published description stable across Python HTTP status phrases.
+    errors[422]['description'] = 'Unprocessable Content'
 
     @app.get('/api/v1/health',response_model=HealthResponse)
     async def health():
