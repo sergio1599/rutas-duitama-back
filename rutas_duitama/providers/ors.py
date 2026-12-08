@@ -6,7 +6,7 @@ import httpx
 
 from rutas_duitama.domain import Coverage, Place, Point, Walk
 from rutas_duitama.geometry import distance_m
-from .base import ProviderError
+from .base import ProviderError, walking_request_guard
 from .cache import TTLCache
 
 WALK_URL = 'https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson'
@@ -70,9 +70,10 @@ class _OrsProvider:
                 raise ProviderError('unavailable') from None
         finally:
             _private_request.reset(token)
+        if response.status_code == 429:
+            raise ProviderError('rate_limited')
         if response.status_code != 200:
-            # A bare 404 also denotes an unsupported endpoint. 429 and server
-            # failures take precedence over any body that resembles no_path.
+            # A bare 404 can also denote an unsupported endpoint.
             if method == 'POST' and response.status_code in (400, 404):
                 try:
                     code = response.json().get('error', {}).get('code')
@@ -90,6 +91,9 @@ class _OrsProvider:
 class OrsWalkingProvider(_OrsProvider):
     async def walk(self, start: Point, end: Point) -> Walk:
         async def load():
+            # The cache can queue a load after the planner admits this walk.
+            if guard := walking_request_guard.get():
+                guard()
             data = await self._request('POST', WALK_URL, json={'coordinates': [[start.lon, start.lat], [end.lon, end.lat]], 'instructions': False})
             try:
                 if data['type'] != 'FeatureCollection' or len(data['features']) != 1:

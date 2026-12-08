@@ -91,6 +91,11 @@ def test_options_examples_match_the_live_api_and_historical_bus_clips():
 
     from tests.api.fixture_server import app
     with TestClient(app) as client:
+        partial = client.post('/api/v1/places/search', json={'query': 'transbordo'}).json()['places']
+        assert {place['label']: place['point'] for place in partial} == {
+            'Origen transbordo': query['origin'], 'Destino transbordo': query['destination'],
+        }
+        assert client.post('/api/v1/places/search', json={'query': 'inventado'}).json()['places'] == []
         for query_name, endpoint in [('Origen transbordo', 'origin'), ('Destino transbordo', 'destination')]:
             places = client.post('/api/v1/places/search', json={'query': query_name}).json()['places']
             assert places[0]['point'] == query[endpoint]
@@ -132,3 +137,25 @@ def test_options_schema_rejects_mismatched_transfer_geometry(fault):
         transfer['second']['boarding']['gap_m'] += 1
     with pytest.raises(ValidationError):
         OptionsResponse.model_validate(body)
+
+def test_public_landmark_demo_has_direct_and_transfer_options():
+    from tests.api.fixture_server import app
+
+    with TestClient(app) as client:
+        points = {}
+        for text, label, endpoint in (
+            ('exito', 'Éxito', 'origin'),
+            ('nuevo terminal', 'Nuevo Terminal', 'destination'),
+        ):
+            places = client.post('/api/v1/places/search', json={'query': text}).json()['places']
+            assert [place['label'] for place in places] == [label]
+            points[endpoint] = places[0]['point']
+        response = client.post('/api/v1/journeys/options', json={**points, 'max_walk_m': 500})
+        assert response.status_code == 200
+        alternatives = response.json()['alternatives']
+        direct_codes = [option['journey']['route_code'] for option in alternatives if option['kind'] == 'direct']
+        assert {'A10', 'A11'} <= set(direct_codes)
+        assert len(direct_codes) == len(set(direct_codes))
+        kinds = [option['kind'] for option in alternatives]
+        assert 'transfer' in kinds
+        assert kinds == sorted(kinds)

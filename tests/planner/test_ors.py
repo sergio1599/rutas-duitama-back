@@ -131,13 +131,13 @@ def test_nonfinite_distance_rejected(distance):
         walk(lambda _: httpx.Response(200, content=json.dumps(data)))
 
 
-@pytest.mark.parametrize('status,body,kind', [(429, {}, 'unavailable'), (503, {'error': {'code': 2009}}, 'unavailable'), (404, {}, 'unavailable'), (400, {'error': {'code': 2009}}, 'no_path'), (404, {'error': {'code': 2010}}, 'no_path'), (200, {}, 'invalid_response')])
+@pytest.mark.parametrize('status,body,kind', [(429, {'error': {'code': 2009}}, 'rate_limited'), (503, {'error': {'code': 2009}}, 'unavailable'), (404, {}, 'unavailable'), (400, {'error': {'code': 2009}}, 'no_path'), (404, {'error': {'code': 2010}}, 'no_path'), (200, {}, 'invalid_response')])
 def test_no_path_is_not_provider_outage(status, body, kind):
     with pytest.raises(ProviderError, match=kind):
         walk(lambda _: httpx.Response(status, json=body))
 
 
-def test_429_timeout_and_malformed():
+def test_timeout_and_malformed():
     for handler, kind in [(lambda _: httpx.Response(200, content='not JSON'), 'invalid_response'), (lambda _: (_ for _ in ()).throw(httpx.ReadTimeout('private data')), 'timeout')]:
         with pytest.raises(ProviderError, match=kind) as caught:
             walk(handler)

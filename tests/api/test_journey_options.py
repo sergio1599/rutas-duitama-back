@@ -2,6 +2,7 @@ import asyncio
 from dataclasses import asdict, replace
 import json
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -9,6 +10,7 @@ import rutas_duitama.api.app as api
 from rutas_duitama.domain import Point, Walk
 from rutas_duitama.geometry import distance_m
 from rutas_duitama.providers.base import ProviderError
+from rutas_duitama.providers.ors import OrsWalkingProvider
 from rutas_duitama.settings import Settings
 from tests.planner.fakes import FakeWalking
 from tests.planner.test_planner import pattern
@@ -20,9 +22,9 @@ DIRECT = '/api/v1/journeys/direct'
 QUERY = {'origin': asdict(ORIGIN), 'destination': asdict(DESTINATION), 'max_walk_m': 300}
 
 
-def direct_pattern(route_code, lat):
-    return replace(pattern(f'{route_code}-1', points=(Point(lat, 0), Point(lat, .016))),
-                   route_code=route_code, source_sha256='e'*64, geometry_sha256='f'*64)
+def direct_pattern(route_code, lat, direction=1):
+    return replace(pattern(f'{route_code}-{direction}', points=(Point(lat, 0), Point(lat, .016))),
+                   route_code=route_code, direction=direction, source_sha256='e'*64, geometry_sha256='f'*64)
 
 
 def client(provider, direct=()):
@@ -41,8 +43,8 @@ def test_mixed_results_preserve_both_modes_and_the_direct_contract():
     result = response.json()
     assert result['outcome'] == 'ready'
     assert result['catalog'] == legacy['catalog']
-    assert [option['kind'] for option in result['alternatives']] == ['transfer', 'direct', 'direct']
-    transfer, direct, _ = result['alternatives']
+    assert [option['kind'] for option in result['alternatives']] == ['direct'] * 3 + ['transfer'] * 3
+    direct, _, _, transfer, _, _ = result['alternatives']
     assert direct == {'kind': 'direct', 'journey': legacy['alternatives'][0]}
     assert [leg['kind'] for leg in legacy['alternatives'][0]['legs']] == ['walk', 'bus', 'walk']
     assert 'kind' not in legacy['alternatives'][0]
@@ -58,6 +60,30 @@ def test_mixed_results_preserve_both_modes_and_the_direct_contract():
         point = suggested['walking_endpoint']
         assert [point['lon'], point['lat']] == endpoint
         assert suggested['access_validity'] == suggested['stopping_validity'] == 'unverified'
+
+
+def test_options_keep_the_best_direction_for_each_of_up_to_six_direct_routes():
+    direct = tuple(direct_pattern(f'D{i}', .002) for i in range(1, 8))
+    direct += (direct_pattern('D1', .0015, direction=2),)
+    with client(FakeWalking(), direct) as http:
+        response = http.post(OPTIONS, json=QUERY)
+    assert response.status_code == 200
+    alternatives = response.json()['alternatives']
+    assert [option['kind'] for option in alternatives] == ['direct'] * 6 + ['transfer'] * 3
+    assert [option['journey']['pattern_id'] for option in alternatives[:6]] == [
+        'D1-2', 'D2-1', 'D3-1', 'D4-1', 'D5-1', 'D6-1',
+    ]
+    direct_walks = [
+        sum(leg['distance_m'] for leg in option['journey']['legs'] if leg['kind'] == 'walk')
+        for option in alternatives[:6]
+    ]
+    transfer_walks = [
+        sum(leg['distance_m'] for leg in option['legs'] if leg['kind'] == 'walk')
+        for option in alternatives[6:]
+    ]
+    assert transfer_walks[0] < direct_walks[0] < direct_walks[-1]
+    assert direct_walks == sorted(direct_walks)
+    assert transfer_walks == sorted(transfer_walks)
 
 
 def test_only_transfer_is_ready():
@@ -96,6 +122,80 @@ def test_empty_has_a_distinct_outcome_only_when_provider_checks_completed(kind, 
         assert not response.json()['provider_incomplete']
     else:
         assert response.json() == {'code': 'provider_unavailable', 'message': 'Provider unavailable.'}
+
+
+def ors_walk_response(request):
+    coordinates = json.loads(request.content)['coordinates']
+    start, end = (Point(lat, lon) for lon, lat in coordinates)
+    return httpx.Response(200, json={
+        'type': 'FeatureCollection',
+        'features': [{
+            'type': 'Feature',
+            'geometry': {'type': 'LineString', 'coordinates': coordinates},
+            'properties': {'summary': {'distance': distance_m(start, end)}},
+        }],
+    })
+
+
+def test_rate_limit_stops_both_modes_until_a_new_request():
+    limited = True
+    calls = 0
+    calls_at_limit = 0
+
+    async def walk(request):
+        nonlocal calls, calls_at_limit
+        calls += 1
+        if limited:
+            await asyncio.sleep(0)
+            if not calls_at_limit:
+                calls_at_limit = calls
+            return httpx.Response(429)
+        return ors_walk_response(request)
+
+    upstream = httpx.AsyncClient(transport=httpx.MockTransport(walk))
+    direct = tuple(direct_pattern(f'D{i}', .002) for i in range(12))
+    with client(OrsWalkingProvider(upstream, 'test-key'), direct) as http:
+        response = http.post(OPTIONS, json=QUERY)
+        limited_calls = calls
+        limited = False
+        result = http.post(OPTIONS, json=QUERY).json()
+        http.portal.call(upstream.aclose)
+    assert response.status_code == 429
+    assert response.json()['code'] == 'provider_rate_limited'
+    assert limited_calls == calls_at_limit
+    assert 1 <= limited_calls <= 4
+    assert result['outcome'] == 'ready'
+    assert {option['kind'] for option in result['alternatives']} == {'direct', 'transfer'}
+
+
+def test_rate_limit_preserves_direct_walks_already_in_flight():
+    both_direct_legs_sent = asyncio.Event()
+    limited = asyncio.Event()
+    direct_endpoints = set()
+    calls_at_limit = 0
+
+    async def walk(start, end):
+        nonlocal calls_at_limit
+        if start.lat == .002 or end.lat == .002:
+            direct_endpoints.add(start == ORIGIN)
+            if len(direct_endpoints) == 2:
+                both_direct_legs_sent.set()
+            await asyncio.wait_for(limited.wait(), 1)
+            return Walk((start, end), distance_m(start, end), 'fixture')
+        await asyncio.wait_for(both_direct_legs_sent.wait(), 1)
+        if not calls_at_limit:
+            calls_at_limit = len(provider.calls)
+        limited.set()
+        raise ProviderError('rate_limited')
+
+    provider = FakeWalking(walk)
+    direct = tuple(direct_pattern(f'D{i}', .002) for i in range(12))
+    with client(provider, direct) as http:
+        response = http.post(OPTIONS, json=QUERY)
+    assert response.status_code == 200
+    assert response.json()['provider_incomplete']
+    assert 'direct' in {option['kind'] for option in response.json()['alternatives']}
+    assert len(provider.calls) == calls_at_limit
 
 
 @pytest.mark.parametrize('destination,outcome', [(Point(1, 1), 'outside_coverage'),

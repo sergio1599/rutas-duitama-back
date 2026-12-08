@@ -1,12 +1,14 @@
 """Framework independent asynchronous provider protocols."""
-from typing import Literal, Protocol
+from contextvars import ContextVar
+from typing import Callable, Literal, Protocol
 from rutas_duitama.domain import Coverage, Place, Point, Walk
 
-ProviderErrorKind = Literal['unconfigured', 'unavailable', 'timeout', 'no_path', 'invalid_response']
+ProviderErrorKind = Literal['unconfigured', 'unavailable', 'rate_limited', 'timeout', 'no_path', 'invalid_response']
+walking_request_guard: ContextVar[Callable[[], None] | None] = ContextVar('walking_request_guard', default=None)
 
 class ProviderError(Exception):
     def __init__(self, kind: ProviderErrorKind):
-        if kind not in ('unconfigured', 'unavailable', 'timeout', 'no_path', 'invalid_response'):
+        if kind not in ('unconfigured', 'unavailable', 'rate_limited', 'timeout', 'no_path', 'invalid_response'):
             raise ValueError('unknown provider error kind')
         self.kind = kind
         super().__init__(kind)

@@ -6,7 +6,7 @@ import time
 
 from rutas_duitama.domain import Point, Walk
 from rutas_duitama.geometry import distance_m
-from rutas_duitama.providers.base import ProviderError
+from rutas_duitama.providers.base import ProviderError, walking_request_guard
 
 
 def query_outcome(query, catalog):
@@ -48,7 +48,7 @@ def walk_gaps(walk: Walk, start: Point, end: Point) -> tuple[float, float]:
 
 
 class PlanningBudget:
-    """One wall-clock deadline and semaphore for every search in a request."""
+    """Share a deadline, concurrency limit and provider cutoff for one request."""
 
     def __init__(self, provider, deadline_s=30, concurrency=4, clock=time.monotonic, *, shared=None):
         self.provider = provider
@@ -56,6 +56,9 @@ class PlanningBudget:
         self.deadline = clock() + deadline_s if shared is None else shared.deadline
         self.semaphore = asyncio.Semaphore(concurrency) if shared is None else shared.semaphore
         self.search_slots = nullcontext() if shared is None else asyncio.Semaphore(3)
+        self._root = self if shared is None else shared._root
+        if shared is None:
+            self._rate_limited = False
 
     def for_search(self):
         # Leave a slot for the other mode even if this mode's provider calls stall.
@@ -65,11 +68,28 @@ class PlanningBudget:
     def remaining(self):
         return self.deadline - self.clock()
 
+    @property
+    def rate_limited(self):
+        return self._root._rate_limited
+
+    def _check_walk_allowed(self):
+        if self.rate_limited:
+            raise ProviderError('rate_limited')
+        if self.remaining <= 0:
+            raise ProviderError('timeout')
+
     async def walk(self, start, end):
         async with self.search_slots, self.semaphore:
-            if self.remaining <= 0:
-                raise ProviderError('timeout')
-            return await self.provider.walk(start, end)
+            self._check_walk_allowed()
+            token = walking_request_guard.set(self._check_walk_allowed)
+            try:
+                return await self.provider.walk(start, end)
+            except ProviderError as error:
+                if error.kind == 'rate_limited':
+                    self._root._rate_limited = True
+                raise
+            finally:
+                walking_request_guard.reset(token)
 
 
 async def verify_walks(budget, legs):
