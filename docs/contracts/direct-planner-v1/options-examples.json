@@ -133,6 +133,619 @@
           }
         },
         {
+          "kind": "direct",
+          "journey": {
+            "id": "A6-2:126:0:135:0",
+            "pattern_id": "A6-2",
+            "route_code": "A6",
+            "direction": 2,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 126,
+                "fraction": 0.0,
+                "distance_m": 6507.8862262733755,
+                "point": {
+                  "lat": 5.8280385,
+                  "lon": -73.0495697
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8280385,
+                "lon": -73.0495697
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 135,
+                "fraction": 0.0,
+                "distance_m": 6715.797040213006,
+                "point": {
+                  "lat": 5.8294065,
+                  "lon": -73.0501011
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8294065,
+                "lon": -73.0501011
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "legs": [
+              {
+                "kind": "walk",
+                "distance_m": 0.0,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              },
+              {
+                "kind": "bus",
+                "distance_m": 207.91081393963032,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0497483,
+                      5.8281202
+                    ],
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ],
+                    [
+                      -73.0499464,
+                      5.8282874
+                    ],
+                    [
+                      -73.0500053,
+                      5.8283595
+                    ],
+                    [
+                      -73.050215,
+                      5.828593
+                    ],
+                    [
+                      -73.0504074,
+                      5.8288368
+                    ],
+                    [
+                      -73.0503713,
+                      5.8291365
+                    ],
+                    [
+                      -73.05014,
+                      5.829304
+                    ],
+                    [
+                      -73.0501011,
+                      5.8294065
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "pattern_id": "A6-2",
+                  "source_sha256": "a364adc8e554de3128598c252c81f380a7c4dcadf5da815bbf014938e60d9ffa",
+                  "geometry_sha256": "097067e598e2aeb8b346047049d5ad7c978a005b841bfd4aeacf412190aff98b"
+                }
+              },
+              {
+                "kind": "walk",
+                "distance_m": 133.2826376997514,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0501011,
+                      5.8294065
+                    ],
+                    [
+                      -73.0489658,
+                      5.8290051
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              }
+            ],
+            "operational_validity": "unverified"
+          }
+        },
+        {
+          "kind": "direct",
+          "journey": {
+            "id": "A13-2:133:0:134:1",
+            "pattern_id": "A13-2",
+            "route_code": "A13",
+            "direction": 2,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 133,
+                "fraction": 0.0,
+                "distance_m": 6188.05354920333,
+                "point": {
+                  "lat": 5.8280385,
+                  "lon": -73.0495697
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8280385,
+                "lon": -73.0495697
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 134,
+                "fraction": 1.0,
+                "distance_m": 6232.350129075176,
+                "point": {
+                  "lat": 5.8282368,
+                  "lon": -73.0499151
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8282368,
+                "lon": -73.0499151
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "legs": [
+              {
+                "kind": "walk",
+                "distance_m": 0.0,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              },
+              {
+                "kind": "bus",
+                "distance_m": 44.296579871846006,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0497483,
+                      5.8281202
+                    ],
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "pattern_id": "A13-2",
+                  "source_sha256": "f19a144e4fd55a72582f66accb34feab5704169e6676d08f309f431e6e33893b",
+                  "geometry_sha256": "47ceab6a0e4bb01006c39c7c7b250583f7e27e05e51199744badeef166eb1352"
+                }
+              },
+              {
+                "kind": "walk",
+                "distance_m": 135.3734022963562,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ],
+                    [
+                      -73.0489658,
+                      5.8290051
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              }
+            ],
+            "operational_validity": "unverified"
+          }
+        },
+        {
+          "kind": "direct",
+          "journey": {
+            "id": "A4-2:137:0:138:1",
+            "pattern_id": "A4-2",
+            "route_code": "A4",
+            "direction": 2,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 137,
+                "fraction": 0.0,
+                "distance_m": 6882.747442785071,
+                "point": {
+                  "lat": 5.8280385,
+                  "lon": -73.0495697
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8280385,
+                "lon": -73.0495697
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 138,
+                "fraction": 1.0,
+                "distance_m": 6927.044022656917,
+                "point": {
+                  "lat": 5.8282368,
+                  "lon": -73.0499151
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8282368,
+                "lon": -73.0499151
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "legs": [
+              {
+                "kind": "walk",
+                "distance_m": 0.0,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              },
+              {
+                "kind": "bus",
+                "distance_m": 44.296579871846006,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0497483,
+                      5.8281202
+                    ],
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "pattern_id": "A4-2",
+                  "source_sha256": "8a309cf7d057316e7c0004f467579aea625b9f37608acfe7bed1d0fc42390f24",
+                  "geometry_sha256": "c3b54c46c67e1f4a36c3697c0af75aa0c7c0d86464f233656dd80eb3d389f7fd"
+                }
+              },
+              {
+                "kind": "walk",
+                "distance_m": 135.3734022963562,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ],
+                    [
+                      -73.0489658,
+                      5.8290051
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              }
+            ],
+            "operational_validity": "unverified"
+          }
+        },
+        {
+          "kind": "direct",
+          "journey": {
+            "id": "A7-1:97:0:98:1",
+            "pattern_id": "A7-1",
+            "route_code": "A7",
+            "direction": 1,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 97,
+                "fraction": 0.0,
+                "distance_m": 6092.585274667633,
+                "point": {
+                  "lat": 5.8280385,
+                  "lon": -73.0495697
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8280385,
+                "lon": -73.0495697
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 98,
+                "fraction": 1.0,
+                "distance_m": 6136.881854539479,
+                "point": {
+                  "lat": 5.8282368,
+                  "lon": -73.0499151
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8282368,
+                "lon": -73.0499151
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "legs": [
+              {
+                "kind": "walk",
+                "distance_m": 0.0,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              },
+              {
+                "kind": "bus",
+                "distance_m": 44.296579871846006,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0497483,
+                      5.8281202
+                    ],
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "pattern_id": "A7-1",
+                  "source_sha256": "5757526975b349fe0db7bbbf5fb71aad072fb090020643b291d0b9f76d9f3d51",
+                  "geometry_sha256": "21ee06e22a26b23fabb8f013e9560c1136f981e74abddc319e8875b35125489e"
+                }
+              },
+              {
+                "kind": "walk",
+                "distance_m": 135.3734022963562,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ],
+                    [
+                      -73.0489658,
+                      5.8290051
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              }
+            ],
+            "operational_validity": "unverified"
+          }
+        },
+        {
+          "kind": "direct",
+          "journey": {
+            "id": "A8-2:84:0:85:1",
+            "pattern_id": "A8-2",
+            "route_code": "A8",
+            "direction": 2,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 84,
+                "fraction": 0.0,
+                "distance_m": 4892.926745981799,
+                "point": {
+                  "lat": 5.8280385,
+                  "lon": -73.0495697
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8280385,
+                "lon": -73.0495697
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 85,
+                "fraction": 1.0,
+                "distance_m": 4937.223325853645,
+                "point": {
+                  "lat": 5.8282368,
+                  "lon": -73.0499151
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8282368,
+                "lon": -73.0499151
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "legs": [
+              {
+                "kind": "walk",
+                "distance_m": 0.0,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              },
+              {
+                "kind": "bus",
+                "distance_m": 44.296579871846006,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0495697,
+                      5.8280385
+                    ],
+                    [
+                      -73.0497483,
+                      5.8281202
+                    ],
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "pattern_id": "A8-2",
+                  "source_sha256": "6643a40064c89c35527003954c0200ee442ca52ec4cfdc75d5a17ad854529014",
+                  "geometry_sha256": "f405c1b85cfcb4b09df7dfa5c057b4376fa6fd2f17b0a1944ac9d7af788ea4ca"
+                }
+              },
+              {
+                "kind": "walk",
+                "distance_m": 135.3734022963562,
+                "geometry": {
+                  "type": "LineString",
+                  "coordinates": [
+                    [
+                      -73.0499151,
+                      5.8282368
+                    ],
+                    [
+                      -73.0489658,
+                      5.8290051
+                    ]
+                  ]
+                },
+                "provenance": {
+                  "provider": "test-only"
+                }
+              }
+            ],
+            "operational_validity": "unverified"
+          }
+        },
+        {
           "kind": "transfer",
           "id": "A13-2:131:0:133:0|A3-1:0:0:1:0",
           "first": {
@@ -527,6 +1140,250 @@
                   [
                     -73.0489658,
                     5.8290051
+                  ],
+                  [
+                    -73.0489658,
+                    5.8290051
+                  ]
+                ]
+              },
+              "provenance": {
+                "provider": "test-only"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "transfer",
+          "id": "A3-1:0:0:7:0|A4-2:131:0:136:0.533527682026",
+          "first": {
+            "pattern_id": "A3-1",
+            "route_code": "A3",
+            "direction": 1,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 0,
+                "fraction": 0.0,
+                "distance_m": 0.0,
+                "point": {
+                  "lat": 5.8280385,
+                  "lon": -73.0495697
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8280385,
+                "lon": -73.0495697
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 7,
+                "fraction": 0.0,
+                "distance_m": 571.141846570125,
+                "point": {
+                  "lat": 5.8270512,
+                  "lon": -73.0471095
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8270512,
+                "lon": -73.0471095
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "operational_validity": "unverified"
+          },
+          "second": {
+            "pattern_id": "A4-2",
+            "route_code": "A4",
+            "direction": 2,
+            "operator": "Tundama",
+            "boarding": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 131,
+                "fraction": 0.0,
+                "distance_m": 6588.113141442127,
+                "point": {
+                  "lat": 5.8270512,
+                  "lon": -73.0471095
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.8270512,
+                "lon": -73.0471095
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "alighting": {
+              "kind": "suggested",
+              "position": {
+                "segment_index": 136,
+                "fraction": 0.5335276820260784,
+                "distance_m": 6860.862449173277,
+                "point": {
+                  "lat": 5.827965077257151,
+                  "lon": -73.04938614314288
+                }
+              },
+              "gap_m": 0.0,
+              "walking_endpoint": {
+                "lat": 5.827965077257151,
+                "lon": -73.04938614314288
+              },
+              "stopping_validity": "unverified",
+              "access_validity": "unverified"
+            },
+            "operational_validity": "unverified"
+          },
+          "legs": [
+            {
+              "kind": "walk",
+              "distance_m": 0.0,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.0495697,
+                    5.8280385
+                  ],
+                  [
+                    -73.0495697,
+                    5.8280385
+                  ]
+                ]
+              },
+              "provenance": {
+                "provider": "test-only"
+              }
+            },
+            {
+              "kind": "bus",
+              "distance_m": 571.141846570125,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.0495697,
+                    5.8280385
+                  ],
+                  [
+                    -73.0489658,
+                    5.8290051
+                  ],
+                  [
+                    -73.0484321,
+                    5.8297703
+                  ],
+                  [
+                    -73.048039,
+                    5.8292205
+                  ],
+                  [
+                    -73.0475403,
+                    5.8285209
+                  ],
+                  [
+                    -73.0474225,
+                    5.8282449
+                  ],
+                  [
+                    -73.0471583,
+                    5.8273233
+                  ],
+                  [
+                    -73.0471095,
+                    5.8270512
+                  ]
+                ]
+              },
+              "provenance": {
+                "pattern_id": "A3-1",
+                "source_sha256": "798aab71e2791d3dad634134d32774ab2af43a428845bbf2c2de5dcc26f9ad3f",
+                "geometry_sha256": "03fd1a06b6512db7364f0cc08806417bb13ce9f76432e14b021b5c2c80928f2f"
+              }
+            },
+            {
+              "kind": "walk",
+              "distance_m": 0.0,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.0471095,
+                    5.8270512
+                  ],
+                  [
+                    -73.0471095,
+                    5.8270512
+                  ]
+                ]
+              },
+              "provenance": {
+                "provider": "test-only"
+              }
+            },
+            {
+              "kind": "bus",
+              "distance_m": 272.7493077311501,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.0471095,
+                    5.8270512
+                  ],
+                  [
+                    -73.0475857,
+                    5.8271668
+                  ],
+                  [
+                    -73.048269,
+                    5.827435
+                  ],
+                  [
+                    -73.0486608,
+                    5.8275904
+                  ],
+                  [
+                    -73.0489969,
+                    5.8277911
+                  ],
+                  [
+                    -73.0491762,
+                    5.8278811
+                  ],
+                  [
+                    -73.04938614314288,
+                    5.827965077257151
+                  ]
+                ]
+              },
+              "provenance": {
+                "pattern_id": "A4-2",
+                "source_sha256": "8a309cf7d057316e7c0004f467579aea625b9f37608acfe7bed1d0fc42390f24",
+                "geometry_sha256": "c3b54c46c67e1f4a36c3697c0af75aa0c7c0d86464f233656dd80eb3d389f7fd"
+              }
+            },
+            {
+              "kind": "walk",
+              "distance_m": 124.6433637087095,
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -73.04938614314288,
+                    5.827965077257151
                   ],
                   [
                     -73.0489658,

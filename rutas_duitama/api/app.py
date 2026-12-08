@@ -102,17 +102,13 @@ def _transfer(a):
 
 def _rank(a):
     if isinstance(a, JourneyAlternative):
-        return a.walk_in.distance_m + a.walk_out.distance_m, 0, a.bus_distance_m, a.id
-    return a.walking_distance_m, 1, a.bus_distance_m, a.id
+        return 0, a.walk_in.distance_m + a.walk_out.distance_m, a.bus_distance_m, a.id
+    return 1, a.walking_distance_m, a.bus_distance_m, a.id
 
 def _combined_alternatives(direct, transfer):
-    direct = sorted(direct, key=_rank)
-    transfer = sorted(transfer, key=_rank)
-    selected = direct[:1] + transfer[:1]
-    selected += sorted(direct[1:] + transfer[1:], key=_rank)[:3 - len(selected)]
     return [
         {'kind': 'direct', 'journey': _alternative(a)} if isinstance(a, JourneyAlternative) else _transfer(a)
-        for a in sorted(selected, key=_rank)
+        for a in sorted((*direct, *transfer), key=_rank)
     ]
 
 async def _wait_for_disconnect(request):
@@ -218,7 +214,7 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
                                    search_limited=False, provider_incomplete=False)
 
         plans = asyncio.gather(
-            DirectPlanner(catalog, provider).plan(query, budget=budget.for_search()),
+            DirectPlanner(catalog, provider).plan(query, budget=budget.for_search(), diversify_routes=True),
             TransferPlanner(app.state.transfer_index, provider).plan(query, budget=budget.for_search()),
             return_exceptions=True,
         )

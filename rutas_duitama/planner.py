@@ -45,7 +45,9 @@ class DirectPlanner:
                 journey.bus_distance_m, journey.pattern_id,
                 journey.boarding.distance_m, journey.alighting.distance_m, journey.id)
 
-    async def plan(self, query: DirectQuery, *, budget: PlanningBudget | None = None) -> PlanResult:
+    async def plan(
+        self, query: DirectQuery, *, budget: PlanningBudget | None = None, diversify_routes: bool = False,
+    ) -> PlanResult:
         budget = budget if budget is not None else PlanningBudget(
             self.walking, self.deadline_s, self.concurrency, self.clock,
         )
@@ -96,20 +98,26 @@ class DirectPlanner:
         verified, incomplete, expired = await verify_candidates(budget, (verify(pair) for pair in pairs))
         limited |= expired
         ranked = sorted(verified, key=self._journey_key)
-        nondominated = []
-        for alternative in ranked:
-            walking, bus = self._journey_key(alternative)[:2]
-            if any(
-                self._journey_key(other)[0] <= walking and other.bus_distance_m <= bus
-                and (self._journey_key(other)[0] < walking or other.bus_distance_m < bus)
-                for other in ranked
-            ):
-                continue
-            nondominated.append(alternative)
-        best = {}
-        for alternative in nondominated:
-            best.setdefault(alternative.pattern_id, alternative)
-        alternatives = tuple(list(best.values())[:3])
+        if diversify_routes:
+            best = {}
+            for alternative in ranked:
+                best.setdefault(alternative.route_code, alternative)
+            alternatives = tuple(list(best.values())[:6])
+        else:
+            nondominated = []
+            for alternative in ranked:
+                walking, bus = self._journey_key(alternative)[:2]
+                if any(
+                    self._journey_key(other)[0] <= walking and other.bus_distance_m <= bus
+                    and (self._journey_key(other)[0] < walking or other.bus_distance_m < bus)
+                    for other in ranked
+                ):
+                    continue
+                nondominated.append(alternative)
+            best = {}
+            for alternative in nondominated:
+                best.setdefault(alternative.pattern_id, alternative)
+            alternatives = tuple(list(best.values())[:3])
         if not alternatives:
             if expired:
                 raise ProviderError('timeout')

@@ -152,4 +152,10 @@ def test_public_landmark_demo_has_direct_and_transfer_options():
             points[endpoint] = places[0]['point']
         response = client.post('/api/v1/journeys/options', json={**points, 'max_walk_m': 500})
         assert response.status_code == 200
-        assert {option['kind'] for option in response.json()['alternatives']} == {'direct', 'transfer'}
+        alternatives = response.json()['alternatives']
+        direct_codes = [option['journey']['route_code'] for option in alternatives if option['kind'] == 'direct']
+        assert {'A10', 'A11'} <= set(direct_codes)
+        assert len(direct_codes) == len(set(direct_codes))
+        kinds = [option['kind'] for option in alternatives]
+        assert 'transfer' in kinds
+        assert kinds == sorted(kinds)

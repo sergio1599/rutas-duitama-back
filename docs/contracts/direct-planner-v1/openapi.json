@@ -692,7 +692,7 @@
               }
             },
             "type": "array",
-            "maxItems": 3,
+            "maxItems": 9,
             "title": "Alternatives"
           },
           "search_limited": {

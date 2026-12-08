@@ -22,9 +22,9 @@ DIRECT = '/api/v1/journeys/direct'
 QUERY = {'origin': asdict(ORIGIN), 'destination': asdict(DESTINATION), 'max_walk_m': 300}
 
 
-def direct_pattern(route_code, lat):
-    return replace(pattern(f'{route_code}-1', points=(Point(lat, 0), Point(lat, .016))),
-                   route_code=route_code, source_sha256='e'*64, geometry_sha256='f'*64)
+def direct_pattern(route_code, lat, direction=1):
+    return replace(pattern(f'{route_code}-{direction}', points=(Point(lat, 0), Point(lat, .016))),
+                   route_code=route_code, direction=direction, source_sha256='e'*64, geometry_sha256='f'*64)
 
 
 def client(provider, direct=()):
@@ -43,8 +43,8 @@ def test_mixed_results_preserve_both_modes_and_the_direct_contract():
     result = response.json()
     assert result['outcome'] == 'ready'
     assert result['catalog'] == legacy['catalog']
-    assert [option['kind'] for option in result['alternatives']] == ['transfer', 'direct', 'direct']
-    transfer, direct, _ = result['alternatives']
+    assert [option['kind'] for option in result['alternatives']] == ['direct'] * 3 + ['transfer'] * 3
+    direct, _, _, transfer, _, _ = result['alternatives']
     assert direct == {'kind': 'direct', 'journey': legacy['alternatives'][0]}
     assert [leg['kind'] for leg in legacy['alternatives'][0]['legs']] == ['walk', 'bus', 'walk']
     assert 'kind' not in legacy['alternatives'][0]
@@ -60,6 +60,30 @@ def test_mixed_results_preserve_both_modes_and_the_direct_contract():
         point = suggested['walking_endpoint']
         assert [point['lon'], point['lat']] == endpoint
         assert suggested['access_validity'] == suggested['stopping_validity'] == 'unverified'
+
+
+def test_options_keep_the_best_direction_for_each_of_up_to_six_direct_routes():
+    direct = tuple(direct_pattern(f'D{i}', .002) for i in range(1, 8))
+    direct += (direct_pattern('D1', .0015, direction=2),)
+    with client(FakeWalking(), direct) as http:
+        response = http.post(OPTIONS, json=QUERY)
+    assert response.status_code == 200
+    alternatives = response.json()['alternatives']
+    assert [option['kind'] for option in alternatives] == ['direct'] * 6 + ['transfer'] * 3
+    assert [option['journey']['pattern_id'] for option in alternatives[:6]] == [
+        'D1-2', 'D2-1', 'D3-1', 'D4-1', 'D5-1', 'D6-1',
+    ]
+    direct_walks = [
+        sum(leg['distance_m'] for leg in option['journey']['legs'] if leg['kind'] == 'walk')
+        for option in alternatives[:6]
+    ]
+    transfer_walks = [
+        sum(leg['distance_m'] for leg in option['legs'] if leg['kind'] == 'walk')
+        for option in alternatives[6:]
+    ]
+    assert transfer_walks[0] < direct_walks[0] < direct_walks[-1]
+    assert direct_walks == sorted(direct_walks)
+    assert transfer_walks == sorted(transfer_walks)
 
 
 def test_only_transfer_is_ready():

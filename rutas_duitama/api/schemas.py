@@ -242,7 +242,7 @@ class OptionsResponse(StrictSchema):
     schema_version: Literal[1] = 1
     catalog: CatalogSchema
     outcome: Literal['ready', 'no_journey', 'outside_coverage', 'points_too_close']
-    alternatives: Annotated[list[JourneyOptionSchema], Field(max_length=3)]
+    alternatives: Annotated[list[JourneyOptionSchema], Field(max_length=9)]
     search_limited: bool
     provider_incomplete: bool
     operational_validity: Literal['unverified'] = 'unverified'
