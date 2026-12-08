@@ -44,7 +44,7 @@ def _validate_pattern(pattern: Pattern) -> None:
             raise ValueError('inconsistent chainage')
 
 
-def _position(pattern: Pattern, index: int, fraction: float) -> Position:
+def position_at(pattern: Pattern, index: int, fraction: float) -> Position:
     a, b = pattern.points[index:index+2]
     point = a if fraction == 0 else b if fraction == 1 else Point(
         a.lat+(b.lat-a.lat)*fraction, a.lon+(b.lon-a.lon)*fraction)
@@ -67,7 +67,7 @@ def candidate_positions(pattern: Pattern, point: Point, radius_m: int) -> Candid
         fraction = 1.0 if vertex_index == len(pattern.points)-1 else 0.0
         gap = distance_m(point, vertex)
         if gap <= radius_m + _METRE_TOLERANCE:
-            candidates[(index, fraction)] = (gap, _position(pattern, index, fraction))
+            candidates[(index, fraction)] = (gap, position_at(pattern, index, fraction))
     for i, (a, b) in enumerate(zip(pattern.points, pattern.points[1:])):
         # Equirectangular plane centred on this segment's midpoint.
         centre_lat, centre_lon = (a.lat+b.lat)/2, (a.lon+b.lon)/2
@@ -85,7 +85,7 @@ def candidate_positions(pattern: Pattern, point: Point, radius_m: int) -> Candid
             index, fraction = i+1, 0.0
         else:
             index = i
-        position = _position(pattern, index, fraction)
+        position = position_at(pattern, index, fraction)
         gap = distance_m(point, position.point)
         if gap <= radius_m + _METRE_TOLERANCE:
             candidates[(index, fraction)] = (gap, position)
@@ -98,7 +98,7 @@ def _validate_position(pattern: Pattern, position: Position) -> None:
             or not math.isfinite(position.fraction) or not 0 <= position.fraction <= 1
             or not math.isfinite(position.distance_m)):
         raise ValueError('invalid position')
-    expected = _position(pattern, position.segment_index, position.fraction)
+    expected = position_at(pattern, position.segment_index, position.fraction)
     if (not math.isclose(expected.distance_m, position.distance_m, rel_tol=0, abs_tol=_METRE_TOLERANCE)
             or distance_m(expected.point, position.point) > _METRE_TOLERANCE):
         raise ValueError('position does not belong to pattern')
@@ -113,7 +113,7 @@ def clip_pattern(pattern: Pattern, start: Position, end: Position) -> tuple[Poin
     end_offset = end.segment_index + end.fraction
     if end_offset <= start_offset or end.distance_m <= start.distance_m:
         raise ValueError('end must follow start with positive distance')
-    start_point = _position(pattern, start.segment_index, start.fraction).point
-    end_point = _position(pattern, end.segment_index, end.fraction).point
+    start_point = position_at(pattern, start.segment_index, start.fraction).point
+    end_point = position_at(pattern, end.segment_index, end.fraction).point
     interior = pattern.points[math.floor(start_offset)+1:math.ceil(end_offset)]
     return (start_point, *interior, end_point)
