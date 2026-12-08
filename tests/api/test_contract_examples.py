@@ -1,11 +1,13 @@
 """Shared wire fixtures, audited bus clips, and real API serialization offline."""
 import json
 import http.client
+from copy import deepcopy
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 from rutas_duitama.api.app import create_app
-from rutas_duitama.api.schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
+from rutas_duitama.api.schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, OptionsResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
 from rutas_duitama.catalog import load_catalog
 from rutas_duitama.domain import Point, Position, Walk
 from rutas_duitama.geometry import candidate_positions, clip_pattern, distance_m
@@ -15,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / 'docs/contracts/direct-planner-v1'
 EXAMPLES = json.loads((CONTRACT / 'examples.json').read_text())
 HISTORY = json.loads((CONTRACT / 'historical-examples.json').read_text())
+OPTIONS = json.loads((CONTRACT / 'options-examples.json').read_text())
 
 
 @pytest.mark.parametrize('status_phrase', ['Unprocessable Entity', 'Unprocessable Content'])
@@ -75,3 +78,57 @@ def test_actual_api_plans_historical_catalog_with_only_test_provider_injected():
         result = DirectResponse.model_validate(response.json())
         assert result.outcome == 'ready'
         assert all([leg.kind for leg in a.legs] == ['walk', 'bus', 'walk'] for a in result.alternatives)
+
+
+def test_options_examples_match_the_live_api_and_historical_bus_clips():
+    query = OPTIONS['options_request']
+    assert DirectRequest.model_validate(query).model_dump() == query
+    for body in OPTIONS['options_responses']:
+        assert OptionsResponse.model_validate(body).model_dump() == body
+    assert {r['outcome'] for r in OPTIONS['options_responses']} == {
+        'ready', 'no_journey', 'outside_coverage', 'points_too_close',
+    }
+
+    from tests.api.fixture_server import app
+    with TestClient(app) as client:
+        for query_name, endpoint in [('Origen transbordo', 'origin'), ('Destino transbordo', 'destination')]:
+            places = client.post('/api/v1/places/search', json={'query': query_name}).json()['places']
+            assert places[0]['point'] == query[endpoint]
+        response = client.post('/api/v1/journeys/options', json=query)
+        assert response.status_code == 200
+        assert response.json() == OPTIONS['options_responses'][0]
+        result = OptionsResponse.model_validate(response.json())
+        assert {option.kind for option in result.alternatives} == {'direct', 'transfer'}
+        patterns = {pattern.id: pattern for pattern in app.state.catalog.patterns}
+        for option in result.alternatives:
+            if option.kind == 'direct':
+                continue
+            for section, bus in ((option.first, option.legs[1]), (option.second, option.legs[3])):
+                pattern = patterns[section.pattern_id]
+                assert bus.provenance.source_sha256 == pattern.source_sha256
+                assert bus.provenance.geometry_sha256 == pattern.geometry_sha256
+                assert section.route_code == pattern.route_code and section.direction == pattern.direction
+                positions = [
+                    Position(stop.position.segment_index, stop.position.fraction, stop.position.distance_m,
+                             Point(**stop.position.point.model_dump()))
+                    for stop in (section.boarding, section.alighting)
+                ]
+                assert bus.geometry.coordinates == [[p.lon, p.lat] for p in clip_pattern(pattern, *positions)]
+
+
+@pytest.mark.parametrize('fault', ['leg_order', 'pattern_reference', 'walk_endpoint', 'bus_endpoint', 'gap'])
+def test_options_schema_rejects_mismatched_transfer_geometry(fault):
+    body = deepcopy(OPTIONS['options_responses'][0])
+    transfer = next(option for option in body['alternatives'] if option['kind'] == 'transfer')
+    if fault == 'leg_order':
+        transfer['legs'][1], transfer['legs'][2] = transfer['legs'][2], transfer['legs'][1]
+    elif fault == 'pattern_reference':
+        transfer['legs'][1]['provenance']['pattern_id'] = transfer['second']['pattern_id']
+    elif fault == 'walk_endpoint':
+        transfer['legs'][2]['geometry']['coordinates'][0][1] += .0001
+    elif fault == 'bus_endpoint':
+        transfer['legs'][3]['geometry']['coordinates'][0][1] += .0001
+    else:
+        transfer['second']['boarding']['gap_m'] += 1
+    with pytest.raises(ValidationError):
+        OptionsResponse.model_validate(body)

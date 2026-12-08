@@ -1,4 +1,4 @@
-"""Version-one direct planner API; historical catalog and private providers."""
+"""Version-one journey planner API over the historical catalog."""
 import asyncio
 from contextlib import asynccontextmanager
 from dataclasses import asdict
@@ -6,20 +6,23 @@ import logging
 import time
 
 import httpx
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from rutas_duitama.catalog import load_catalog
-from rutas_duitama.domain import DirectQuery, Point
+from rutas_duitama.domain import DirectQuery, JourneyAlternative, Point
 from rutas_duitama.planner import DirectPlanner
+from rutas_duitama.planning import PlanningBudget, query_outcome
 from rutas_duitama.providers.base import ProviderError
 from rutas_duitama.providers.ors import OrsPlacesProvider, OrsWalkingProvider
 from rutas_duitama.settings import Settings
-from .schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
+from rutas_duitama.transfers import TransferPlanner, build_transfer_index
+from .schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, OptionsResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
 
 logger = logging.getLogger(__name__)
+OPTIONS_DEADLINE_S = 30
 
 class _PrivateTransportLogs(logging.Filter):
     def filter(self, record):
@@ -53,18 +56,67 @@ def _provider_error(error):
 def _line(points):
     return {'type':'LineString','coordinates':[[point.lon,point.lat] for point in points]}
 
+def _suggested(position, gap, endpoint):
+    return {'kind':'suggested','position':asdict(position),'gap_m':gap,
+            'walking_endpoint':asdict(endpoint),'stopping_validity':'unverified','access_validity':'unverified'}
+
+def _walk_leg(walk):
+    return {'kind':'walk','distance_m':walk.distance_m,'geometry':_line(walk.points),
+            'provenance':{'provider':walk.provider}}
+
+def _bus_leg(pattern_id, distance, points, source_hash, geometry_hash):
+    return {'kind':'bus','distance_m':distance,'geometry':_line(points),
+            'provenance':{'pattern_id':pattern_id,'source_sha256':source_hash,'geometry_sha256':geometry_hash}}
+
 def _alternative(a):
-    def suggested(position, gap, endpoint):
-        return {'kind':'suggested','position':asdict(position),'gap_m':gap,
-                'walking_endpoint':asdict(endpoint),'stopping_validity':'unverified','access_validity':'unverified'}
-    def walk(value):
-        return {'kind':'walk','distance_m':value.distance_m,'geometry':_line(value.points),'provenance':{'provider':value.provider}}
     return {'id':a.id,'pattern_id':a.pattern_id,'route_code':a.route_code,'direction':a.direction,'operator':a.operator,
-            'boarding':suggested(a.boarding,a.boarding_gap_m,a.walk_in.points[-1]),
-            'alighting':suggested(a.alighting,a.alighting_gap_m,a.walk_out.points[0]),
-            'legs':[walk(a.walk_in),{'kind':'bus','distance_m':a.bus_distance_m,'geometry':_line(a.bus_points),
-                                    'provenance':{'pattern_id':a.pattern_id,'source_sha256':a.source_sha256,'geometry_sha256':a.geometry_sha256}},walk(a.walk_out)],
+            'boarding':_suggested(a.boarding,a.boarding_gap_m,a.walk_in.points[-1]),
+            'alighting':_suggested(a.alighting,a.alighting_gap_m,a.walk_out.points[0]),
+            'legs':[_walk_leg(a.walk_in),_bus_leg(a.pattern_id,a.bus_distance_m,a.bus_points,
+                                                a.source_sha256,a.geometry_sha256),_walk_leg(a.walk_out)],
             'operational_validity':'unverified'}
+
+def _transfer(a):
+    def section(bus, arriving, leaving):
+        pattern = bus.pattern
+        return {
+            'pattern_id': pattern.id, 'route_code': pattern.route_code,
+            'direction': pattern.direction, 'operator': pattern.operator,
+            'boarding': _suggested(bus.boarding, bus.boarding_gap_m, arriving.points[-1]),
+            'alighting': _suggested(bus.alighting, bus.alighting_gap_m, leaving.points[0]),
+            'operational_validity': 'unverified',
+        }
+
+    def bus_leg(bus):
+        pattern = bus.pattern
+        return _bus_leg(pattern.id, bus.distance_m, bus.points, pattern.source_sha256, pattern.geometry_sha256)
+
+    return {
+        'kind': 'transfer', 'id': a.id,
+        'first': section(a.first, a.walk_in, a.walk_transfer),
+        'second': section(a.second, a.walk_transfer, a.walk_out),
+        'legs': [_walk_leg(a.walk_in), bus_leg(a.first), _walk_leg(a.walk_transfer),
+                 bus_leg(a.second), _walk_leg(a.walk_out)],
+    }
+
+def _rank(a):
+    if isinstance(a, JourneyAlternative):
+        return a.walk_in.distance_m + a.walk_out.distance_m, 0, a.bus_distance_m, a.id
+    return a.walking_distance_m, 1, a.bus_distance_m, a.id
+
+def _combined_alternatives(direct, transfer):
+    direct = sorted(direct, key=_rank)
+    transfer = sorted(transfer, key=_rank)
+    selected = direct[:1] + transfer[:1]
+    selected += sorted(direct[1:] + transfer[1:], key=_rank)[:3 - len(selected)]
+    return [
+        {'kind': 'direct', 'journey': _alternative(a)} if isinstance(a, JourneyAlternative) else _transfer(a)
+        for a in sorted(selected, key=_rank)
+    ]
+
+async def _wait_for_disconnect(request):
+    while (await request.receive())['type'] != 'http.disconnect':
+        pass
 
 def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog, walking=None, places=None) -> FastAPI:
     settings = settings if settings is not None else Settings.from_env()
@@ -72,6 +124,7 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
     @asynccontextmanager
     async def lifespan(app):
         app.state.catalog = catalog_loader(settings.catalog_directory)
+        app.state.transfer_index = build_transfer_index(app.state.catalog)
         # Share one bounded client; no redirects or automatic retries.
         limits = httpx.Limits(max_connections=4, max_keepalive_connections=4)
         async with httpx.AsyncClient(
@@ -148,4 +201,55 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
                                   search_limited=result.search_limited,provider_incomplete=result.provider_incomplete)
         except Exception as error:
             return _provider_error(error)
+
+    @app.post('/api/v1/journeys/options', response_model=OptionsResponse, responses=errors)
+    async def options(body: DirectRequest, request: Request):
+        provider = app.state.walking
+        if provider is None:
+            return _error('provider_unavailable')
+        budget = PlanningBudget(provider, OPTIONS_DEADLINE_S)
+        catalog = app.state.catalog
+        query = DirectQuery(Point(**body.origin.model_dump()), Point(**body.destination.model_dump()), body.max_walk_m)
+        version = catalog_version()
+        if outcome := query_outcome(query, catalog):
+            return OptionsResponse(catalog=version, outcome=outcome, alternatives=[],
+                                   search_limited=False, provider_incomplete=False)
+
+        plans = asyncio.gather(
+            DirectPlanner(catalog, provider).plan(query, budget=budget.for_search()),
+            TransferPlanner(app.state.transfer_index, provider).plan(query, budget=budget.for_search()),
+            return_exceptions=True,
+        )
+        disconnect = asyncio.create_task(_wait_for_disconnect(request))
+        try:
+            done, _ = await asyncio.wait((plans, disconnect), return_when=asyncio.FIRST_COMPLETED)
+            if plans not in done:
+                return Response(status_code=499)
+            direct_result, transfer_result = plans.result()
+        finally:
+            for task in (plans, disconnect):
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(plans, disconnect, return_exceptions=True)
+
+        results = (direct_result, transfer_result)
+        failures = [result for result in results if isinstance(result, BaseException)]
+        completed = [result for result in results if not isinstance(result, BaseException)]
+        expired = budget.remaining <= 0 or any(
+            isinstance(error, ProviderError) and error.kind == 'timeout' for error in failures
+        )
+        alternatives = _combined_alternatives(
+            () if isinstance(direct_result, BaseException) else direct_result.alternatives,
+            () if isinstance(transfer_result, BaseException) else transfer_result.alternatives,
+        )
+        if not alternatives:
+            if expired:
+                return _error('planning_timeout')
+            if failures:
+                return _error('provider_unavailable')
+        return OptionsResponse(
+            catalog=version, outcome='ready' if alternatives else 'no_journey', alternatives=alternatives,
+            search_limited=expired or any(result.search_limited for result in completed),
+            provider_incomplete=expired or bool(failures) or any(result.provider_incomplete for result in completed),
+        )
     return app
