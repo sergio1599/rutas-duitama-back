@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.03,5.82]},"properties":{"gid":"openstreetmap:venue:1","label":"Parque, Duitama"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0,0]},"properties":{"gid":"far","label":"Outside"}}]}
