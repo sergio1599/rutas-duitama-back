@@ -2,6 +2,7 @@ import asyncio
 from dataclasses import asdict, replace
 import json
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -9,6 +10,7 @@ import rutas_duitama.api.app as api
 from rutas_duitama.domain import Point, Walk
 from rutas_duitama.geometry import distance_m
 from rutas_duitama.providers.base import ProviderError
+from rutas_duitama.providers.ors import OrsWalkingProvider
 from rutas_duitama.settings import Settings
 from tests.planner.fakes import FakeWalking
 from tests.planner.test_planner import pattern
@@ -96,6 +98,80 @@ def test_empty_has_a_distinct_outcome_only_when_provider_checks_completed(kind, 
         assert not response.json()['provider_incomplete']
     else:
         assert response.json() == {'code': 'provider_unavailable', 'message': 'Provider unavailable.'}
+
+
+def ors_walk_response(request):
+    coordinates = json.loads(request.content)['coordinates']
+    start, end = (Point(lat, lon) for lon, lat in coordinates)
+    return httpx.Response(200, json={
+        'type': 'FeatureCollection',
+        'features': [{
+            'type': 'Feature',
+            'geometry': {'type': 'LineString', 'coordinates': coordinates},
+            'properties': {'summary': {'distance': distance_m(start, end)}},
+        }],
+    })
+
+
+def test_rate_limit_stops_both_modes_until_a_new_request():
+    limited = True
+    calls = 0
+    calls_at_limit = 0
+
+    async def walk(request):
+        nonlocal calls, calls_at_limit
+        calls += 1
+        if limited:
+            await asyncio.sleep(0)
+            if not calls_at_limit:
+                calls_at_limit = calls
+            return httpx.Response(429)
+        return ors_walk_response(request)
+
+    upstream = httpx.AsyncClient(transport=httpx.MockTransport(walk))
+    direct = tuple(direct_pattern(f'D{i}', .002) for i in range(12))
+    with client(OrsWalkingProvider(upstream, 'test-key'), direct) as http:
+        response = http.post(OPTIONS, json=QUERY)
+        limited_calls = calls
+        limited = False
+        result = http.post(OPTIONS, json=QUERY).json()
+        http.portal.call(upstream.aclose)
+    assert response.status_code == 429
+    assert response.json()['code'] == 'provider_rate_limited'
+    assert limited_calls == calls_at_limit
+    assert 1 <= limited_calls <= 4
+    assert result['outcome'] == 'ready'
+    assert {option['kind'] for option in result['alternatives']} == {'direct', 'transfer'}
+
+
+def test_rate_limit_preserves_direct_walks_already_in_flight():
+    both_direct_legs_sent = asyncio.Event()
+    limited = asyncio.Event()
+    direct_endpoints = set()
+    calls_at_limit = 0
+
+    async def walk(start, end):
+        nonlocal calls_at_limit
+        if start.lat == .002 or end.lat == .002:
+            direct_endpoints.add(start == ORIGIN)
+            if len(direct_endpoints) == 2:
+                both_direct_legs_sent.set()
+            await asyncio.wait_for(limited.wait(), 1)
+            return Walk((start, end), distance_m(start, end), 'fixture')
+        await asyncio.wait_for(both_direct_legs_sent.wait(), 1)
+        if not calls_at_limit:
+            calls_at_limit = len(provider.calls)
+        limited.set()
+        raise ProviderError('rate_limited')
+
+    provider = FakeWalking(walk)
+    direct = tuple(direct_pattern(f'D{i}', .002) for i in range(12))
+    with client(provider, direct) as http:
+        response = http.post(OPTIONS, json=QUERY)
+    assert response.status_code == 200
+    assert response.json()['provider_incomplete']
+    assert 'direct' in {option['kind'] for option in response.json()['alternatives']}
+    assert len(provider.calls) == calls_at_limit
 
 
 @pytest.mark.parametrize('destination,outcome', [(Point(1, 1), 'outside_coverage'),

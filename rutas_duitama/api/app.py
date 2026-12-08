@@ -44,6 +44,7 @@ def _private_logging():
 def _error(code):
     status, message = {
         'invalid_input': (422, 'Invalid request.'),
+        'provider_rate_limited': (429, 'Provider rate limited.'),
         'provider_unavailable': (503, 'Provider unavailable.'),
         'planning_timeout': (504, 'Planning deadline exceeded.'),
     }[code]
@@ -202,7 +203,8 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
         except Exception as error:
             return _provider_error(error)
 
-    @app.post('/api/v1/journeys/options', response_model=OptionsResponse, responses=errors)
+    @app.post('/api/v1/journeys/options', response_model=OptionsResponse,
+              responses={**errors, 429: {'model': ErrorResponse}})
     async def options(body: DirectRequest, request: Request):
         provider = app.state.walking
         if provider is None:
@@ -243,13 +245,18 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
             () if isinstance(transfer_result, BaseException) else transfer_result.alternatives,
         )
         if not alternatives:
+            if budget.rate_limited:
+                return _error('provider_rate_limited')
             if expired:
                 return _error('planning_timeout')
             if failures:
                 return _error('provider_unavailable')
+        provider_incomplete = budget.rate_limited or expired or bool(failures) or any(
+            result.provider_incomplete for result in completed
+        )
         return OptionsResponse(
             catalog=version, outcome='ready' if alternatives else 'no_journey', alternatives=alternatives,
             search_limited=expired or any(result.search_limited for result in completed),
-            provider_incomplete=expired or bool(failures) or any(result.provider_incomplete for result in completed),
+            provider_incomplete=provider_incomplete,
         )
     return app

@@ -254,5 +254,5 @@ class OptionsResponse(StrictSchema):
         return self
 
 class ErrorResponse(StrictSchema):
-    code: Literal['invalid_input', 'provider_unavailable', 'planning_timeout']
+    code: Literal['invalid_input', 'provider_rate_limited', 'provider_unavailable', 'planning_timeout']
     message: str

@@ -71,7 +71,7 @@ def test_schema_and_catalog_version_match():
     saved = json.loads(Path('docs/contracts/direct-planner-v1/openapi.json').read_text())
     assert create_app(Settings()).openapi() == saved
 
-@pytest.mark.parametrize('kind,status', [('timeout',503),('unavailable',503),('invalid_response',503),('no_path',200)])
+@pytest.mark.parametrize('kind,status', [('timeout',503),('unavailable',503),('rate_limited',503),('invalid_response',503),('no_path',200)])
 def test_failure_outcomes_and_status_codes(kind,status):
     with client(walking=Walking(ProviderError(kind))) as c:
         r = c.post(PREFIX+'/journeys/direct',json=QUERY)

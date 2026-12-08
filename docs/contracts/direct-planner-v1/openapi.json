@@ -251,6 +251,16 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       }
@@ -571,6 +581,7 @@
             "type": "string",
             "enum": [
               "invalid_input",
+              "provider_rate_limited",
               "provider_unavailable",
               "planning_timeout"
             ],
