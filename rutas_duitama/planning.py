@@ -1,5 +1,6 @@
 """Common coverage, walking validation and bounded candidate verification."""
 import asyncio
+from contextlib import nullcontext
 import math
 import time
 
@@ -49,18 +50,23 @@ def walk_gaps(walk: Walk, start: Point, end: Point) -> tuple[float, float]:
 class PlanningBudget:
     """One wall-clock deadline and semaphore for every search in a request."""
 
-    def __init__(self, provider, deadline_s=30, concurrency=4, clock=time.monotonic):
+    def __init__(self, provider, deadline_s=30, concurrency=4, clock=time.monotonic, *, shared=None):
         self.provider = provider
-        self.clock = clock
-        self.deadline = clock() + deadline_s
-        self.semaphore = asyncio.Semaphore(concurrency)
+        self.clock = clock if shared is None else shared.clock
+        self.deadline = clock() + deadline_s if shared is None else shared.deadline
+        self.semaphore = asyncio.Semaphore(concurrency) if shared is None else shared.semaphore
+        self.search_slots = nullcontext() if shared is None else asyncio.Semaphore(3)
+
+    def for_search(self):
+        # Leave a slot for the other mode even if this mode's provider calls stall.
+        return PlanningBudget(self.provider, shared=self)
 
     @property
     def remaining(self):
         return self.deadline - self.clock()
 
     async def walk(self, start, end):
-        async with self.semaphore:
+        async with self.search_slots, self.semaphore:
             if self.remaining <= 0:
                 raise ProviderError('timeout')
             return await self.provider.walk(start, end)

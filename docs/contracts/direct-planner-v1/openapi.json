@@ -196,6 +196,64 @@
           }
         }
       }
+    },
+    "/api/v1/journeys/options": {
+      "post": {
+        "summary": "Options",
+        "operationId": "options_api_v1_journeys_options_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -331,6 +389,60 @@
         ],
         "title": "BusProvenance"
       },
+      "BusSectionSchema": {
+        "properties": {
+          "pattern_id": {
+            "type": "string",
+            "title": "Pattern Id"
+          },
+          "route_code": {
+            "type": "string",
+            "title": "Route Code"
+          },
+          "direction": {
+            "type": "integer",
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Direction"
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator"
+          },
+          "boarding": {
+            "$ref": "#/components/schemas/SuggestedPoint"
+          },
+          "alighting": {
+            "$ref": "#/components/schemas/SuggestedPoint"
+          },
+          "operational_validity": {
+            "type": "string",
+            "const": "unverified",
+            "title": "Operational Validity",
+            "default": "unverified"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pattern_id",
+          "route_code",
+          "direction",
+          "operator",
+          "boarding",
+          "alighting"
+        ],
+        "title": "BusSectionSchema"
+      },
       "CatalogSchema": {
         "properties": {
           "sha256": {
@@ -351,6 +463,25 @@
           "source_commit"
         ],
         "title": "CatalogSchema"
+      },
+      "DirectOptionSchema": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "direct",
+            "title": "Kind"
+          },
+          "journey": {
+            "$ref": "#/components/schemas/AlternativeSchema"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "journey"
+        ],
+        "title": "DirectOptionSchema"
       },
       "DirectRequest": {
         "properties": {
@@ -509,6 +640,75 @@
           "coordinates"
         ],
         "title": "LineStringSchema"
+      },
+      "OptionsResponse": {
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schema Version",
+            "default": 1
+          },
+          "catalog": {
+            "$ref": "#/components/schemas/CatalogSchema"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "no_journey",
+              "outside_coverage",
+              "points_too_close"
+            ],
+            "title": "Outcome"
+          },
+          "alternatives": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/DirectOptionSchema"
+                },
+                {
+                  "$ref": "#/components/schemas/TransferOptionSchema"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "kind",
+                "mapping": {
+                  "direct": "#/components/schemas/DirectOptionSchema",
+                  "transfer": "#/components/schemas/TransferOptionSchema"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Alternatives"
+          },
+          "search_limited": {
+            "type": "boolean",
+            "title": "Search Limited"
+          },
+          "provider_incomplete": {
+            "type": "boolean",
+            "title": "Provider Incomplete"
+          },
+          "operational_validity": {
+            "type": "string",
+            "const": "unverified",
+            "title": "Operational Validity",
+            "default": "unverified"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "catalog",
+          "outcome",
+          "alternatives",
+          "search_limited",
+          "provider_incomplete"
+        ],
+        "title": "OptionsResponse"
       },
       "PlaceSchema": {
         "properties": {
@@ -735,6 +935,51 @@
           "walking_endpoint"
         ],
         "title": "SuggestedPoint"
+      },
+      "TransferOptionSchema": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "transfer",
+            "title": "Kind"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "first": {
+            "$ref": "#/components/schemas/BusSectionSchema"
+          },
+          "second": {
+            "$ref": "#/components/schemas/BusSectionSchema"
+          },
+          "legs": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/WalkLeg"
+                },
+                {
+                  "$ref": "#/components/schemas/BusLeg"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Legs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "first",
+          "second",
+          "legs"
+        ],
+        "title": "TransferOptionSchema"
       },
       "WalkLeg": {
         "properties": {

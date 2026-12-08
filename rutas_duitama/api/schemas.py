@@ -1,6 +1,9 @@
 """Strict version-one HTTP schemas. Points are named; lines use lon/lat."""
+import math
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from rutas_duitama.domain import Point
+from rutas_duitama.geometry import distance_m
 
 NonNegative = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 Longitude = Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)]
@@ -170,6 +173,84 @@ class DirectResponse(StrictSchema):
             raise ValueError('only ready responses contain alternatives')
         if len({a.pattern_id for a in self.alternatives}) != len(self.alternatives):
             raise ValueError('one alternative per pattern')
+        return self
+
+class DirectOptionSchema(StrictSchema):
+    kind: Literal['direct']
+    journey: AlternativeSchema
+
+class BusSectionSchema(StrictSchema):
+    pattern_id: str
+    route_code: str
+    direction: Literal[1, 2]
+    operator: str | None
+    boarding: SuggestedPoint
+    alighting: SuggestedPoint
+    operational_validity: Literal['unverified'] = 'unverified'
+
+    @model_validator(mode='after')
+    def forward_section(self):
+        start, end = self.boarding.position, self.alighting.position
+        if (end.segment_index + end.fraction <= start.segment_index + start.fraction
+                or end.distance_m - start.distance_m < 25):
+            raise ValueError('bus section must travel forward at least 25 m')
+        return self
+
+class TransferOptionSchema(StrictSchema):
+    kind: Literal['transfer']
+    id: str
+    first: BusSectionSchema
+    second: BusSectionSchema
+    legs: Annotated[list[WalkLeg | BusLeg], Field(min_length=5, max_length=5)]
+
+    @model_validator(mode='after')
+    def matching_legs(self):
+        if [leg.kind for leg in self.legs] != ['walk', 'bus', 'walk', 'bus', 'walk']:
+            raise ValueError('legs must be walk/bus/walk/bus/walk')
+        if self.first.route_code == self.second.route_code:
+            raise ValueError('transfer must change route code')
+        access, first_bus, transfer, second_bus, egress = self.legs
+        if transfer.distance_m > 300 or access.distance_m > 800 or egress.distance_m > 800:
+            raise ValueError('walking distance exceeds the leg limit')
+        self._validate_section(self.first, first_bus, access, transfer)
+        self._validate_section(self.second, second_bus, transfer, egress)
+        return self
+
+    @staticmethod
+    def _validate_section(section, bus, arriving, leaving):
+        if bus.provenance.pattern_id != section.pattern_id:
+            raise ValueError('bus provenance must reference the section pattern')
+        distance = section.alighting.position.distance_m - section.boarding.position.distance_m
+        if not math.isclose(distance, bus.distance_m, rel_tol=0, abs_tol=1e-6):
+            raise ValueError('bus distance must match the section chainages')
+        endpoints = (
+            (section.boarding, bus.geometry.coordinates[0], arriving.geometry.coordinates[-1]),
+            (section.alighting, bus.geometry.coordinates[-1], leaving.geometry.coordinates[0]),
+        )
+        for stop, bus_point, walking_point in endpoints:
+            point = stop.position.point
+            endpoint = stop.walking_endpoint
+            if bus_point != [point.lon, point.lat] or walking_point != [endpoint.lon, endpoint.lat]:
+                raise ValueError('leg endpoints must match the suggested point')
+            gap = distance_m(Point(point.lat, point.lon), Point(endpoint.lat, endpoint.lon))
+            if not math.isclose(gap, stop.gap_m, rel_tol=0, abs_tol=1e-6):
+                raise ValueError('gap must match the suggested point and walking endpoint')
+
+JourneyOptionSchema = Annotated[DirectOptionSchema | TransferOptionSchema, Field(discriminator='kind')]
+
+class OptionsResponse(StrictSchema):
+    schema_version: Literal[1] = 1
+    catalog: CatalogSchema
+    outcome: Literal['ready', 'no_journey', 'outside_coverage', 'points_too_close']
+    alternatives: Annotated[list[JourneyOptionSchema], Field(max_length=3)]
+    search_limited: bool
+    provider_incomplete: bool
+    operational_validity: Literal['unverified'] = 'unverified'
+
+    @model_validator(mode='after')
+    def outcome_alternatives(self):
+        if (self.outcome == 'ready') != bool(self.alternatives):
+            raise ValueError('only ready responses contain alternatives')
         return self
 
 class ErrorResponse(StrictSchema):
