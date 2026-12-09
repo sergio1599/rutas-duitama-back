@@ -22,3 +22,13 @@ jobs:
       - run: python -m pytest -q
       - name: Verify exported OpenAPI contract
         run: python -m pytest tests/api/test_app.py::test_schema_and_catalog_version_match -q
+  valhalla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install '.[api,local-walking]'
+      - name: Verify packaged walking graph
+        run: python -m tools.verify_walking_graph
