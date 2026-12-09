@@ -89,6 +89,10 @@ class _OrsProvider:
 
 
 class OrsWalkingProvider(_OrsProvider):
+    def __init__(self, client: httpx.AsyncClient, key: str | None, *, max_snap_m: int = 15):
+        super().__init__(client, key)
+        self._max_snap_m = max_snap_m
+
     async def walk(self, start: Point, end: Point) -> Walk:
         async def load():
             # The cache can queue a load after the planner admits this walk.
@@ -105,7 +109,7 @@ class OrsWalkingProvider(_OrsProvider):
                 metres = _number(feature['properties']['summary']['distance'])
                 # ORS can report a singleton for a genuinely zero-length walk.
                 # Preserve its snapped point; never synthesize a connector.
-                if len(points) == 1 and start == end and metres == 0:
+                if len(points) == 1 and metres == 0:
                     points = (points[0], points[0])
                 if len(points) < 2 or metres < 0:
                     raise ValueError('invalid route')
@@ -113,16 +117,27 @@ class OrsWalkingProvider(_OrsProvider):
                 if distance_m(start, points[-1]) + distance_m(end, points[0]) + 1e-6 < start_gap + end_gap:
                     raise ValueError('reversed route')
                 geometry_bound = sum(distance_m(a, b) for a, b in zip(points, points[1:]))
-                if metres + 1 < distance_m(start, end) or metres + 1 < geometry_bound:
+                if metres + 1 < geometry_bound:
                     raise ValueError('invalid route distance')
                 # A valid route snapped too far away cannot connect these
                 # points. Reject it without treating it as a provider outage.
-                if start_gap > 15 or end_gap > 15:
+                if max(start_gap, end_gap) > self._max_snap_m:
                     raise ProviderError('no_path')
                 return Walk(points, metres, 'openrouteservice')
             except (KeyError, TypeError, ValueError, IndexError):
                 raise ProviderError('invalid_response') from None
-        return await self._cache.get_or_create((start, end), load)
+        async def load_outcome():
+            try:
+                return await load()
+            except ProviderError as error:
+                if error.kind != 'no_path':
+                    raise
+                return 'no_path'
+
+        outcome = await self._cache.get_or_create((start, end), load_outcome)
+        if outcome == 'no_path':
+            raise ProviderError('no_path')
+        return outcome
 
 
 class OrsPlacesProvider(_OrsProvider):

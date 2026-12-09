@@ -150,7 +150,23 @@ def test_early_outcomes_do_not_call_provider():
     assert not p.calls
 
 
-def test_endpoint_gap_above_15_discards_pair():
+def test_public_place_gap_keeps_walk_geometry_and_counts_toward_limit():
+    origin, destination = Point(.001, .002), Point(.001, .008)
+
+    async def walk(start, end):
+        if start == origin:
+            return Walk((Point(start.lat - .00045, start.lon), end), 270, 'fake')
+        return Walk((start, Point(end.lat - .00045, end.lon)), 100, 'fake')
+
+    planner = DirectPlanner(catalog(), FakeWalking(walk))
+    result = plan(planner, query(origin, destination))
+    assert result.outcome == 'ready'
+    assert result.alternatives[0].walk_in.points[0] != origin
+    assert result.alternatives[0].walk_out.points[-1] != destination
+    assert plan(planner, query(origin, destination, 300)).outcome == 'no_direct'
+
+
+def test_snap_beyond_limit_discards_pair():
     async def invalid(start,end):
         return Walk((Point(start.lat+.001,start.lon), end), 100, 'fake')
     result = plan(DirectPlanner(catalog(), FakeWalking(invalid)))

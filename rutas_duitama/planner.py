@@ -79,8 +79,8 @@ class DirectPlanner:
         pairs = pairs[:self.max_pairs]
         async def verify(pair: CandidatePair):
             walks, failed = await verify_walks(budget, (
-                (query.origin, pair.boarding.point, query.max_walk_m),
-                (pair.alighting.point, query.destination, query.max_walk_m),
+                (query.origin, pair.boarding.point, query.max_walk_m, 0),
+                (pair.alighting.point, query.destination, query.max_walk_m, 1),
             ))
             if not walks:
                 return None, failed

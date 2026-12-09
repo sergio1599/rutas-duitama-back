@@ -100,6 +100,33 @@ def test_far_reversed_geometry_remains_invalid_response():
         walk(lambda _: httpx.Response(200, json=data))
 
 
+def test_shorter_walk_to_far_snapped_endpoint_is_unusable_not_an_outage():
+    data = fixture('walk.json')
+    feature = data['features'][0]
+    feature['geometry']['coordinates'][-1][1] = 5.82055
+    feature['properties']['summary']['distance'] = 61.2
+    with pytest.raises(ProviderError, match='no_path'):
+        walk(lambda _: httpx.Response(200, json=data))
+
+
+def test_repeated_unusable_walk_does_not_consume_provider_quota():
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(404, json={'error': {'code': 2010}})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = OrsWalkingProvider(client, KEY)
+            for _ in range(3):
+                with pytest.raises(ProviderError, match='no_path'):
+                    await provider.walk(A, B)
+
+    asyncio.run(run())
+    assert len(requests) == 1
+
+
 @pytest.mark.parametrize('endpoint', [0, 1])
 def test_exact_fifteen_metre_gap_is_accepted(endpoint):
     import math
@@ -275,10 +302,15 @@ def test_coincident_zero_distance_singleton_preserves_provider_point():
     assert result.provider == 'openrouteservice'
 
 
-@pytest.mark.parametrize('end', [B, Point(A.lat + .000001, A.lon)])
-def test_singleton_rejects_distinct_requested_endpoints(end):
-    with pytest.raises(ProviderError, match='invalid_response'):
-        singleton_walk(fixture('singleton.json'), end)
+def test_singleton_accepts_distinct_endpoints_snapped_to_the_same_point():
+    result = singleton_walk(fixture('singleton.json'), Point(A.lat + .000001, A.lon))
+    assert result.points[0] == result.points[1]
+    assert result.distance_m == 0
+
+
+def test_singleton_rejects_distinct_endpoint_outside_snap_limit():
+    with pytest.raises(ProviderError, match='no_path'):
+        singleton_walk(fixture('singleton.json'), B)
 
 
 @pytest.mark.parametrize('distance', [1, .000001, -1, float('nan'), float('inf'), '0', None, True, 10 ** 400])
