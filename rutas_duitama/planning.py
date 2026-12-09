@@ -9,6 +9,9 @@ from rutas_duitama.geometry import distance_m
 from rutas_duitama.providers.base import ProviderError, walking_request_guard
 
 
+PLACE_SNAP_LIMIT_M = 75
+
+
 def query_outcome(query, catalog):
     separation = distance_m(query.origin, query.destination)
     if type(query.max_walk_m) is not int or query.max_walk_m not in (300, 500, 800):
@@ -95,11 +98,11 @@ class PlanningBudget:
 async def verify_walks(budget, legs):
     """Return each validated walk and its endpoint gaps, plus failure status."""
     walks = await asyncio.gather(
-        *(budget.walk(start, end) for start, end, _ in legs), return_exceptions=True,
+        *(budget.walk(start, end) for start, end, _, _ in legs), return_exceptions=True,
     )
     verified = []
     technical = False
-    for walk, (start, end, limit) in zip(walks, legs):
+    for walk, (start, end, limit, place_endpoint) in zip(walks, legs):
         if isinstance(walk, BaseException):
             technical |= not isinstance(walk, ProviderError) or walk.kind != 'no_path'
             continue
@@ -108,7 +111,11 @@ async def verify_walks(budget, legs):
         except ProviderError:
             technical = True
             continue
-        if max(gaps) <= 15 and walk.distance_m <= limit:
+        limits = [15, 15]
+        if place_endpoint is not None:
+            limits[place_endpoint] = PLACE_SNAP_LIMIT_M
+        place_gap = gaps[place_endpoint] if place_endpoint is not None else 0
+        if all(gap <= maximum for gap, maximum in zip(gaps, limits)) and walk.distance_m + place_gap <= limit:
             verified.append((walk, gaps))
     return (verified if len(verified) == len(legs) else []), technical
 

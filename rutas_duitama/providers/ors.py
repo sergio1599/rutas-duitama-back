@@ -89,6 +89,10 @@ class _OrsProvider:
 
 
 class OrsWalkingProvider(_OrsProvider):
+    def __init__(self, client: httpx.AsyncClient, key: str | None, *, max_snap_m: int = 15):
+        super().__init__(client, key)
+        self._max_snap_m = max_snap_m
+
     async def walk(self, start: Point, end: Point) -> Walk:
         async def load():
             # The cache can queue a load after the planner admits this walk.
@@ -105,7 +109,7 @@ class OrsWalkingProvider(_OrsProvider):
                 metres = _number(feature['properties']['summary']['distance'])
                 # ORS can report a singleton for a genuinely zero-length walk.
                 # Preserve its snapped point; never synthesize a connector.
-                if len(points) == 1 and start == end and metres == 0:
+                if len(points) == 1 and metres == 0:
                     points = (points[0], points[0])
                 if len(points) < 2 or metres < 0:
                     raise ValueError('invalid route')
@@ -117,7 +121,7 @@ class OrsWalkingProvider(_OrsProvider):
                     raise ValueError('invalid route distance')
                 # A valid route snapped too far away cannot connect these
                 # points. Reject it without treating it as a provider outage.
-                if start_gap > 15 or end_gap > 15:
+                if max(start_gap, end_gap) > self._max_snap_m:
                     raise ProviderError('no_path')
                 return Walk(points, metres, 'openrouteservice')
             except (KeyError, TypeError, ValueError, IndexError):

@@ -302,10 +302,15 @@ def test_coincident_zero_distance_singleton_preserves_provider_point():
     assert result.provider == 'openrouteservice'
 
 
-@pytest.mark.parametrize('end', [B, Point(A.lat + .000001, A.lon)])
-def test_singleton_rejects_distinct_requested_endpoints(end):
-    with pytest.raises(ProviderError, match='invalid_response'):
-        singleton_walk(fixture('singleton.json'), end)
+def test_singleton_accepts_distinct_endpoints_snapped_to_the_same_point():
+    result = singleton_walk(fixture('singleton.json'), Point(A.lat + .000001, A.lon))
+    assert result.points[0] == result.points[1]
+    assert result.distance_m == 0
+
+
+def test_singleton_rejects_distinct_endpoint_outside_snap_limit():
+    with pytest.raises(ProviderError, match='no_path'):
+        singleton_walk(fixture('singleton.json'), B)
 
 
 @pytest.mark.parametrize('distance', [1, .000001, -1, float('nan'), float('inf'), '0', None, True, 10 ** 400])

@@ -14,9 +14,10 @@ from fastapi.responses import JSONResponse, Response
 from rutas_duitama.catalog import load_catalog
 from rutas_duitama.domain import DirectQuery, JourneyAlternative, Point
 from rutas_duitama.planner import DirectPlanner
-from rutas_duitama.planning import PlanningBudget, query_outcome
+from rutas_duitama.planning import PLACE_SNAP_LIMIT_M, PlanningBudget, query_outcome
 from rutas_duitama.providers.base import ProviderError
 from rutas_duitama.providers.ors import OrsPlacesProvider, OrsWalkingProvider
+from rutas_duitama.providers.valhalla import ValhallaWalkingProvider
 from rutas_duitama.settings import Settings
 from rutas_duitama.transfers import TransferPlanner, build_transfer_index
 from .schemas import DirectRequest, DirectResponse, ErrorResponse, HealthResponse, OptionsResponse, PlacesRequest, PlacesResponse, ReverseRequest, ReverseResponse
@@ -128,12 +129,19 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
             transport=httpx.AsyncHTTPTransport(retries=0, limits=limits),
             follow_redirects=False, timeout=8.0,
         ) as transport:
-            app.state.walking = walking if walking is not None else (OrsWalkingProvider(transport,settings.ors_api_key) if settings.ors_api_key else None)
+            local_walking = None
+            if walking is None and settings.valhalla_config is not None:
+                local_walking = ValhallaWalkingProvider(settings.valhalla_config)
+            app.state.walking = walking if walking is not None else local_walking
+            if app.state.walking is None and settings.ors_api_key:
+                app.state.walking = OrsWalkingProvider(transport, settings.ors_api_key, max_snap_m=PLACE_SNAP_LIMIT_M)
             app.state.places = places if places is not None else (OrsPlacesProvider(transport,settings.ors_api_key) if settings.ors_api_key else None)
             loggers, private_filter = _private_logging()
             try:
                 yield
             finally:
+                if local_walking is not None:
+                    local_walking.close()
                 for transport_logger in loggers:
                     transport_logger.removeFilter(private_filter)
 

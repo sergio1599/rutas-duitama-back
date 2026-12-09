@@ -265,9 +265,9 @@ class TransferPlanner:
             a, b, c, d = (candidate.boarding, candidate.transfer_out,
                           candidate.transfer_in, candidate.alighting)
             walks, failed = await verify_walks(budget, (
-                (query.origin, a.point, query.max_walk_m),
-                (b.point, c.point, _TRANSFER_LIMIT_M),
-                (d.point, query.destination, query.max_walk_m),
+                (query.origin, a.point, query.max_walk_m, 0),
+                (b.point, c.point, _TRANSFER_LIMIT_M, None),
+                (d.point, query.destination, query.max_walk_m, 1),
             ))
             if not walks:
                 return None, failed

@@ -45,3 +45,23 @@ Preparar `.env` local a partir de `.env.example`; este archivo está ignorado po
 Las pruebas funcionan sin red: `python -m pytest -q`. El test `test_schema_and_catalog_version_match` verifica el snapshot OpenAPI en la matriz CI Python 3.10/3.13. El servidor escucha solamente en loopback con el comando anterior y registra estados/duración sin puntos, consultas ni cuerpos.
 
 Verificación integrada del 2026-10-04: 367 pruebas backend pasan (4 omisiones explícitas), contrato histórico compartido y aceptación ORS real con tres alternativas. El navegador conectado a la API local también obtuvo tres alternativas. Son comprobaciones puntuales y todos los estados operativos siguen sin verificar. Consultar [evidencia, configuración y límites](docs/data/direct-planner-verification.md); Python 3.10/CI y publicación de PR pendientes de comprobación del controlador.
+
+## Caminatas con Valhalla local
+
+Con Python 3.12 o superior, instala el backend con
+`python -m pip install -e ".[api,local-walking]"`. Construye la red con un
+extracto OSM PBF de Duitama y sus alrededores (rectángulo de prueba
+`-73.075,5.780,-72.981,5.864` en orden oeste, sur, este, norte). Conserva
+los nodos de las vías completas y las restricciones de acceso.
+
+```sh
+valhalla_build_config --mjolnir-tile-dir /ruta/absoluta/duitama-tiles --mjolnir-id-table-size 15000000000 > valhalla.json
+valhalla_build_tiles -c valhalla.json duitama.osm.pbf
+```
+
+Configura `VALHALLA_CONFIG` con la ruta de `valhalla.json` y arranca el
+backend normalmente. El proceso carga esa red para calcular las caminatas.
+`ORS_API_KEY` sigue habilitando las búsquedas de lugares. Sin
+`VALHALLA_CONFIG`, el backend calcula las caminatas con openrouteservice.
+
+Datos del grafo: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
