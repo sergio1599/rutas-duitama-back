@@ -113,7 +113,7 @@ class OrsWalkingProvider(_OrsProvider):
                 if distance_m(start, points[-1]) + distance_m(end, points[0]) + 1e-6 < start_gap + end_gap:
                     raise ValueError('reversed route')
                 geometry_bound = sum(distance_m(a, b) for a, b in zip(points, points[1:]))
-                if metres + 1 < distance_m(start, end) or metres + 1 < geometry_bound:
+                if metres + 1 < geometry_bound:
                     raise ValueError('invalid route distance')
                 # A valid route snapped too far away cannot connect these
                 # points. Reject it without treating it as a provider outage.

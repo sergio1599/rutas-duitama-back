@@ -100,6 +100,15 @@ def test_far_reversed_geometry_remains_invalid_response():
         walk(lambda _: httpx.Response(200, json=data))
 
 
+def test_shorter_walk_to_far_snapped_endpoint_is_unusable_not_an_outage():
+    data = fixture('walk.json')
+    feature = data['features'][0]
+    feature['geometry']['coordinates'][-1][1] = 5.82055
+    feature['properties']['summary']['distance'] = 61.2
+    with pytest.raises(ProviderError, match='no_path'):
+        walk(lambda _: httpx.Response(200, json=data))
+
+
 @pytest.mark.parametrize('endpoint', [0, 1])
 def test_exact_fifteen_metre_gap_is_accepted(endpoint):
     import math
