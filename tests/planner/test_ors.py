@@ -109,6 +109,24 @@ def test_shorter_walk_to_far_snapped_endpoint_is_unusable_not_an_outage():
         walk(lambda _: httpx.Response(200, json=data))
 
 
+def test_repeated_unusable_walk_does_not_consume_provider_quota():
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(404, json={'error': {'code': 2010}})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = OrsWalkingProvider(client, KEY)
+            for _ in range(3):
+                with pytest.raises(ProviderError, match='no_path'):
+                    await provider.walk(A, B)
+
+    asyncio.run(run())
+    assert len(requests) == 1
+
+
 @pytest.mark.parametrize('endpoint', [0, 1])
 def test_exact_fifteen_metre_gap_is_accepted(endpoint):
     import math

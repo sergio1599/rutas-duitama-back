@@ -122,7 +122,18 @@ class OrsWalkingProvider(_OrsProvider):
                 return Walk(points, metres, 'openrouteservice')
             except (KeyError, TypeError, ValueError, IndexError):
                 raise ProviderError('invalid_response') from None
-        return await self._cache.get_or_create((start, end), load)
+        async def load_outcome():
+            try:
+                return await load()
+            except ProviderError as error:
+                if error.kind != 'no_path':
+                    raise
+                return 'no_path'
+
+        outcome = await self._cache.get_or_create((start, end), load_outcome)
+        if outcome == 'no_path':
+            raise ProviderError('no_path')
+        return outcome
 
 
 class OrsPlacesProvider(_OrsProvider):
