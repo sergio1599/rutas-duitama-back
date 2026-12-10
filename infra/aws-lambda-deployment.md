@@ -32,8 +32,11 @@ exponer la función.
 
 Configurar concurrencia reservada de 2 para la función. Desplegar la plantilla
 `infra/planner-gateway.yaml` con CloudFormation en `us-east-2`. La salida
-`PlannerApiUrl` es el punto de entrada para Amplify. El gateway configura CORS,
-limita el tráfico por ruta y solo puede invocar los endpoints que expone la app.
+`PlannerApiUrl` es el punto de entrada para Amplify. FastAPI administra CORS:
+conserva el origen exacto de producción y acepta previews bajo el dominio de
+esta app Amplify. La plantilla declara rutas `OPTIONS` para que la Lambda
+responda las solicitudes previas del navegador. El gateway limita el tráfico
+por ruta y solo puede invocar los endpoints que expone la app.
 Los límites son objetivos de tráfico y pueden devolver HTTP 429. Configurar
 una alerta de presupuesto en AWS para vigilar el gasto.
 
@@ -44,24 +47,28 @@ En AWS Lambda, abrir la función `rutas-duitama-planner-api`, ir a
 clave existente del proveedor ORS. Guardar y esperar a que la configuración se
 publique. La clave no debe copiarse a esta documentación ni al repositorio.
 
-La función ya lleva `CATALOG_DIRECTORY` y `VALHALLA_CONFIG`. No añadir
-`API_ALLOWED_ORIGINS`: API Gateway administra CORS y la aplicación deja
-ese allowlist vacío para evitar encabezados duplicados.
+La función ya lleva `CATALOG_DIRECTORY` y `VALHALLA_CONFIG`. Mantener
+`API_ALLOWED_ORIGINS=https://rutas-duitama-front.amplify.app` para el dominio
+de producción. Las URLs de preview se autorizan mediante una expresión
+anclada al dominio `--rutas-duitama-front.amplify.app`; no se usa `*`.
 
 ## Actualizaciones desde GitHub
 
 El workflow `.github/workflows/deploy-aws.yml` construye el paquete Linux en
-GitHub Actions y actualiza el código de `rutas-duitama-planner-api` en
-`us-east-2`. La función debe existir y tener configurados el handler, las
-variables y la URL antes de conectar el frontend. El workflow actualiza solo
-el código y conserva la configuración de la función.
+GitHub Actions, actualiza el código de `rutas-duitama-planner-api` y despliega
+la plantilla `infra/planner-gateway.yaml` al stack
+`rutas-duitama-planner-gateway` en `us-east-2`. La función debe existir y tener
+configurados el handler y las variables antes de conectar el frontend. Los
+cambios al workflow o a la plantilla también disparan el despliegue al llegar
+a `main`.
 
 Configurar un rol IAM de despliegue con el proveedor OIDC de GitHub. Restringir
-la confianza a `repo:sergio1599/rutas-duitama-back:ref:refs/heads/main` y la
-audiencia a `sts.amazonaws.com`. Conceder `lambda:UpdateFunctionCode` y
-`lambda:GetFunctionConfiguration` solo para `rutas-duitama-planner-api`.
-Guardar el ARN en la variable de repositorio `AWS_PLANNER_DEPLOY_ROLE_ARN`.
-El workflow se omite mientras esa variable esté vacía.
+la confianza a la rama `main` y la audiencia a `sts.amazonaws.com`. La política
+acotada para el rol está en `infra/github-actions-deploy-policy.json`: permite
+actualizar solo esta Lambda, este stack y el API Gateway existente. Añadirla
+como política inline del rol `rutas-duitama-github-deploy`. Guardar el ARN en
+la variable de repositorio `AWS_PLANNER_DEPLOY_ROLE_ARN`. El workflow se omite
+mientras esa variable esté vacía.
 
 ## Conectar Amplify
 

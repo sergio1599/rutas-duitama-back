@@ -10,6 +10,7 @@ on:
       - 'data/walking/**'
       - 'pyproject.toml'
       - 'Makefile'
+      - 'infra/planner-gateway.yaml'
       - '.github/workflows/deploy-aws.yml'
   workflow_dispatch:
 
@@ -60,3 +61,10 @@ jobs:
             --zip-file "fileb://$RUNNER_TEMP/planner.zip" \
             --query LastUpdateStatus --output text
           aws lambda wait function-updated --function-name rutas-duitama-planner-api
+      - name: Deploy API Gateway configuration
+        run: |
+          aws cloudformation deploy \
+            --template-file infra/planner-gateway.yaml \
+            --stack-name rutas-duitama-planner-gateway \
+            --parameter-overrides PlannerFunctionName=rutas-duitama-planner-api \
+            --no-fail-on-empty-changeset

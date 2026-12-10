@@ -79,11 +79,19 @@ def test_failure_outcomes_and_status_codes(kind,status):
         if status == 200: assert r.json()['outcome'] == 'no_direct'
 
 def test_cors_allowlist():
-    app = create_app(Settings(api_allowed_origins=('http://localhost:5173',)),catalog_loader=snapshot)
+    app = create_app(Settings(api_allowed_origins=(
+        'http://localhost:5173', 'https://rutas-duitama-front.amplify.app',
+    )),catalog_loader=snapshot)
     with TestClient(app) as c:
         headers = {'Origin':'http://localhost:5173','Access-Control-Request-Method':'POST'}
         assert c.options(PREFIX+'/journeys/direct',headers=headers).headers['access-control-allow-origin'] == headers['Origin']
+        headers['Origin'] = 'https://rutas-duitama-front.amplify.app'
+        assert c.options(PREFIX+'/journeys/direct',headers=headers).headers['access-control-allow-origin'] == headers['Origin']
+        headers['Origin'] = 'https://feature-i18n-7abc--rutas-duitama-front.amplify.app'
+        assert c.options(PREFIX+'/journeys/direct',headers=headers).headers['access-control-allow-origin'] == headers['Origin']
         headers['Origin']='https://untrusted.example'
+        assert 'access-control-allow-origin' not in c.options(PREFIX+'/journeys/direct',headers=headers).headers
+        headers['Origin']='https://rutas-duitama-front.amplify.app.attacker.example'
         assert 'access-control-allow-origin' not in c.options(PREFIX+'/journeys/direct',headers=headers).headers
 
 def test_startup_rejects_corrupt_catalog():

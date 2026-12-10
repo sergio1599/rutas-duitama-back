@@ -4,20 +4,12 @@ Parameters:
   PlannerFunctionName:
     Type: String
     Default: rutas-duitama-planner-api
-  FrontendOrigin:
-    Type: String
-    Default: https://rutas-duitama-front.amplify.app
 Resources:
   PlannerApi:
     Type: AWS::ApiGatewayV2::Api
     Properties:
       Name: rutas-duitama-planner
       ProtocolType: HTTP
-      CorsConfiguration:
-        AllowOrigins: [!Ref FrontendOrigin]
-        AllowMethods: [POST]
-        AllowHeaders: [content-type]
-        MaxAge: 600
   PlannerIntegration:
     Type: AWS::ApiGatewayV2::Integration
     Properties:
@@ -39,6 +31,19 @@ Resources:
       FunctionName: !Ref PlannerFunctionName
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/places/search
+  PlaceSearchOptionsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: OPTIONS /api/v1/places/search
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  PlaceSearchOptionsInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/OPTIONS/api/v1/places/search
   PlaceReverseRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
@@ -52,6 +57,19 @@ Resources:
       FunctionName: !Ref PlannerFunctionName
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/places/reverse
+  PlaceReverseOptionsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: OPTIONS /api/v1/places/reverse
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  PlaceReverseOptionsInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/OPTIONS/api/v1/places/reverse
   JourneyOptionsRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
@@ -65,6 +83,19 @@ Resources:
       FunctionName: !Ref PlannerFunctionName
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/journeys/options
+  JourneyOptionsPreflightRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: OPTIONS /api/v1/journeys/options
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  JourneyOptionsPreflightInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/OPTIONS/api/v1/journeys/options
   DirectJourneyRoute:
     Type: AWS::ApiGatewayV2::Route
     Properties:
@@ -78,9 +109,30 @@ Resources:
       FunctionName: !Ref PlannerFunctionName
       Principal: apigateway.amazonaws.com
       SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/journeys/direct
+  DirectJourneyPreflightRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: OPTIONS /api/v1/journeys/direct
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  DirectJourneyPreflightInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/OPTIONS/api/v1/journeys/direct
   PlannerStage:
     Type: AWS::ApiGatewayV2::Stage
-    DependsOn: [PlaceSearchRoute, PlaceReverseRoute, JourneyOptionsRoute, DirectJourneyRoute]
+    DependsOn:
+      - PlaceSearchRoute
+      - PlaceSearchOptionsRoute
+      - PlaceReverseRoute
+      - PlaceReverseOptionsRoute
+      - JourneyOptionsRoute
+      - JourneyOptionsPreflightRoute
+      - DirectJourneyRoute
+      - DirectJourneyPreflightRoute
     Properties:
       ApiId: !Ref PlannerApi
       StageName: '$default'
