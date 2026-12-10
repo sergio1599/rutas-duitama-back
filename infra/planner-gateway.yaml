@@ -1,0 +1,103 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Public HTTP entry point for the Rutas Duitama planner Lambda.
+Parameters:
+  PlannerFunctionName:
+    Type: String
+    Default: rutas-duitama-planner-api
+  FrontendOrigin:
+    Type: String
+    Default: https://rutas-duitama-front.amplify.app
+Resources:
+  PlannerApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: rutas-duitama-planner
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Ref FrontendOrigin]
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+        MaxAge: 600
+  PlannerIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref PlannerApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${PlannerFunctionName}
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 29000
+  PlaceSearchRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: POST /api/v1/places/search
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  PlaceSearchInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/places/search
+  PlaceReverseRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: POST /api/v1/places/reverse
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  PlaceReverseInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/places/reverse
+  JourneyOptionsRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: POST /api/v1/journeys/options
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  JourneyOptionsInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/journeys/options
+  DirectJourneyRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref PlannerApi
+      RouteKey: POST /api/v1/journeys/direct
+      Target: !Join ['/', [integrations, !Ref PlannerIntegration]]
+  DirectJourneyInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PlannerFunctionName
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${PlannerApi}/$default/POST/api/v1/journeys/direct
+  PlannerStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [PlaceSearchRoute, PlaceReverseRoute, JourneyOptionsRoute, DirectJourneyRoute]
+    Properties:
+      ApiId: !Ref PlannerApi
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 2
+        ThrottlingBurstLimit: 4
+      RouteSettings:
+        'POST /api/v1/places/reverse':
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 2
+        'POST /api/v1/journeys/options':
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 2
+        'POST /api/v1/journeys/direct':
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 2
+Outputs:
+  PlannerApiUrl:
+    Value: !Sub '${PlannerApi.ApiEndpoint}/'

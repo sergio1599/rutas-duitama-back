@@ -1,0 +1,62 @@
+name: Deploy planner API to AWS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rutas_duitama/**'
+      - 'tools/**'
+      - 'data/derived/catalog/**'
+      - 'data/walking/**'
+      - 'pyproject.toml'
+      - 'Makefile'
+      - '.github/workflows/deploy-aws.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: planner-api-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.AWS_PLANNER_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build the Linux Lambda package
+        run: |
+          mkdir -p "$RUNNER_TEMP/planner-package"
+          make build-PlannerFunction ARTIFACTS="$RUNNER_TEMP/planner-package"
+          cd "$RUNNER_TEMP/planner-package"
+          python -m zipfile -c "$RUNNER_TEMP/planner.zip" *
+      - name: Check Lambda package size
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          archive = Path(os.environ["RUNNER_TEMP"]) / "planner.zip"
+          with ZipFile(archive) as package:
+              uncompressed = sum(item.file_size for item in package.infolist())
+          if archive.stat().st_size >= 50 * 1024**2 or uncompressed >= 250 * 1024**2:
+              raise SystemExit("Planner package exceeds the direct Lambda ZIP upload limits.")
+          PY
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLANNER_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-2
+      - name: Update the existing Lambda function
+        run: |
+          aws lambda update-function-code \
+            --function-name rutas-duitama-planner-api \
+            --zip-file "fileb://$RUNNER_TEMP/planner.zip" \
+            --query LastUpdateStatus --output text
+          aws lambda wait function-updated --function-name rutas-duitama-planner-api
