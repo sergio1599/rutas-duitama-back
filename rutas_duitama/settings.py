@@ -11,6 +11,7 @@ class Settings:
     catalog_directory: Path = Path('data/derived/catalog')
 
     valhalla_config: Path | None = None
+    api_allowed_origin_regex: str | None = r"^https://[a-z0-9-]+--rutas-duitama-front\.amplify\.app$"
 
     @classmethod
     def from_env(cls) -> 'Settings':

@@ -146,7 +146,13 @@ def create_app(settings: Settings | None = None, *, catalog_loader=load_catalog,
                     transport_logger.removeFilter(private_filter)
 
     app = FastAPI(title='Duitama direct planner',version='1',lifespan=lifespan)
-    app.add_middleware(CORSMiddleware,allow_origins=list(settings.api_allowed_origins),allow_methods=['GET','POST'],allow_headers=['Content-Type'])
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.api_allowed_origins),
+        allow_origin_regex=settings.api_allowed_origin_regex,
+        allow_methods=['GET', 'POST'],
+        allow_headers=['Content-Type'],
+    )
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, error):
