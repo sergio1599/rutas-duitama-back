@@ -50,7 +50,7 @@ jobs:
           if archive.stat().st_size >= 50 * 1024**2 or uncompressed >= 250 * 1024**2:
               raise SystemExit("Planner package exceeds the direct Lambda ZIP upload limits.")
           PY
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_PLANNER_DEPLOY_ROLE_ARN }}
           aws-region: us-east-2
