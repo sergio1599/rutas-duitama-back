@@ -46,6 +46,31 @@ Las pruebas funcionan sin red: `python -m pytest -q`. El test `test_schema_and_c
 
 Verificación integrada del 2026-10-04: 367 pruebas backend pasan (4 omisiones explícitas), contrato histórico compartido y aceptación ORS real con tres alternativas. El navegador conectado a la API local también obtuvo tres alternativas. Son comprobaciones puntuales y todos los estados operativos siguen sin verificar. Consultar [evidencia, configuración y límites](docs/data/direct-planner-verification.md); Python 3.10/CI y publicación de PR pendientes de comprobación del controlador.
 
+## Arranque local de la API (Windows/PowerShell)
+
+Requisitos: Python 3.12 o posterior (necesario para `local-walking`/Valhalla) y una clave de [openrouteservice](https://openrouteservice.org/) para buscar lugares por texto.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e '.[api,local-walking]'
+Copy-Item .env.example .env
+```
+
+Edita `.env` (ignorado por Git, guarda como UTF-8):
+
+| Variable | Valor para desarrollo local |
+| --- | --- |
+| `ORS_API_KEY` | Tu clave de openrouteservice. Sin ella `/api/v1/places/search` y `/places/reverse` devuelven 503 (`provider_unavailable`) y el buscador del frontend no funciona. |
+| `API_ALLOWED_ORIGINS` | `http://localhost:5173` (origen del frontend; sin comodines). Si usas otro puerto o `127.0.0.1`, agrégalo separado por comas. |
+| `CATALOG_DIRECTORY` | `data/derived/catalog` |
+| `VALHALLA_CONFIG` | `data/walking/valhalla.json` para calcular caminatas con la red local incluida; vacío usa openrouteservice. |
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn rutas_duitama.api.app:create_app --factory --host 127.0.0.1 --port 8000 --env-file .env --no-access-log
+```
+
+Verifica con `curl http://127.0.0.1:8000/api/v1/health`: debe responder `"status":"ready"` y `"providers":{"places":true,"walking":true}`. `places:false` indica que falta `ORS_API_KEY`. Los avisos de Valhalla sobre `tile extract` o `traffic.tar` son normales y no impiden el arranque. Después levanta el [frontend](https://github.com/sergio1599/rutas-duitama-front) con `VITE_API_BASE_URL=http://127.0.0.1:8000/`.
+
 ## Caminatas con Valhalla local
 
 Con Python 3.12 o superior, instala el backend con
