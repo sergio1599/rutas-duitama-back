@@ -1,5 +1,7 @@
 # Rutas Duitama — Backend
 
+El código original de este repositorio se distribuye bajo la [licencia MIT](LICENSE). Los datos históricos derivados de OpenStreetMap mantienen su atribución y su [licencia ODbL](https://www.openstreetmap.org/copyright).
+
 Herramienta local para auditar los datos históricos de rutas en Duitama, Boyacá. Lee GeoJSON, informa conectividad y anomalías y reconstruye geometría únicamente con evidencia explícita de orden ligada a los bytes del origen.
 
 El catálogo completo incluye 26 rutas y 52 sentidos geométricos históricos de 2016, respaldados por snapshots de OpenStreetMap y auditoría offline. Se recuperaron 45 automáticamente y siete mediante revisión documentada de identidad por etiquetas `ref` ausentes. Su operación actual sigue sin verificar. Ver [informe de recuperación](docs/data/historical-recovery-2026-10-04.md). La API permite buscar viajes directos mediante caminatas verificadas por el proveedor configurado; está desplegada en AWS Lambda detrás de API Gateway. Consulta la [configuración de despliegue](infra/aws-lambda-deployment.md).
